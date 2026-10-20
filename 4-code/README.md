@@ -7,6 +7,9 @@
 | `first_agent/` | 教学用**最小 Agent**：Agent 循环 + 调用链 Tracer + 两个工具（`get_weather` / `plan_trip`） | 在**仓库根目录**执行 `uv run python 4-code/first_agent/agent.py` |
 | `maodingcode/` | **MaoDingCode**：完整 Agent 运行时（Loop / 上下文工程 / 权限沙箱 / MCP / Skills / 可观测性）。纯标准库、**零第三方依赖**，配 13 篇设计文档 + 38 项离线测试 | `cd 4-code/maodingcode && python run_demo.py`（不用 API Key） |
 
+> `maodingcode/` 是 **git submodule**，指向 [Dithob/maodingcode](https://github.com/Dithob/maodingcode)。
+> 改代码请进该目录提交并推送，本仓库只需更新 gitlink；克隆本仓库时记得 `git clone --recurse-submodules`。
+
 两者依赖不同，跑法因此也不同：
 
 - `first_agent/` 用 `openai` + `python-dotenv`，这两个依赖由**仓库根的 uv 工程**提供（根 `pyproject.toml` / `.venv`），所以要用 `uv run` 从仓库根启动。
