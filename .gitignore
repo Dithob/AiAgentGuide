@@ -11,6 +11,9 @@ __pycache__/
 # 例外：沉淀工作流 skill 随仓库走（纯工作流文档，不含个人信息）
 !.workbuddy/skills/
 
+# 记录区收件箱：用户随手记的流水账草稿（整理后归档在此，不进版本库）
+0-记录区/_inbox/
+
 # 测验构建/测试的临时产物（每次运行都会重新生成）
 tools/_test.txt
 tools/_render.txt

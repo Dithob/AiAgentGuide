@@ -110,9 +110,9 @@
     解决一个问题：边学边记容易变成抄书，抄完记不住、面试讲不出。</p>
     <div class="meta">
       <span class="chip">建立 2026-09-13</span>
-      <span class="chip">已覆盖 第 0 ~ 12 章</span>
-      <span class="chip">知识库 25 条</span>
-      <span class="chip">119 道测验题</span>
+      <span class="chip">已覆盖 第 0 ~ 28 章</span>
+      <span class="chip">知识库 41 条</span>
+      <span class="chip">167 道测验题</span>
       <span class="chip">10 处 ==高亮== 已延伸</span>
       <span class="chip">5 处 ❓疑问 已解答</span>
     </div>
@@ -172,7 +172,17 @@
         ▼
 答错 → 自动进错题池 → 下一轮只练错题</pre>
   <div class="note">
-    <b>最新一批（2026-09-18）：</b>覆盖第 10~12 章 —— 知识库新增 3 条（<b>23 Harness 工程与六大组件</b> ·
+    <b>最新一批（2026-12-22）：</b>覆盖第 13~28 章 —— 先按收件箱把 13 份流水账归位为标准章节记录（ch13/ch14/ch15 也一并补记），
+    再沉淀知识库新增 <b>16 条</b>（<b>26 Function Calling</b> · <b>27 MCP</b> · <b>28 Skills</b> · <b>29 CLI 能力</b> ·
+    <b>30 多 Agent</b> · <b>31 LangGraph</b> · <b>32 框架对比</b> · <b>33 Dify/Coze</b> · <b>34 CLI Agent</b> ·
+    <b>35 GUI Agent</b> · <b>36 评估与可观测性</b> · <b>37 安全与防护</b> · <b>38 部署与运维</b> ·
+    <b>39 推理框架</b> · <b>40 Jev 决策模型</b> · <b>41 技术展望</b>）。
+    选择题补到 <b>138 道</b>（ch13~ch28 记录题 48 道）、开放题补到 <b>90 道</b>（新增 O-59~O-90，16 个知识点文件各 2 题）、
+    测验扩到 <b>167 题</b>，章节筛选扩到 <b>ch00~ch28</b>。本批记录区无 <code>==</code> 与 ❓疑问，只有 3 道错题
+    （Fork/Fresh 场景说反 · Checkpoint 不支持生成工具代码 · Claude Code 权限决策顺序）已写进知识库 30 / 31 / 37 的「🔆 错题根治」。
+  </div>
+  <div class="note">
+    <b>上一批（2026-09-18）：</b>覆盖第 10~12 章 —— 知识库新增 3 条（<b>23 Harness 工程与六大组件</b> ·
     <b>24 RAG 检索增强生成</b> · <b>25 LLM-Wiki 与知识持久化</b>）、选择题补到 <b>90 道</b>、开放题补到 <b>58 道</b>
     （新增 O-43~O-58，其中 <b>RAG 组 O-47~O-55 是面试最高频的一组</b>）。
     你在 ch11 标的 3 处 <code>==</code> 全部做了 🔆 强化延伸：<b>检索内容冲突怎么取舍</b>（元数据加权 + 多 Agent 辩论 + 强制溯源）、
@@ -182,13 +192,13 @@
     章节筛选扩到 <b>ch00~ch12</b>，并给 ToPractice 补了这三章的动手项。
   </div>
   <div class="note">
-    <b>上一批（2026-09-18）：</b>覆盖第 4~9 章 —— 知识库新增 6 条（17~22）、选择题补到 <b>81 道</b>、
+    <b>更早一批（2026-09-18）：</b>覆盖第 4~9 章 —— 知识库新增 6 条（17~22）、选择题补到 <b>81 道</b>、
     开放题补到 <b>42 道</b>（新增 O-31~O-42 全是工程深度题，一半为 L4）、测验扩到 <b>107 题</b>；
     你标的 4 处 <code>==</code> 与 2 处 ❓疑问 全部处理（MCP 为什么破坏缓存 / Tool RAG 核心目的到底选哪个）。
     测验页章节筛选同步扩到 ch00~ch09。
   </div>
   <div class="note">
-    <b>更早一批：</b>覆盖第 0~3 章 —— 知识库新增 7 条（10~16）、选择题补到 72 道、开放题补到 30 道、
+    <b>首批（2026-09-13）：</b>覆盖第 0~3 章 —— 知识库新增 7 条（10~16）、选择题补到 72 道、开放题补到 30 道、
     测验扩到 <b>90 题</b>；并把你写的 3 处 ❓疑问 全部正面回答（位置编码 / 意图识别 / 多工具硬编码）。
     测验支持按章节筛选、<b>交卷后统一判分</b>、错题自动入池。
   </div>
@@ -233,9 +243,10 @@
 │   ├── ch10-Harness 工程：大脑的工程化外壳.md ✅ 含三范式对比 + 六大组件 + Hooks 四类
 │   ├── ch11-RAG：检索增强生成.md             ✅ 含 3 处 ==高亮==（冲突取舍 / 实时知识 / HNSW）
 │   ├── ch12-LLM-Wiki：知识编译与持久化.md     ✅ 含两种形态对比 + 四信号关联度 + Lint
-│   └── ToPractice.md                  🎯 待动手清单（ch04~ch12 各 1~2 项）
-├── 1-知识库/                    ② 沉淀层（按知识点重组，25 条）
-│   ├── README.md                    索引 + 总表 + 🔆强化清单 + 原文落点 + ❓疑问索引
+│   ├── ch13 ~ ch28-*.md               ✅ 新增 16 章（工具协议 → 多 Agent → 评估安全部署 → 推理与展望）
+│   └── ToPractice.md                  🎯 待动手清单（ch04~ch28 各 1~2 项）
+├── 1-知识库/                    ② 沉淀层（按知识点重组，41 条）
+│   ├── README.md                    索引 + 总表 + 🔆强化清单 + 原文落点 + ❓疑问索引 + 工程化全景图
 │   ├── 01~09  （ch00/ch01）          Agent 全景 · Token · Transformer · 训练 · Prompt
 │   │                                 Embedding · Function Calling · 选型 · 思维框架
 │   ├── 10~16  （ch02/ch03）          四模块 · 8步链路与调度 · 权限可逆性 · Agent Loop
@@ -243,15 +254,18 @@
 │   ├── 17~22  （ch04~ch09）          Prompt 模板化与 PromptOps · 上下文工程与消息裁剪
 │   │                                 ReAct 与推理范式家族 · Agent 记忆系统
 │   │                                 任务分类与多 Agent 选型 · Agent 运行时与安全沙箱
-│   └── 23~25  （ch10~ch12）          Harness 工程与六大组件 · RAG 检索增强生成
-│                                     LLM-Wiki 与知识持久化
+│   ├── 23~25  （ch10~ch12）          Harness 工程与六大组件 · RAG 检索增强生成
+│   │                                 LLM-Wiki 与知识持久化
+│   └── 26~41  （ch13~ch28）          FC 与工具设计 · MCP · Skills · CLI 能力 · 多 Agent · LangGraph
+│                                     框架对比 · Dify/Coze · CLI Agent · GUI Agent · 评估可观测
+│                                     安全防护 · 部署运维 · 推理服务化 · Jev 决策模型 · 技术展望
 ├── 2-面试题库/                  ③ 冲刺层
-│   ├── README.md                    六手法 + 四级深度 + 复习法 + 58 道开放题的五批索引
-│   ├── 01-选择题-原题与解析.md        ch00~ch03 原题 72 道 + ch04~ch09 记录题 9 道 + ch10~ch12 记录题 9 道
+│   ├── README.md                    六手法 + 四级深度 + 复习法 + 90 道开放题的六批索引
+│   ├── 01-选择题-原题与解析.md        ch00~ch03 原题 72 道 + ch04~ch09 记录题 9 道 + ch10~ch12 记录题 9 道 + ch13~ch28 记录题 48 道
 │   ├── 02-开放题-口述版.md            入口页：按知识点的分布表 + 使用节奏（题目正文已迁到 开放题/）
-│   └── 开放题/                      58 道按知识点拆成 24 个小文件（O-01 ~ O-58，全局编号不变）
+│   └── 开放题/                      90 道按知识点拆成 41 个小文件（O-01 ~ O-90，全局编号不变）
 ├── 3-测验/index.html            ④ 测验工具（单文件，离线可用）
-│                                   119 题 = 章节记录题 90 + 强化派生 29；章节筛选 ch00~ch12
+│                                   167 题 = 章节记录题 138 + 强化派生 29；章节筛选 ch00~ch28
 ├── 4-code/                      ⑤ 配套代码容器（两个独立 demo）
 │   ├── first_agent/                 agent.py（Agent 循环 + Tracer）· schema.py
 │   │                                tools/（get_weather · plan_trip）· TODO
@@ -259,7 +273,7 @@
 │                                    Loop/上下文/权限/MCP/Skills · tests/ 38 项全离线
 └── backup/note1.md              你最初的随手记录（已拆分吸收）</pre>
 
-  <h2>五、章节地图（27 章）</h2>
+  <h2>五、章节地图（28 章 · 含记录区 ch28 补充）</h2>
   <table>
     <tr><th>章</th><th>标题</th><th>知识库落点</th><th class="c">状态</th></tr>
     <tr><td class="c">0</td><td>Agent 能力全景展示</td><td>01-Agent全景与能力框架</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
@@ -275,21 +289,22 @@
     <tr><td class="c">10</td><td>Harness 工程：大脑的工程化外壳</td><td><b>23（新增）</b>· 22（扩写）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
     <tr><td class="c">11</td><td>RAG：检索增强生成</td><td><b>24（新增）</b>· 06（扩写）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
     <tr><td class="c">12</td><td>LLM-Wiki：项目知识文件</td><td><b>25（新增）</b>· 24（互补边界）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
-    <tr><td class="c">13</td><td>Function Calling 与工具设计</td><td>07（扩写）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">14</td><td>MCP：工具的标准化接口</td><td>新增 MCP</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">15</td><td>Skills：工具的组合与复用</td><td>新增 Skills</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">16</td><td>CLI 能力：Agent 操作本地工具</td><td>新增 CLI 能力</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">17</td><td>多 Agent 系统架构</td><td>21（扩写）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">18</td><td>LangGraph 与状态机</td><td>新增 LangGraph</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">19</td><td>主流 Agent 框架对比</td><td>08（扩写）· 22（框架对比）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">20</td><td>Dify、Coze 与可视化编排</td><td>08（扩写）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">21</td><td>CLI Agent：命令行智能助手</td><td>新增实战（生产级主循环）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">22</td><td>GUI Agent：浏览器自动化</td><td>新增 GUI Agent</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">23</td><td>Agent 评估与可观测性</td><td>新增评估与可观测性（22 可观测层）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">24</td><td>Agent 安全与防护</td><td>22（扩写：沙箱与权限）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">25</td><td>Agent 部署与运维</td><td>新增部署与运维</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">26</td><td>推理框架与模型服务化</td><td>03（扩写 KV Cache / GQA）</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
-    <tr><td class="c">27</td><td>2026 Agent 技术展望</td><td>新增技术展望</td><td class="c"><span class="badge b-todo">待记录</span></td></tr>
+    <tr><td class="c">13</td><td>Function Calling 与工具设计</td><td><b>26（新增）</b>· 07（扩写）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">14</td><td>MCP：工具的标准化接口</td><td><b>27（新增）</b></td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">15</td><td>Skills：工具的组合与复用</td><td><b>28（新增）</b>（记录区正文为空，据 ch13 Q5 + ch28 补全）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">16</td><td>CLI 能力：Agent 操作本地工具</td><td><b>29（新增）</b></td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">17</td><td>多 Agent 系统架构</td><td><b>30（新增）</b>· 21（扩写）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">18</td><td>LangGraph 与状态机</td><td><b>31（新增）</b></td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">19</td><td>主流 Agent 框架对比</td><td><b>32（新增）</b>· 08（扩写）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">20</td><td>Dify、Coze 与可视化编排</td><td><b>33（新增）</b>· 08（扩写）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">21</td><td>CLI Agent：命令行智能助手</td><td><b>34（新增）</b>· 29（互补）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">22</td><td>GUI Agent：浏览器自动化</td><td><b>35（新增）</b></td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">23</td><td>Agent 评估与可观测性</td><td><b>36（新增）</b>· 22（可观测层）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">24</td><td>Agent 安全与防护</td><td><b>37（新增）</b>· 22（沙箱与权限）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">25</td><td>Agent 部署与运维</td><td><b>38（新增）</b></td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">26</td><td>推理框架与模型服务化</td><td><b>39（新增）</b>· 03（KV Cache / GQA）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">27</td><td>2026 Agent 技术展望</td><td><b>40（Jev 决策模型）</b>· <b>41（技术展望）</b></td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
+    <tr><td class="c">28</td><td>Agent 技术展望（记录区补充章）</td><td><b>41（新增）</b>· 28（Skills 三大架构）</td><td class="c"><span class="badge b-ok">已记录</span></td></tr>
   </table>
 
   <h2>六、核心方法：选择题 → 开放题 六手法</h2>
@@ -345,15 +360,17 @@
     <div class="file"><div class="fn">0-记录区/ch03-你的第一个Agent.md</div><div class="fd">Agent 循环 · 异常处理决策表 · 边界决策图 + 你的疑问（多工具是否需硬编码）</div></div>
     <div class="file"><div class="fn">0-记录区/ch04 ~ ch09-*.md</div><div class="fd">提示词工程 · 上下文工程 · ReAct · 记忆系统 · 决策中枢 · 运行时与沙箱（共 6 章，含 4 处 <b>==高亮==</b> 与 2 处 <b>❓疑问</b>）</div></div>
     <div class="file"><div class="fn">0-记录区/ch10 ~ ch12-*.md</div><div class="fd">🆕 Harness 工程 · RAG 检索增强生成 · LLM-Wiki 知识持久化（共 3 章，含 <b>3 处 ==高亮==</b>：检索内容冲突 / 实时知识库 / HNSW）</div></div>
-    <div class="file"><div class="fn">0-记录区/ToPractice.md</div><div class="fd">🎯 待动手清单：ch04~ch12 各留了 1~2 个可验收的实操项</div></div>
-    <div class="file"><div class="fn">1-知识库/README.md</div><div class="fd">知识点总表（30 秒复习）+ 两张关系图（基础篇 / 工程篇）+ 阅读建议</div></div>
+    <div class="file"><div class="fn">0-记录区/ch13 ~ ch28-*.md</div><div class="fd">🆕 16 章：Function Calling · MCP · Skills · CLI 能力 · 多 Agent · LangGraph · 框架对比 · Dify/Coze · CLI Agent · GUI Agent · 评估 · 安全 · 部署 · 推理框架 · Jev · 展望（含 <b>3 道错题</b>）</div></div>
+    <div class="file"><div class="fn">0-记录区/ToPractice.md</div><div class="fd">🎯 待动手清单：ch04~ch28 各留了 1~2 个可验收的实操项</div></div>
+    <div class="file"><div class="fn">1-知识库/README.md</div><div class="fd">知识点总表（30 秒复习）+ 三张关系图（基础篇 / 工程篇 / 工程化全景 26~41）+ 阅读建议</div></div>
     <div class="file"><div class="fn">1-知识库/01 ~ 09-*.md（ch00 / ch01）</div><div class="fd">九条：全景 / Token / Transformer / 训练 / Prompt / Embedding / FC / 选型 / 思维框架</div></div>
     <div class="file"><div class="fn">1-知识库/10 ~ 16-*.md（ch02 / ch03）</div><div class="fd">七条：四模块 / 8步链路与调度 / 权限可逆性 / Agent Loop / 工具 Schema 与异常 / 多工具与成本 / 边界与混合架构</div></div>
     <div class="file"><div class="fn">1-知识库/17 ~ 22-*.md（ch04 ~ ch09）</div><div class="fd">六条：Prompt 模板化与 PromptOps / 上下文工程与消息裁剪 / ReAct 与推理范式家族 / Agent 记忆系统 / 任务分类与多 Agent 选型 / Agent 运行时与安全沙箱</div></div>
     <div class="file"><div class="fn">1-知识库/23 ~ 25-*.md（ch10 ~ ch12）</div><div class="fd">🆕 三条：Harness 工程与六大组件 / RAG 检索增强生成（含 3 处 🔆 强化延伸）/ LLM-Wiki 与知识持久化</div></div>
-    <div class="file"><div class="fn">2-面试题库/README.md</div><div class="fd">六手法 + 四级深度 + 实战示范 + 复习法 + 58 道开放题的五批索引</div></div>
-    <div class="file"><div class="fn">2-面试题库/01-选择题-原题与解析.md</div><div class="fd">ch00~ch03 原题 <b>72 道</b> + ch04~ch09 记录题 <b>9 道</b> + ch10~ch12 记录题 <b>9 道</b> = <b>90 道</b>，含易错题清单与你的答题记录</div></div>
-    <div class="file"><div class="fn">2-面试题库/开放题/（24 个小文件）</div><div class="fd"><b>O-01 ~ O-58</b> 按知识点拆分，每题的参考口述 + 追问链 + 雷区；每篇顶部带<b>掌握度勾选</b>（认得 / 能讲 / 能讲+追问）。<code>02-开放题-口述版.md</code> 已降级为入口页</div></div>
+    <div class="file"><div class="fn">1-知识库/26 ~ 41-*.md（ch13 ~ ch28）</div><div class="fd">🆕 十六条：FC 与工具设计 / MCP / Skills / CLI 能力 / 多 Agent / LangGraph / 框架对比 / Dify·Coze / CLI Agent / GUI Agent / 评估与可观测性 / 安全与防护 / 部署与运维 / 推理框架 / Jev / 技术展望</div></div>
+    <div class="file"><div class="fn">2-面试题库/README.md</div><div class="fd">六手法 + 四级深度 + 实战示范 + 复习法 + 90 道开放题的六批索引</div></div>
+    <div class="file"><div class="fn">2-面试题库/01-选择题-原题与解析.md</div><div class="fd">ch00~ch03 原题 <b>72 道</b> + ch04~ch09 记录题 <b>9 道</b> + ch10~ch12 记录题 <b>9 道</b> + ch13~ch28 记录题 <b>48 道</b> = <b>138 道</b>，含易错题清单与你的答题记录</div></div>
+    <div class="file"><div class="fn">2-面试题库/开放题/（41 个小文件）</div><div class="fd"><b>O-01 ~ O-90</b> 按知识点拆分，每题的参考口述 + 追问链 + 雷区；每篇顶部带<b>掌握度勾选</b>（认得 / 能讲 / 能讲+追问）。<code>02-开放题-口述版.md</code> 已降级为入口页</div></div>
     <div class="file"><div class="fn">4-code/first_agent/</div><div class="fd">配套代码：<code>agent.py</code>（Agent 循环 + 调用链 Tracer）· <code>schema.py</code> · <code>tools/</code>（get_weather · plan_trip）· <code>TODO</code> 优化清单</div></div>
     <div class="file" style="border-color:#cfe3d4;background:#f7fbf8">
       <div class="fn">4-code/maodingcode/</div>
@@ -361,7 +378,7 @@
     </div>
     <div class="file" style="border-color:#d6ccf7;background:#faf8ff">
       <div class="fn">3-测验/index.html</div>
-      <div class="fd"><b>119 题分页试卷</b>：每页 10 题（可调 5/20/全部）、答题卡点题号跳转、可自由改答案；<b>做完交卷才判分</b>，正确答案与解析原地标回每题；三种模式（全部 / 🔆 强化专项 / ❌ 错题重做）+ 章节筛选 ch00~ch12 + 错题清单</div>
+      <div class="fd"><b>167 题分页试卷</b>：每页 10 题（可调 5/20/全部）、答题卡点题号跳转、可自由改答案；<b>做完交卷才判分</b>，正确答案与解析原地标回每题；三种模式（全部 / 🔆 强化专项 / ❌ 错题重做）+ 章节筛选 ch00~ch28 + 错题清单</div>
     </div>
   </div>
 
@@ -378,7 +395,7 @@
   </div>
 
   <footer>
-    AI Agent 教程 · 笔记体系工作台　|　维护基准：<code>D:\TestProjects\playmind\AiAgentGuide</code>　|　生成于 2026-09-13<br>
+    AI Agent 教程 · 笔记体系工作台　|　维护基准：<code>D:\TestProjects\playmind\AiAgentGuide</code>　|　生成于 2026-09-13　|　最后更新 2026-12-22<br>
     约定：每次二次整理时更新对应文件的「最后核对日期」。
   </footer>
 
