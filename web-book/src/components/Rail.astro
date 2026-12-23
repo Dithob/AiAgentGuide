@@ -1,0 +1,50 @@
+---
+interface Props {
+  base: string;
+  book: string;
+  toc: any;
+  currentKind?: 'kb' | 'qa' | 'qa-index' | 'intro';
+  currentNum?: string;
+}
+const { base, book, toc, currentKind = 'kb', currentNum = '' } = Astro.props;
+const parts = toc.parts as any[];
+const kb = toc.kb as any[];
+---
+
+<aside class="rail" id="book-rail" aria-label="全书目录">
+  <a class="rail-back" href={`${base}/#contents`}>← 返回目录</a>
+  <div class="rail-cap">目录</div>
+
+  <a
+    href={`${book}/introduction/`}
+    data-read-key="intro"
+    aria-current={currentKind === 'intro' ? 'page' : undefined}
+    class:list={['rail-item', { 'is-current': currentKind === 'intro' }]}
+  >
+    <span class="n">序</span>
+    <span class="t">前言 · 怎么读这本书<span class="tick" aria-hidden="true">✓</span></span>
+  </a>
+
+  {parts.map((p) => (
+    <>
+      <div class="rail-part">{p.label} · {p.title}</div>
+      {kb.filter((k) => k.part === p.id).map((k) => (
+        <a
+          href={`${book}/kb/${k.num}/`}
+          data-read-key={`kb-${k.num}`}
+          aria-current={currentKind === 'kb' && currentNum === k.num ? 'page' : undefined}
+          class:list={['rail-item', { 'is-current': currentKind === 'kb' && currentNum === k.num }]}
+        >
+          <span class="n">{k.num}</span>
+          <span class="t">{k.title}<span class="tick" aria-hidden="true">✓</span></span>
+        </a>
+      ))}
+    </>
+  ))}
+
+  <div class="rail-extra">
+    <a href={`${book}/qa/`}>面试题库 · 开放题 <span>{toc.stats.qaTotal} 题</span></a>
+    <a href={`${base}/#contents`}>全书目录 <span>{toc.stats.kb} 条</span></a>
+  </div>
+</aside>
+<div class="rail-scrim" data-rail-close></div>

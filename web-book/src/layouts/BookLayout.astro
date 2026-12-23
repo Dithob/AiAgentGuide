@@ -1,0 +1,109 @@
+---
+import toc from '../data/toc.json';
+import Header from '../components/Header.astro';
+import Rail from '../components/Rail.astro';
+import ReadToolbar from '../components/ReadToolbar.astro';
+import '../styles/book.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: 'home' | 'kb' | 'qa';
+  showRail?: boolean;
+  railKind?: 'kb' | 'qa' | 'qa-index' | 'intro';
+  railNum?: string;
+  readKey?: string;
+  showToolbar?: boolean;
+}
+
+const {
+  title,
+  description = 'AiAgentGuide —— AI Agent 知识沉淀、面试开放题与测验。',
+  active = 'home',
+  showRail = false,
+  railKind = 'kb',
+  railNum = '',
+  readKey = '',
+  showToolbar = false,
+} = Astro.props;
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const book = `${base}/book`;
+const root = base.replace(/\/astro$/, '');
+const fullTitle = title === 'AiAgentGuide' ? title : `${title} · AiAgentGuide`;
+
+// 搜索索引：知识点 + 开放题（题目级别）
+const searchData = {
+  base: book,
+  kb: (toc.kb as any[]).map((k) => ({
+    num: k.num, title: k.title, summary: k.summary, tags: k.tags,
+  })),
+  qa: (toc.qa as any[]).flatMap((q: any) =>
+    (q.questions || []).map((item: any) => ({
+      num: q.num, id: item.id, title: item.title, level: item.level, topic: q.title,
+    }))
+  ),
+};
+const searchJson = JSON.stringify(searchData).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('aag-book-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+          var f = localStorage.getItem('aag-book-font');
+          if (f) document.documentElement.style.setProperty('--reading-size', f + 'px');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class:list={[{ 'has-toolbar': showToolbar }]} data-base={base} data-read-key={readKey}>
+    <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+    <Header base={base} root={root} active={active} showMenu={showRail} />
+
+    {showRail ? (
+      <div class="shell">
+        <Rail base={base} book={book} toc={toc} currentKind={railKind} currentNum={railNum} />
+        <main class="stage">
+          <div class="page">
+            <slot />
+          </div>
+        </main>
+      </div>
+    ) : (
+      <main>
+        <slot />
+      </main>
+    )}
+
+    {showToolbar && <ReadToolbar base={base} />}
+
+    <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="搜索全书">
+      <div class="search-box">
+        <div class="search-input-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <input id="search-input" type="search" placeholder="搜索知识点、题号或关键词…" autocomplete="off" spellcheck="false" />
+          <kbd>Esc</kbd>
+        </div>
+        <div class="search-results" id="search-results">
+          <div class="search-hint">输入关键词，搜索 41 个知识点与 90 道开放题</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="application/json" id="book-search-data" set:html={searchJson}></script>
+    <script>
+      import '../scripts/book.js';
+    </script>
+  </body>
+</html>

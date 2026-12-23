@@ -1,0 +1,109 @@
+---
+import { getCollection, render } from 'astro:content';
+import BookLayout from '../../../layouts/BookLayout.astro';
+import toc from '../../../data/toc.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('qa');
+  entries.sort((a, b) => a.data.num.localeCompare(b.data.num));
+  return entries.map((entry, i) => ({
+    params: { num: entry.data.num },
+    props: {
+      entry,
+      prev: entries[i - 1] || null,
+      next: entries[i + 1] || null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const book = `${base}/book`;
+const { Content } = await render(entry);
+const d = entry.data;
+const parts = toc.parts as any[];
+const part = parts.find((p) => p.id === d.part) || parts[0];
+const tocQa = (toc.qa as any[]).find((q) => q.num === d.num);
+const questions = (tocQa?.questions || []) as { id: string; title: string; level: string }[];
+const kbItem = (toc.kb as any[]).find((k) => k.num === d.num);
+const desc = `${d.title} —— ${d.count} 道面试开放题`;
+---
+
+<BookLayout
+  title={`开放题 · ${d.title}`}
+  description={desc}
+  active="qa"
+  showRail={true}
+  railKind="qa"
+  railNum={d.num}
+  readKey={`qa-${d.num}`}
+  showToolbar={true}
+>
+  <div class="crumbs">
+    <div>
+      <a href={`${book}/qa/`}>面试题库</a>
+      <span class="sep">/</span>
+      <span>{d.num} · {part.label}</span>
+    </div>
+    <div class="right">{d.count} 道开放题 · 最高 {d.topLevel}</div>
+  </div>
+
+  <div class="kicker">
+    <span class="num">{d.num}</span>
+    <span class="label">开放题 · 口述题库</span>
+  </div>
+
+  <h1 class="page-title">{d.title}</h1>
+  <p class="page-sub">这一组题建议先合上答案自己讲一遍，再展开参考答案对照。</p>
+
+  <div class="page-meta">
+    <span class="chip accent">最高深度 {d.topLevel}</span>
+    {kbItem && <a class="chip" href={`${book}/kb/${d.num}/`} style="text-decoration: none;">← 回知识点 {d.num}</a>}
+    {d.source && <span class="chip">{d.source}</span>}
+  </div>
+
+  {questions.length > 0 && (
+    <div class="toc-box">
+      <button class="toc-head" type="button" aria-label="折叠本页题目">
+        <span>本页题目</span>
+        <span class="sign">−</span>
+      </button>
+      <ol>
+        {questions.map((q) => (
+          <li>
+            <a href={`#${q.id.toLowerCase()}`}>{q.id} · {q.title}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  <article class="prose qa-prose">
+    <Content />
+  </article>
+
+  <nav class="pager" aria-label="题目分组导航">
+    {prev ? (
+      <a href={`${book}/qa/${prev.data.num}/`}>
+        <span class="dir">← 上一组</span>
+        <span class="ttl">{prev.data.num} · {prev.data.title}</span>
+      </a>
+    ) : (
+      <a href={`${book}/qa/`}>
+        <span class="dir">← 返回</span>
+        <span class="ttl">面试题库总览</span>
+      </a>
+    )}
+    {next ? (
+      <a class="next" href={`${book}/qa/${next.data.num}/`}>
+        <span class="dir">下一组 →</span>
+        <span class="ttl">{next.data.num} · {next.data.title}</span>
+      </a>
+    ) : (
+      <a class="next" href={`${book}/qa/`}>
+        <span class="dir">回到 →</span>
+        <span class="ttl">面试题库总览</span>
+      </a>
+    )}
+  </nav>
+</BookLayout>

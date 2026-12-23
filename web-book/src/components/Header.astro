@@ -1,0 +1,57 @@
+---
+interface Props {
+  base: string;
+  root: string;
+  active?: 'home' | 'kb' | 'qa' | 'quiz';
+  showMenu?: boolean;
+}
+const { base, root, active = 'home', showMenu = false } = Astro.props;
+const book = `${base}/book`;
+const repo = 'https://github.com/Dithob/AiAgentGuide';
+---
+
+<header class="site-header">
+  <a class="brand" href={`${base}/`} aria-label="AiAgentGuide 首页">
+    <span class="brand-mark">A<i>i</i></span>
+    <span class="brand-text">
+      <b>AiAgentGuide</b>
+      <span>AI Agent 知识沉淀</span>
+    </span>
+  </a>
+
+  <nav class="site-nav" aria-label="主导航">
+    <a href={`${book}/introduction/`}>前言</a>
+    <a href={`${base}/#contents`} class:list={[{ 'is-active': active === 'home' }]}>全书目录</a>
+    <a href={`${book}/qa/`} class:list={[{ 'is-active': active === 'qa' }]}>面试题库</a>
+    <a href={`${root}/3-测验/index.html`}>测验</a>
+    <a href={repo} target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a>
+  </nav>
+
+  <div class="header-tools">
+    <button class="search-trigger" type="button" data-search-open aria-label="搜索全书">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+      <span>搜索知识点 / 题号</span>
+      <kbd>/</kbd>
+    </button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮/暗主题">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg>
+    </button>
+    {showMenu ? (
+      <button class="icon-btn menu-btn" type="button" data-rail-toggle aria-label="展开目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    ) : (
+      <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="打开导航">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    )}
+  </div>
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a href={`${base}/`}>首页 / 全书目录</a>
+    <a href={`${book}/introduction/`}>前言</a>
+    <a href={`${book}/qa/`}>面试题库 · 开放题</a>
+    <a href={`${root}/3-测验/index.html`}>测验工具</a>
+    <a href={repo} target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+  </nav>
+</header>

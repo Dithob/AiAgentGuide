@@ -1,0 +1,26 @@
+{
+  "name": "aiagentguide-web-book",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AiAgentGuide 成书流水线：Markdown 主稿 → Astro 网页书 / 单文件 HTML / EPUB / PDF",
+  "scripts": {
+    "sync": "node scripts/sync-content.mjs",
+    "master": "node scripts/build-master.mjs",
+    "export": "node scripts/export.mjs",
+    "export:pdf": "node scripts/export.mjs pdf",
+    "export:epub": "node scripts/export.mjs epub",
+    "export:html": "node scripts/export.mjs html",
+    "dev": "node scripts/sync-content.mjs && astro dev",
+    "build": "node scripts/sync-content.mjs && astro build",
+    "all": "node scripts/sync-content.mjs && node scripts/build-master.mjs && node scripts/export.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "astro": "^7.5.3",
+    "jszip": "^3.10.2",
+    "marked": "^18.4.4",
+    "remark-breaks": "^4.0.0"
+  }
+}

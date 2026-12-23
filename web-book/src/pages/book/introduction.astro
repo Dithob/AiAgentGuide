@@ -1,0 +1,91 @@
+---
+import BookLayout from '../../layouts/BookLayout.astro';
+import toc from '../../data/toc.json';
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const book = `${base}/book`;
+const root = base.replace(/\/astro$/, '');
+const stats = toc.stats as any;
+const firstKb = (toc.kb as any[])[0];
+const repo = 'https://github.com/Dithob/AiAgentGuide';
+---
+
+<BookLayout
+  title="前言 · 怎么读这本书"
+  description="AiAgentGuide 的前言：为什么把 29 章教程笔记按知识点重排，四卷各讲什么，以及怎样把这本书当作学习、面试和查漏的工具。"
+  active="home"
+  showRail={true}
+  railKind="intro"
+  readKey="intro"
+  showToolbar={true}
+>
+  <div class="crumbs">
+    <div>
+      <a href={`${base}/#contents`}>全书目录</a>
+      <span class="sep">/</span>
+      <span>前言</span>
+    </div>
+    <div class="right">约 6 分钟阅读</div>
+  </div>
+
+  <div class="kicker">
+    <span class="num">序</span>
+    <span class="label">前言 · 怎么读这本书</span>
+  </div>
+
+  <h1 class="page-title">写在前面</h1>
+  <p class="page-sub">这本网页书来自一份 29 章的 AI Agent 教程笔记。我们按知识点重排了内容，又在旁边配了开放题和测验，方便你学完之后真的讲得出来。</p>
+
+  <div class="page-meta">
+    <span class="chip accent">知识点 · 开放题 · 测验</span>
+    <span class="chip">随笔记持续更新</span>
+    <a class="chip" href={repo} target="_blank" rel="noopener" style="text-decoration: none;">GitHub 仓库 ↗</a>
+  </div>
+
+  <div class="toc-box">
+    <button class="toc-head" type="button" aria-label="折叠本页目录">
+      <span>本页目录</span>
+      <span class="sign">−</span>
+    </button>
+    <ol>
+      <li><a href="#why">为什么要重排一遍</a></li>
+      <li><a href="#volumes">四卷分别在讲什么</a></li>
+      <li><a href="#how">三种读法</a></li>
+      <li><a href="#source">配套内容与来源</a></li>
+    </ol>
+  </div>
+
+  <article class="prose">
+    <h2 id="why">为什么要重排一遍</h2>
+    <p>原教程按章节往前走，从模型原理、提示词，一路讲到工具调用、记忆、多 Agent 和评测。第一次跟着读通常没问题，但过一阵子想回头查某个概念，就得靠印象猜它落在哪一章；面试前想把常被追问的地方快速过一遍，翻起来更费劲。</p>
+    <p>这本书把分散在不同章节里的同一件事并到了一起，按知识点重新编排。每条先给结论，再解释它为什么成立，接着才是做法、边界和容易答错的地方。同一件事只讲一次，前后需要关联时用链接接上，不用抱着对比表来回翻。</p>
+    <p>它保留了学习笔记的直白和密度，但没有把表格和名词堆当成正文。读一条时，你会先看到三句话：它是什么、为什么、哪里容易错；赶时间只看那里也够。</p>
+
+    <h2 id="volumes">四卷分别在讲什么</h2>
+    <p>第一卷从模型这一侧讲起。一次调用怎么计费、一段话怎么被模型读进去、提示词和检索来的资料为什么会影响回答，都在这一卷里。<a href={`${book}/kb/01/`}>01 · Agent 全景与能力框架</a> 是入口，后面几篇补上 Token、Transformer、训练过程和 Prompt 这些底座。</p>
+    <p>第二卷开始搭骨架：一个模型要补上哪些部件才能自己转起来，循环什么时候停，哪些操作可以放手让它做、哪些必须先问人。<a href={`${book}/kb/10/`}>10 · Agent 定义、四模块与三形态光谱</a> 先把整体结构铺开，后面再落到运行时链路、权限、工具参数和多个工具的配合。</p>
+    <p>第三卷处理“跑起来之后”的麻烦。对话变长会忘事，上下文塞满会挤掉重要信息，工具一多会选错或陷入循环。这一卷从 <a href={`${book}/kb/17/`}>17 · Prompt 模板化与 PromptOps</a> 讲到记忆、任务分类、沙箱和 Harness，都是把 demo 推向稳定运行时绕不开的工程问题。</p>
+    <p>第四卷面向落地与判断：工具协议 MCP、多 Agent 与 LangGraph、命令行和浏览器里的 Agent，以及评测、安全和部署。读到最后，你会更清楚一个 Agent 到底靠不靠谱，该从哪里看它的表现。可以从 <a href={`${book}/kb/26/`}>26 · Function Calling 与工具设计</a> 读起。</p>
+
+    <h2 id="how">三种读法</h2>
+    <p><strong>从头学一遍。</strong>跟着目录从第一卷的第一条读下去。遇到表格和代码先看结论句，再回头对照细节；每条结尾的“追问”可以顺手点开，它会把你带到对应的开放题。读累了不必硬撑，第二天从上次停下的知识点接着看。</p>
+    <p><strong>准备面试。</strong>直接去 <a href={`${book}/qa/`}>开放题口述题库</a>，按知识点分组，先合上答案自己讲一遍。讲不顺就点回对应的知识点条目，看完再回来重讲一次。题目按追问深度排，越往后越接近真实面试里的连续追问；每道题下面还标了容易踩的坑。</p>
+    <p><strong>平时查漏。</strong>左侧目录按卷和知识点排好，右上角的搜索同时覆盖知识点标题、摘要和题号。想起一个模糊的词，直接搜；找到条目后，开头三行结论通常就够用了。想检验自己是不是真记住了，再去 <a href={`${root}/3-测验/index.html`}>测验工具</a> 组一套选择题。</p>
+
+    <h2 id="source">配套内容与来源</h2>
+    <p>知识点后面是 <a href={`${book}/qa/`}>面试开放题</a>，共 {stats.qaTotal} 道，覆盖 {stats.qa} 个知识点条目；题目都从教程里的思考题和易错点改写而来，不是独立编的题库。再往后是 {stats.quiz} 道选择题组成的测验工具，做错的题会留在错题池里，下次组卷优先遇到。</p>
+    <p>书里的知识点来自 <code>1-知识库/</code> 下的 Markdown 笔记，开放题来自 <code>2-面试题库/开放题/</code>，测验题库的唯一数据源是 <code>3-测验/bank.json</code>。网页书本身由仓库里的 <code>web-book/</code> 工程从主稿生成：改一处 Markdown，重新跑一次构建，网页、EPUB 和 PDF 会一起更新。</p>
+    <p>这份笔记会随着学习继续补充和修订。发现概念讲错了、链接失效，或者某句话读起来别扭，欢迎到 <a href={repo} target="_blank" rel="noopener">GitHub 仓库</a> 提 issue；想一起补条目也随时欢迎。</p>
+  </article>
+
+  <nav class="pager" aria-label="前言导航">
+    <a href={`${base}/#contents`}>
+      <span class="dir">← 返回</span>
+      <span class="ttl">全书目录</span>
+    </a>
+    <a class="next" href={`${book}/kb/${firstKb.num}/`}>
+      <span class="dir">开始阅读 →</span>
+      <span class="ttl">{firstKb.num} · {firstKb.title}</span>
+    </a>
+  </nav>
+</BookLayout>

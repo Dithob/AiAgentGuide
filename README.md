@@ -59,6 +59,19 @@
 **改题**：只改 `3-测验/bank.json`，然后 `npm run sync`（= build → test）。`index.html` 是生成产物，别手改。
 完整字段与权重规则见 `AGENTS.md`。
 
+## 网页书与电子书（Markdown 主稿 → 多格式）
+
+一份 Markdown 主稿，程序化产出四种成品，排版只维护 CSS：
+
+| 成品 | 位置 | 入口 |
+| :--- | :--- | :--- |
+| Astro 网页书 | `astro/`（线上 `/AiAgentGuide/astro/`，阅读页在其下 `/book/`） | 源码 `web-book/` |
+| Markdown 主稿 | `book-src/AiAgentGuide.md` | 唯一主稿（可单独维护） |
+| 单文件 HTML | `book-export/AiAgentGuide.html` | 离线可读 |
+| EPUB / PDF | `book-export/AiAgentGuide.epub` · `.pdf` | 电子书 / A4 打印 |
+
+流水线与命令见 [`web-book/README.md`](web-book/README.md)：`sync-content` → `build-master` → `export` → `astro build`。
+
 ## 多端同步（换设备不丢错题）
 
 1. 测验页工具栏 → **☁️ 同步** → 展开面板

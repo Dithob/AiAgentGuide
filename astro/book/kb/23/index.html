@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Harness 工程：模型之外的整套基础设施 · AiAgentGuide</title><meta name="description" content="三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。"><meta name="generator" content="Astro v7.5.3"><link rel="icon" type="image/svg+xml" href="/AiAgentGuide/astro/favicon.svg"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aag-book-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+          var f = localStorage.getItem('aag-book-font');
+          if (f) document.documentElement.style.setProperty('--reading-size', f + 'px');
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/AiAgentGuide/astro/_astro/BookLayout.EeF2_OEs.css"></head><body class="has-toolbar" data-base="/AiAgentGuide/astro" data-read-key="kb-23"><div class="progress-bar" id="progress-bar" aria-hidden="true"></div><header class="site-header"><a class="brand" href="/AiAgentGuide/astro/" aria-label="AiAgentGuide 首页"><span class="brand-mark">A<i>i</i></span><span class="brand-text"><b>AiAgentGuide</b><span>AI Agent 知识沉淀</span></span></a><nav class="site-nav" aria-label="主导航"><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/#contents" class="is-active">全书目录</a><a href="/AiAgentGuide/astro/book/qa/">面试题库</a><a href="/AiAgentGuide/3-测验/index.html">测验</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a></nav><div class="header-tools"><button class="search-trigger" type="button" data-search-open aria-label="搜索全书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><span>搜索知识点 / 题号</span><kbd>/</kbd></button><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮/暗主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg></button><button class="icon-btn menu-btn" type="button" data-rail-toggle aria-label="展开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav class="mobile-nav" aria-label="移动端导航"><a href="/AiAgentGuide/astro/">首页 / 全书目录</a><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题</a><a href="/AiAgentGuide/3-测验/index.html">测验工具</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub 仓库 ↗</a></nav></header><div class="shell"><aside class="rail" id="book-rail" aria-label="全书目录"><a class="rail-back" href="/AiAgentGuide/astro/#contents">← 返回目录</a><div class="rail-cap">目录</div><a href="/AiAgentGuide/astro/book/introduction/" data-read-key="intro" class="rail-item"><span class="n">序</span><span class="t">前言 · 怎么读这本书<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第一卷 · 模型与 Agent 基础</div><a href="/AiAgentGuide/astro/book/kb/01/" data-read-key="kb-01" class="rail-item"><span class="n">01</span><span class="t">Agent 全景与能力框架<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/02/" data-read-key="kb-02" class="rail-item"><span class="n">02</span><span class="t">Token 与上下文经济学<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/03/" data-read-key="kb-03" class="rail-item"><span class="n">03</span><span class="t">Transformer 架构与位置编码<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/04/" data-read-key="kb-04" class="rail-item"><span class="n">04</span><span class="t">模型训练三阶段<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/05/" data-read-key="kb-05" class="rail-item"><span class="n">05</span><span class="t">Prompt 工程<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/06/" data-read-key="kb-06" class="rail-item"><span class="n">06</span><span class="t">Embedding 与向量检索<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/07/" data-read-key="kb-07" class="rail-item"><span class="n">07</span><span class="t">Function Calling<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/08/" data-read-key="kb-08" class="rail-item"><span class="n">08</span><span class="t">LLM 选型与 API 范式<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/09/" data-read-key="kb-09" class="rail-item"><span class="n">09</span><span class="t">思维框架：从 CoT 到 Reflection<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第二卷 · Agent 的骨架与工程基石</div><a href="/AiAgentGuide/astro/book/kb/10/" data-read-key="kb-10" class="rail-item"><span class="n">10</span><span class="t">Agent 定义、四模块与三形态光谱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/11/" data-read-key="kb-11" class="rail-item"><span class="n">11</span><span class="t">运行时链路与意图调度<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/12/" data-read-key="kb-12" class="rail-item"><span class="n">12</span><span class="t">操作可逆性与授权范围<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/13/" data-read-key="kb-13" class="rail-item"><span class="n">13</span><span class="t">Agent Loop 与多轮对话<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/14/" data-read-key="kb-14" class="rail-item"><span class="n">14</span><span class="t">工具 Schema 设计与异常处理<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/15/" data-read-key="kb-15" class="rail-item"><span class="n">15</span><span class="t">多工具协作与调用链成本<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/16/" data-read-key="kb-16" class="rail-item"><span class="n">16</span><span class="t">Agent 的边界与混合架构<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第三卷 · 工程化实践</div><a href="/AiAgentGuide/astro/book/kb/17/" data-read-key="kb-17" class="rail-item"><span class="n">17</span><span class="t">Prompt 模板化与 PromptOps<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/18/" data-read-key="kb-18" class="rail-item"><span class="n">18</span><span class="t">上下文工程与消息裁剪<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/19/" data-read-key="kb-19" class="rail-item"><span class="n">19</span><span class="t">ReAct 循环与推理范式家族<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/20/" data-read-key="kb-20" class="rail-item"><span class="n">20</span><span class="t">Agent 记忆系统<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/21/" data-read-key="kb-21" class="rail-item"><span class="n">21</span><span class="t">任务分类与多 Agent 选型<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/22/" data-read-key="kb-22" class="rail-item"><span class="n">22</span><span class="t">Agent 运行时与安全沙箱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/23/" data-read-key="kb-23" aria-current="page" class="rail-item is-current"><span class="n">23</span><span class="t">Harness 工程：模型之外的整套基础设施<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/24/" data-read-key="kb-24" class="rail-item"><span class="n">24</span><span class="t">RAG：检索增强生成<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/25/" data-read-key="kb-25" class="rail-item"><span class="n">25</span><span class="t">LLM-Wiki：知识编译与持久化<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第四卷 · 生产、评测与前沿</div><a href="/AiAgentGuide/astro/book/kb/26/" data-read-key="kb-26" class="rail-item"><span class="n">26</span><span class="t">Function Calling 与工具设计<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/27/" data-read-key="kb-27" class="rail-item"><span class="n">27</span><span class="t">MCP：工具的标准化接口<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/28/" data-read-key="kb-28" class="rail-item"><span class="n">28</span><span class="t">Skills：工具的组合与复用<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/29/" data-read-key="kb-29" class="rail-item"><span class="n">29</span><span class="t">CLI 能力：Agent 操作本地工具<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/30/" data-read-key="kb-30" class="rail-item"><span class="n">30</span><span class="t">多 Agent 系统架构<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/31/" data-read-key="kb-31" class="rail-item"><span class="n">31</span><span class="t">LangGraph 与状态机<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/32/" data-read-key="kb-32" class="rail-item"><span class="n">32</span><span class="t">主流 Agent 框架对比<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/33/" data-read-key="kb-33" class="rail-item"><span class="n">33</span><span class="t">Dify、Coze 与可视化编排<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/34/" data-read-key="kb-34" class="rail-item"><span class="n">34</span><span class="t">CLI Agent：命令行智能助手<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/35/" data-read-key="kb-35" class="rail-item"><span class="n">35</span><span class="t">GUI Agent：浏览器自动化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/36/" data-read-key="kb-36" class="rail-item"><span class="n">36</span><span class="t">Agent 评估与可观测性<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/37/" data-read-key="kb-37" class="rail-item"><span class="n">37</span><span class="t">Agent 安全与防护<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/38/" data-read-key="kb-38" class="rail-item"><span class="n">38</span><span class="t">Agent 部署与运维<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/39/" data-read-key="kb-39" class="rail-item"><span class="n">39</span><span class="t">推理框架与模型服务化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/40/" data-read-key="kb-40" class="rail-item"><span class="n">40</span><span class="t">Jev 决策模型：Agent 的反射神经<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/41/" data-read-key="kb-41" class="rail-item"><span class="n">41</span><span class="t">Agent 技术展望<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-extra"><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题 <span>90 题</span></a><a href="/AiAgentGuide/astro/#contents">全书目录 <span>41 条</span></a></div></aside><div class="rail-scrim" data-rail-close></div><main class="stage"><div class="page"><div class="crumbs"><div><a href="/AiAgentGuide/astro/#contents">全书目录</a><span class="sep">/</span><span>第 23 条 · 第三卷</span></div><div class="right">约 24 分钟阅读</div></div><div class="kicker"><span class="num">23</span><span class="label">第三卷 · 知识点</span></div><h1 class="page-title">Harness 工程：模型之外的整套基础设施</h1><p class="page-sub">三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。</p><div class="page-meta"><span class="chip accent">Harness</span><span class="chip accent">工程化</span><span class="chip accent">Hooks</span><span class="chip accent">面试必问</span><span class="chip">来源 ch10 §10.1~10.6</span><a class="chip" href="/AiAgentGuide/astro/book/qa/23/" style="text-decoration: none;">配套开放题 →</a></div><div class="toc-box"><button class="toc-head" type="button" aria-label="折叠本条目录"><span>本条内容</span><span class="sign">−</span></button><ol><li><a href="#-30-秒结论">🎯 30 秒结论</a></li><li><a href="#-你的原文记录">📌 你的原文记录</a></li><li><a href="#一三范式嵌套一张表--一个判断">一、三范式嵌套：一张表 + 一个判断</a></li><li><a href="#二六大组件--四大硬伤背这张表就够">二、六大组件 ↔ 四大硬伤（背这张表就够）</a></li><li><a href="#三hooksharness-的安全网">三、Hooks：Harness 的安全网</a></li><li><a href="#四八条最佳实践--对应的既有结论">四、八条最佳实践 × 对应的既有结论</a></li><li><a href="#️-易错点">⚠️ 易错点</a></li><li><a href="#-面试怎么答口述模板">🎤 面试怎么答（口述模板）</a></li><li><a href="#-关联">🔗 关联</a></li></ol></div><article class="prose"><blockquote>
+<p><strong>来源</strong>：ch10 §10.1~10.6　|　<strong>整理</strong>：2026-09-18　|　<strong>最后核对</strong>：2026-09-18<br>
+<strong>标签</strong>：#Harness #工程化 #Hooks #面试必问　|　<strong>关联</strong>：22（Runtime 与 Sandbox）、18（上下文工程）、17（PromptOps）、25（AGENTS.md）<br>
+<strong>定位</strong>：22 讲的是「循环跑在什么上面、被什么约束」，本篇讲「<strong>除了模型本身，还要搭哪些东西，模型的能力才能真正兑现</strong>」。</p>
+</blockquote>
+<div class="tldr">
+<div class="tldr-kicker">⚡ TL;DR · 先看这三行，下面正文是参考资料</div>
+<ul>
+<li><strong>一句话</strong>：三个范式是<strong>嵌套不是替代</strong>（Prompt ⊂ Context ⊂ Harness）——<strong>变量是 Harness，不是 Model</strong>。</li>
+<li><strong>三要点</strong>：①边际产出已转移：调 Prompt 三个月可能 +20%，Context 工程 +30~50%，搭对 Harness <strong>两周 +47pp</strong>；②裸 LLM 四大硬伤（无工作环境/不能执行代码/知识过时/无记忆）<strong>↔ Harness 六大组件一一补上</strong>；③<strong>Hooks 是安全网</strong>：pre / post / error / approval 四类，能在<strong>执行前</strong>拦截错误决策。</li>
+<li><strong>追问</strong>：Harness 的六大组件分别解决什么问题？（→ <a href="/AiAgentGuide/astro/book/qa/23/">O-44</a>）</li>
+</ul>
+</div>
+<hr>
+<h2 id="-30-秒结论">🎯 30 秒结论</h2>
+<ol>
+<li><strong>三个范式是嵌套不是替代</strong>：Prompt ⊂ Context ⊂ Harness。Harness 工程师必须懂 Context，Context 工程师必须懂 Prompt——<strong>包得住，不是取代</strong>。</li>
+<li><strong>边际产出已经转移</strong>：调 Prompt 三个月可能只 +20%，做 Context 工程 +30~50%，而搭对 Harness <strong>两周 +47pp</strong>。<strong>同样的模型，换个外壳，效果差出一整个量级。</strong></li>
+<li>核心命题：<strong>变量是 Harness，不是 Model</strong>。所以面试问”怎么提升 Agent 效果”时，别急着答”换个更强的模型”。</li>
+<li>裸 LLM 有<strong>四大硬伤</strong>：无工作环境、不能执行代码、知识过时/截止、无记忆且难协作。Harness 的<strong>六大组件</strong>一一对应补上。</li>
+<li><strong>Hooks 是安全网</strong>：pre / post / error / approval 四类，即使 Agent 决策出错，也能在<strong>执行前</strong>拦截。</li>
+<li>八条最佳实践：最小权限、最大轮次、沙箱隔离、知识注入、上下文管理、可观测性、自验证、渐进授权——<strong>每一条都能对应到前面某个条目的结论</strong>。</li>
+</ol>
+<hr>
+<h2 id="-你的原文记录">📌 你的原文记录</h2>
+<blockquote>
+<p>来源：<code>0-记录区/ch10-Harness 工程：大脑的工程化外壳.md</code>。<strong>保真收录，不改写。</strong></p>
+</blockquote>
+<p><strong>① 三个范式对比（原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">Prompt Engineering</th>
+<th align="left">Context Engineering</th>
+<th align="left">Harness Engineering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>关注点</strong></td>
+<td align="left">怎么写指令</td>
+<td align="left">怎么管理对话上下文</td>
+<td align="left">怎么搭建整套基础设施</td>
+</tr>
+<tr>
+<td align="left"><strong>典型操作</strong></td>
+<td align="left">改措辞、加示例、调格式</td>
+<td align="left">设计窗口策略、注入中间件</td>
+<td align="left">选沙箱、配权限、搭可观测</td>
+</tr>
+<tr>
+<td align="left"><strong>边际产出</strong></td>
+<td align="left">低（调3个月只+20%）</td>
+<td align="left">中（+30-50%）</td>
+<td align="left">高（2周+47pp）</td>
+</tr>
+<tr>
+<td align="left"><strong>代表项目</strong></td>
+<td align="left">ChatGPT prompt 模板</td>
+<td align="left">RAG、滑动窗口</td>
+<td align="left">Claude Code、Codex、Cursor</td>
+</tr>
+<tr>
+<td align="left"><strong>裸模型硬伤</strong></td>
+<td align="left">输出格式不稳定</td>
+<td align="left">无记忆、信息腐烂</td>
+<td align="left">无工作环境、不能执行代码</td>
+</tr>
+</tbody>
+</table>
+<p><strong>② 核心洞察（原文）</strong></p>
+<blockquote>
+<p>三个阶段是<strong>嵌套关系</strong>，不是替代关系。Harness 工程师必须懂 Context 工程，Context 工程师必须懂 Prompt 工程。但工程效益的<strong>边际产出</strong>已经从 Prompt 转移到了 Harness。</p>
+</blockquote>
+<p><strong>③ 六大组件（原文 mermaid，原样保留）</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">flowchart</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LR</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    LLM</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"🧠 裸 LLM"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#E36209;--shiki-dark:#FFAB70"> P</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"四大硬伤"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        P1</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"无工作环境"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">P2</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"不能执行"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        P3</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"知识过时"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">P4</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"无记忆 / 难协作"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    subgraph</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> H</span><span style="color:#24292E;--shiki-dark:#E1E4E8">["</span><span style="color:#E36209;--shiki-dark:#FFAB70">Agent Harness</span><span style="color:#24292E;--shiki-dark:#E1E4E8">：</span><span style="color:#E36209;--shiki-dark:#FFAB70">六大能力</span><span style="color:#24292E;--shiki-dark:#E1E4E8">"]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        H1</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"① 文件系统 + Git"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H2</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"② 沙箱执行"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        H3</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"③ AGENTS.md / Prompt"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H4</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"④ Web Search + MCP"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">        H5</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"⑤ 上下文工程"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H6</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"⑥ 编排 + Hooks"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    end</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    A</span><span style="color:#D73A49;--shiki-dark:#F97583">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"🤖 工程级 Agent"</span><span style="color:#D73A49;--shiki-dark:#F97583">]</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    LLM </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> P</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    P1 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> H1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">P2 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> H2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">P3 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> H3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">P3 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> H4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">P4 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> H5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">P4 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> H6</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">    H1 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> A</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H2 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> A</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H3 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> A</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H4 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> A</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H5 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> A</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#E36209;--shiki-dark:#FFAB70">H6 </span><span style="color:#D73A49;--shiki-dark:#F97583">--></span><span style="color:#E36209;--shiki-dark:#FFAB70"> A</span></span></code></pre>
+<p><strong>④ Hooks 四种类型（原文）</strong></p>
+<blockquote>
+<p>① <strong>pre-hook</strong>：执行前检查——参数校验、权限检查、成本预估<br>
+② <strong>post-hook</strong>：执行后验证——结果校验、格式检查、日志记录<br>
+③ <strong>error-hook</strong>：异常时处理——重试策略、降级方案、告警通知<br>
+④ <strong>approval-hook</strong>：高危操作审批——暂停执行，等待人工确认<br>
+Hooks 是 Harness 的<strong>安全网</strong>——即使 Agent 决策出错，Hooks 也能在执行前拦截。</p>
+</blockquote>
+<p><strong>⑤ 设计最佳实践清单（原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">原则</th>
+<th align="left">具体做法</th>
+<th align="left">避免的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>最小权限</strong></td>
+<td align="left">工具白名单只列必需工具，高危操作需审批</td>
+<td align="left">误操作、数据泄露</td>
+</tr>
+<tr>
+<td align="left"><strong>最大轮次限制</strong></td>
+<td align="left">设置 max-turns（一般 10-20），防止无限循环</td>
+<td align="left">Token 耗尽、死循环</td>
+</tr>
+<tr>
+<td align="left"><strong>沙箱隔离</strong></td>
+<td align="left">代码执行在沙箱中，资源受限、网络受限</td>
+<td align="left">恶意代码、资源耗尽</td>
+</tr>
+<tr>
+<td align="left"><strong>知识注入</strong></td>
+<td align="left">AGENTS.md 写明项目规则、架构说明、编码约定</td>
+<td align="left">知识过时、违反约定</td>
+</tr>
+<tr>
+<td align="left"><strong>上下文管理</strong></td>
+<td align="left">滑动窗口 + 摘要压缩 + 关键信息保留</td>
+<td align="left">信息腐烂、忘记约束</td>
+</tr>
+<tr>
+<td align="left"><strong>可观测性</strong></td>
+<td align="left">全链路日志：每步输入/输出/耗时/Token</td>
+<td align="left">无法调试、无法回溯</td>
+</tr>
+<tr>
+<td align="left"><strong>自验证</strong></td>
+<td align="left">工具执行结果在沙箱中自动验证合理性</td>
+<td align="left">幻觉、错误结果</td>
+</tr>
+<tr>
+<td align="left"><strong>渐进授权</strong></td>
+<td align="left">简单任务严约束，复杂任务宽约束</td>
+<td align="left">过度约束无法完成任务</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑥ 八股 Q1 / Q3（原文）</strong></p>
+<blockquote>
+<p><strong>Harness Engineering</strong>：为 AI Agent 搭建模型之外的整套基础设施——文件系统、沙箱、知识注入、工具协议、上下文管理、编排 Hooks。核心观点是”变量是 Harness，不是 Model”。<br>
+<strong>与 Prompt Engineering 的区别</strong>：Prompt Engineering 关注怎么写指令（一次性对话艺术），Harness Engineering 关注怎么搭基础设施（让 Agent 能真正干活）。两者是<strong>嵌套关系</strong>而非替代——Harness 包含 Context，Context 包含 Prompt，但边际产出已从 Prompt 转移到 Harness。<br>
+面试要点：不要说”取代 Prompt”，要说”嵌套包含 Prompt，但工程效益的边际产出已转移”。</p>
+<p><strong>六大组件分别解决什么问题</strong>：① 文件系统 → 无工作环境；② 沙箱执行 → 不能执行代码；③ AGENTS.md → 知识过时；④ Web Search + MCP → 知识截止日期；⑤ 上下文工程 → 无记忆与信息腐烂；⑥ 编排 + Hooks → 无法协作（多 Agent 调度 + pre/post/error/approval hooks）。</p>
+</blockquote>
+<hr>
+<h2 id="一三范式嵌套一张表--一个判断">一、三范式嵌套：一张表 + 一个判断</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│  Harness Engineering   选沙箱 · 配权限 · 搭可观测 · 编排   │</span></span>
+<span class="line"><span>│  ┌───────────────────────────────────────────────────┐  │</span></span>
+<span class="line"><span>│  │  Context Engineering   窗口策略 · 注入中间件 · RAG   │  │</span></span>
+<span class="line"><span>│  │  ┌─────────────────────────────────────────────┐  │  │</span></span>
+<span class="line"><span>│  │  │  Prompt Engineering   措辞 · 示例 · 输出格式   │  │  │</span></span>
+<span class="line"><span>│  │  └─────────────────────────────────────────────┘  │  │</span></span>
+<span class="line"><span>│  └───────────────────────────────────────────────────┘  │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────┘</span></span>
+<span class="line"><span>        边际产出：低 ──────────► 中 ──────────► 高</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th align="left">问法</th>
+<th align="left">该答哪一层</th>
+<th align="left">为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">“模型老是输出格式不对”</td>
+<td align="left"><strong>Prompt</strong></td>
+<td align="left">结构/格式/示例层的问题，改措辞与输出工程（见 <a href="/AiAgentGuide/astro/book/kb/17/">17</a>）</td>
+</tr>
+<tr>
+<td align="left">“聊久了它忘了前面的约束”</td>
+<td align="left"><strong>Context</strong></td>
+<td align="left">窗口装不下 / 信息腐烂，要裁剪与压缩（见 <a href="/AiAgentGuide/astro/book/kb/18/">18</a>）</td>
+</tr>
+<tr>
+<td align="left">“它能说会道，但干不了活”</td>
+<td align="left"><strong>Harness</strong></td>
+<td align="left">缺文件系统、沙箱、工具协议——<strong>不是模型问题，是没有手脚和工作环境</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>一句话判断法</strong>：<strong>说得出但做不到 → Harness 问题；做得到但记不住 → Context 问题；记得住但说不好 → Prompt 问题。</strong></p>
+</blockquote>
+<p><strong>为什么边际产出会转移</strong>：Prompt 能调的空间受限于”模型本来会不会”；Context 决定”它每次能看到什么”；而 Harness 决定”<strong>它到底有没有手、有没有记忆、有没有反馈闭环</strong>”。前两者是在既有能力上优化，后者是<strong>把能力兑现成结果</strong>。</p>
+<hr>
+<h2 id="二六大组件--四大硬伤背这张表就够">二、六大组件 ↔ 四大硬伤（背这张表就够）</h2>
+<table>
+<thead>
+<tr>
+<th align="left">#</th>
+<th align="left">组件</th>
+<th align="left">补的硬伤</th>
+<th align="left">没有它会怎样</th>
+<th align="left">呼应条目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">①</td>
+<td align="left"><strong>文件系统 + Git</strong></td>
+<td align="left">无工作环境</td>
+<td align="left">Agent 只能”在空中编代码”——没有项目目录、跑不了测试、改完无法回滚</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">②</td>
+<td align="left"><strong>沙箱执行</strong></td>
+<td align="left">不能执行</td>
+<td align="left">写出来的代码没人验证，对错全靠模型自述</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/22/">22</a></td>
+</tr>
+<tr>
+<td align="left">③</td>
+<td align="left"><strong>AGENTS.md / Prompt</strong></td>
+<td align="left">知识过时</td>
+<td align="left">不知道项目用什么框架、有什么约定，反复违反</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/25/">25</a>、<a href="/AiAgentGuide/astro/book/kb/17/">17</a></td>
+</tr>
+<tr>
+<td align="left">④</td>
+<td align="left"><strong>Web Search + MCP</strong></td>
+<td align="left">知识截止</td>
+<td align="left">不知道训练截止之后发生的事，调不了实时 API</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/24/">24</a>（MCP 与检索）</td>
+</tr>
+<tr>
+<td align="left">⑤</td>
+<td align="left"><strong>上下文工程</strong></td>
+<td align="left">无记忆 / 信息腐烂</td>
+<td align="left">长任务越跑越偏，Token 越堆越贵</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/18/">18</a></td>
+</tr>
+<tr>
+<td align="left">⑥</td>
+<td align="left"><strong>编排 + Hooks</strong></td>
+<td align="left">无法协作</td>
+<td align="left">单 Agent 干不了复杂活，出错也没人拦</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/21/">21</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>记忆锚点</strong>：<strong>“文件系统 + 沙箱”让它能干活；“AGENTS.md + 搜索”让它知道该干什么；“上下文 + 编排”让它干得久、干得稳。</strong></p>
+</blockquote>
+<hr>
+<h2 id="三hooksharness-的安全网">三、Hooks：Harness 的安全网</h2>
+<table>
+<thead>
+<tr>
+<th align="left">类型</th>
+<th align="left">时机</th>
+<th align="left">做什么</th>
+<th align="left">工程例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>pre-hook</strong></td>
+<td align="left">执行前</td>
+<td align="left">参数校验、权限检查、<strong>成本预估</strong></td>
+<td align="left">工具参数 schema 校验；估算本次调用 token 是否超预算</td>
+</tr>
+<tr>
+<td align="left"><strong>post-hook</strong></td>
+<td align="left">执行后</td>
+<td align="left">结果校验、格式检查、日志记录</td>
+<td align="left">返回值是否符合 schema；把耗时/Token 记进 Trace</td>
+</tr>
+<tr>
+<td align="left"><strong>error-hook</strong></td>
+<td align="left">异常时</td>
+<td align="left">重试、降级、告警</td>
+<td align="left">临时性故障重试（见 <a href="/AiAgentGuide/astro/book/kb/14/">14</a>），逻辑性错误把错误回喂给 LLM</td>
+</tr>
+<tr>
+<td align="left"><strong>approval-hook</strong></td>
+<td align="left">高危操作</td>
+<td align="left">暂停执行，等人工确认</td>
+<td align="left">删库、改配置、发外部请求前停一下（呼应 <a href="/AiAgentGuide/astro/book/kb/12/">12</a> 的<strong>可逆性</strong>判据）</td>
+</tr>
+</tbody>
+</table>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>LLM 决定调用工具</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ▼</span></span>
+<span class="line"><span>pre-hook ──不过──► 拒绝（参数/权限/成本）</span></span>
+<span class="line"><span>      │通过</span></span>
+<span class="line"><span>      ▼</span></span>
+<span class="line"><span>   执行（沙箱内）</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ├─成功──► post-hook（校验 + 记录）──► 回写上下文</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      └─失败──► error-hook（重试 / 降级 / 回喂 LLM）</span></span>
+<span class="line"><span>      </span></span>
+<span class="line"><span>高危操作：approval-hook 在 pre 之后、执行之前插入人工确认</span></span></code></pre>
+<blockquote>
+<p><strong>关键理解</strong>：Hooks 把”安全”从<strong>模型自律</strong>变成了<strong>系统强制</strong>。模型可能一时糊涂要删库，但 approval-hook 不依赖它清醒——<strong>这是 Harness 思路的精髓：不信任单次决策，用结构性拦截兜底。</strong></p>
+</blockquote>
+<hr>
+<h2 id="四八条最佳实践--对应的既有结论">四、八条最佳实践 × 对应的既有结论</h2>
+<table>
+<thead>
+<tr>
+<th align="left">原则</th>
+<th align="left">具体做法</th>
+<th align="left">呼应条目（可以顺带讲出来，显得成体系）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>最小权限</strong></td>
+<td align="left">工具白名单只列必需工具</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/12/">12</a> 判据是<strong>可逆性</strong>；<a href="/AiAgentGuide/astro/book/kb/22/">22</a> 默认拒绝一切、按需开白</td>
+</tr>
+<tr>
+<td align="left"><strong>最大轮次限制</strong></td>
+<td align="left"><code>max-turns</code> 一般 10~20</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/22/">22</a> 死循环检测（<code>max_turns=20</code>、<code>max_tool_errors=3</code>）</td>
+</tr>
+<tr>
+<td align="left"><strong>沙箱隔离</strong></td>
+<td align="left">资源受限、网络受限</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/22/">22</a> 五级隔离 + 三层纵深防御</td>
+</tr>
+<tr>
+<td align="left"><strong>知识注入</strong></td>
+<td align="left">AGENTS.md 写规则/架构/约定</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/25/">25</a> AGENTS.md 是项目”宪法”</td>
+</tr>
+<tr>
+<td align="left"><strong>上下文管理</strong></td>
+<td align="left">滑动窗口 + 摘要 + 关键保留</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/18/">18</a> P0~P4 优先级 + 三级压缩链</td>
+</tr>
+<tr>
+<td align="left"><strong>可观测性</strong></td>
+<td align="left">每步输入/输出/耗时/Token</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/22/">22</a> 可观测层（Tracing / Metrics / Logging）</td>
+</tr>
+<tr>
+<td align="left"><strong>自验证</strong></td>
+<td align="left">结果在沙箱里验证合理性</td>
+<td align="left"><a href="/AiAgentGuide/astro/book/kb/19/">19</a> 六件套；<a href="/AiAgentGuide/astro/book/kb/22/">22</a> Evaluate 步骤</td>
+</tr>
+<tr>
+<td align="left"><strong>渐进授权</strong></td>
+<td align="left">简单任务严约束、复杂任务宽约束</td>
+<td align="left">与”最小权限”看似矛盾，实为<strong>按任务风险动态调权限</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>“渐进授权”为什么和”最小权限”不冲突</strong>：最小权限说的是<strong>默认姿态</strong>（先什么都不给），渐进授权说的是<strong>随任务推进动态放宽</strong>（确认可信后给更多）。一个是起点，一个是变化规则。</p>
+</blockquote>
+<hr>
+<h2 id="️-易错点">⚠️ 易错点</h2>
+<table>
+<thead>
+<tr>
+<th align="left">常见错误说法</th>
+<th align="left">正解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Harness 取代了 Prompt 工程</td>
+<td align="left"><strong>嵌套包含</strong>，不是取代。Harness ⊃ Context ⊃ Prompt</td>
+</tr>
+<tr>
+<td align="left">“换个更强的模型效果就好”</td>
+<td align="left">核心命题是<strong>变量是 Harness 不是 Model</strong>；数据上搭 Harness 两周 +47pp，调 Prompt 三个月 +20%</td>
+</tr>
+<tr>
+<td align="left">Harness 就是”套壳” / 就是 UI</td>
+<td align="left">Harness 包含沙箱、权限、工具协议、上下文管理、编排 Hooks——<strong>是工程基础设施，不是外壳界面</strong></td>
+</tr>
+<tr>
+<td align="left">Hooks 只是日志钩子</td>
+<td align="left">四类：<strong>pre / post / error / approval</strong>，approval 能在高危操作前<strong>暂停等人工</strong>，是权限体系的一部分</td>
+</tr>
+<tr>
+<td align="left">权限给得越少越安全</td>
+<td align="left">还有”<strong>渐进授权</strong>”——过度约束会导致任务完不成；按任务复杂度动态调</td>
+</tr>
+<tr>
+<td align="left">Harness 只解决代码执行</td>
+<td align="left">六大组件还管<strong>知识注入、知识截止、上下文腐烂、多 Agent 协作</strong></td>
+</tr>
+<tr>
+<td align="left"><code>max-turns</code> 设越大越好</td>
+<td align="left">一般 <strong>10~20</strong>；太大是死循环与 Token 耗尽的主要来源</td>
+</tr>
+<tr>
+<td align="left">有了 Hooks 就不需要沙箱</td>
+<td align="left">Hooks 是<strong>应用级拦截</strong>（能拦住已知规则），沙箱是<strong>执行级兜底</strong>（拦住未知后果），两层都要</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-面试怎么答口述模板">🎤 面试怎么答（口述模板）</h2>
+<blockquote>
+<p><strong>问：什么是 Harness Engineering？和 Prompt / Context Engineering 什么关系？</strong><br>
+“三层是<strong>嵌套关系不是替代关系</strong>：<strong>Harness 包含 Context，Context 包含 Prompt</strong>。<br>
+Prompt 工程关注怎么写指令——改措辞、加示例、调格式；Context 工程关注每次给模型看什么——窗口策略、中间件注入、RAG；Harness 工程关注模型之外的整套基础设施——文件系统、沙箱、知识注入、工具协议、上下文管理、编排 Hooks。<br>
+差别在<strong>边际产出</strong>：调 Prompt 三个月可能只提升 20%，做 Context 工程能到 30~50%，而把 Harness 搭对，两周就有 47 个百分点的提升。所以现在的说法是’<strong>变量是 Harness，不是 Model</strong>’。<br>
+但我不认为 Harness 取代了 Prompt——恰恰相反，Harness 工程师必须懂 Context，Context 工程师必须懂 Prompt，是包得住的关系。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：Harness 具体包含哪些东西？</strong><br>
+“六大组件，每个都对应裸模型的一个硬伤：<br>
+① <strong>文件系统 + Git</strong> 解决’无工作环境’——Agent 不能只在空中编代码；② <strong>沙箱执行</strong>解决’不能执行’，写了代码得能跑、能验证；③ <strong>AGENTS.md / Prompt</strong> 解决’知识过时’，不训练也能注入项目规则；④ <strong>Web Search + MCP</strong> 解决’知识截止日期’，能查最新信息、调实时 API；⑤ <strong>上下文工程</strong>解决’无记忆与信息腐烂’；⑥ <strong>编排 + Hooks</strong> 解决’无法协作’。<br>
+Hooks 我单独说下，分四类：<strong>pre</strong>（执行前查参数、权限、成本）、<strong>post</strong>（执行后校验结果、记日志）、<strong>error</strong>（重试、降级、告警）、<strong>approval</strong>（高危操作暂停等人工确认）。它是 Harness 的安全网——<strong>即使 Agent 决策错了，也能在执行前拦下来</strong>。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：让你设计一个 Agent 系统，安全上你会怎么落？</strong><br>
+“我会按八条最佳实践落：工具走<strong>白名单</strong>（最小权限）；循环设 <code>max-turns</code> 10 到 20 防死循环；代码执行一律进<strong>沙箱</strong>（资源与网络都受限）；项目规则写进 <strong>AGENTS.md</strong>；上下文做滑动窗口加摘要压缩；全链路<strong>可观测</strong>（每步输入、输出、耗时、Token 都记）；工具结果在沙箱里<strong>自验证</strong>；最后是<strong>渐进授权</strong>——简单任务严约束、复杂任务宽约束，而不是一刀切。<br>
+其中’渐进授权’和’最小权限’不矛盾：最小权限是<strong>默认姿态</strong>，渐进授权是<strong>随可信度动态放宽</strong>的规则。”</p>
+</blockquote>
+<hr>
+<h2 id="-关联">🔗 关联</h2>
+<ul>
+<li><strong>前置条目</strong>：<a href="/AiAgentGuide/astro/book/kb/22/">22-Agent运行时与安全沙箱</a>（Sandbox / Runtime 是 Harness 的两块拼图）、<a href="/AiAgentGuide/astro/book/kb/18/">18-上下文工程与消息裁剪</a>（组件⑤）、<a href="/AiAgentGuide/astro/book/kb/17/">17-Prompt模板化与PromptOps</a>（组件③的注入方式）</li>
+<li><strong>强关联</strong>：<a href="/AiAgentGuide/astro/book/kb/21/">21-任务分类与多Agent选型</a>（组件⑥编排）、<a href="/AiAgentGuide/astro/book/kb/12/">12-权限与可逆性分级</a>（approval-hook 的判据）、<a href="/AiAgentGuide/astro/book/kb/25/">25-LLM-Wiki与知识持久化</a>（AGENTS.md 与知识注入的落地形态）、<a href="/AiAgentGuide/astro/book/kb/24/">24-RAG检索增强生成</a>（组件④的检索侧）</li>
+<li><strong>开放题</strong>：<code>O-43</code>（三范式嵌套与边际产出）、<code>O-44</code>（六大组件与四大硬伤）、<code>O-45</code>（Hooks 四类与八条最佳实践）</li>
+<li><strong>延伸章节</strong>：第 13 章 Function Calling 与工具设计、第 14 章 MCP、第 21 章 CLI Agent（生产级主循环的 Harness 落地）</li>
+</ul></article><nav class="pager" aria-label="条目导航"><a href="/AiAgentGuide/astro/book/kb/22/"><span class="dir">← 上一条</span><span class="ttl">22 · Agent 运行时与安全沙箱</span></a><a class="next" href="/AiAgentGuide/astro/book/kb/24/"><span class="dir">下一条 →</span><span class="ttl">24 · RAG：检索增强生成</span></a></nav></div></main></div><div class="read-toolbar" role="toolbar" aria-label="阅读工具"><div class="inner"><button class="tool-btn" type="button" data-toc-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>本条目录</button><button class="tool-btn" type="button" data-mark-read data-read-key=""><span class="dot"></span><span data-read-label>标记已读</span></button><button class="tool-btn" type="button" data-font-toggle title="调整正文字号"><span style="font-family: var(--font-serif); font-size: 15px;">Aa</span><span class="badge" data-font-size>16</span></button><button class="tool-btn" type="button" data-focus-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span data-focus-label>专注阅读</span></button></div></div><div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="搜索全书"><div class="search-box"><div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input id="search-input" type="search" placeholder="搜索知识点、题号或关键词…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-hint">输入关键词，搜索 41 个知识点与 90 道开放题</div></div></div></div><script type="application/json" id="book-search-data">{"base":"/AiAgentGuide/astro/book","kb":[{"num":"01","title":"Agent 全景与能力框架","summary":"Agent 与 ChatBot 的差异不在模型，在架构——外挂了工具层 + 记忆层 + 循环控制层。","tags":["Agent基础","面试必问"]},{"num":"02","title":"Token 与上下文经济学","summary":"Token 是计费与容量的最小单位，成本与窗口的几乎所有工程决策都从它推导出来。","tags":["LLM基础","成本优化","面试高频"]},{"num":"03","title":"Transformer 架构与位置编码","summary":"Transformer 抛弃 RNN/CNN 只用 Attention，一次解决\"长距离依赖丢失\"与\"无法并行\"两个致命缺陷。","tags":["底层原理","八股硬骨头"]},{"num":"04","title":"模型训练三阶段","summary":"预训练学知识（占 99%+ 算力）→ SFT 学格式 → RLHF/DPO 学偏好，三段不可互相替代。","tags":["训练流程","SFT","RLHF","DPO"]},{"num":"05","title":"Prompt 工程","summary":"Prompt 三层：System 定\"怎么做\"、User 定\"做什么\"、Context 给背景；System 是安全与一致性的锚。","tags":["Prompt","工程实践"]},{"num":"06","title":"Embedding 与向量检索","summary":"Embedding 把文本映射成高维稠密向量（768~3072 维），是 Agent 外部记忆与知识检索的地基。","tags":["Embedding","RAG","相似度"]},{"num":"07","title":"Function Calling","summary":"LLM 只负责\"决定\"，不负责\"执行\"——它输出结构化调用，真正的执行由你的代码完成，结果再注入回模型。","tags":["工具调用","Agent基石"]},{"num":"08","title":"LLM 选型与 API 范式","summary":"开源 vs 闭源不是能力差距，是成本 / 隐私 / 可控性的权衡；没有最好的模型，只有最适合场景的模型。","tags":["模型选型","API设计"]},{"num":"09","title":"思维框架：从 CoT 到 Reflection","summary":"CoT → ReAct → Plan&Execute → Reflection 是递进叠加，不是互斥选项；框架越匹配越好，不是越复杂越好。","tags":["思维框架","CoT","ReAct","顶层设计"]},{"num":"10","title":"Agent 定义、四模块与三形态光谱","summary":"ChatBot 回答问题，Agent 解决问题——差别在闭环完不完整、自主性在谁手里。","tags":["Agent定义","四模块","闭环","Copilot"]},{"num":"11","title":"运行时链路与意图调度","summary":"一条请求走完 8 步链路，且 Step 5 → Step 2 有回边——所以 Agent 不是直线，是可循环迭代的。","tags":["8步链路","意图识别","任务分类","调度器"]},{"num":"12","title":"操作可逆性与授权范围","summary":"授权的判据不是\"危险等级\"，而是可不可逆——可逆性比安全性更实用。","tags":["权限","安全","工程实践","面试加分"]},{"num":"13","title":"Agent Loop 与多轮对话","summary":"Agent 的核心就是一个 while True 循环：感知 → 决策 → 行动 → 观察 → 循环（ReAct 的简化版）。","tags":["AgentLoop","ReAct","工程实现"]},{"num":"14","title":"工具 Schema 设计与异常处理","summary":"Schema 里最重要的是 description——AI 靠它判断\"要不要调这个工具\"，name 只是标识。","tags":["Schema设计","异常处理","重试","工程健壮性"]},{"num":"15","title":"多工具协作与调用链成本","summary":"调用顺序由 LLM 自行推理、不需要硬编码，代价是出错率 / 延迟 / 成本三升，外加 token 递增。","tags":["多工具","成本","可观测性","token递增"]},{"num":"16","title":"Agent 的边界与混合架构","summary":"理解 Agent 的边界，比理解它的能力更重要——确定性任务不需要决策，而决策才是 Agent 的核心价值。","tags":["架构选型","成本陷阱","面试必问"]},{"num":"17","title":"Prompt 模板化与 PromptOps","summary":"Prompt 从\"一段文字\"变成\"工程产物\"：结构可拆、模板可渲染、版本可管、缓存可算。","tags":["Prompt","工程化","缓存","面试必问"]},{"num":"18","title":"上下文工程与消息裁剪","summary":"提示词工程管单轮\"怎么说\"，上下文工程管每次\"带什么\"；跑到 30 轮以后，后者比前者更重要。","tags":["上下文工程","成本","面试必问"]},{"num":"19","title":"ReAct 循环与推理范式家族","summary":"ReAct 的全部内核就 5 步、50 行代码能跑通；但它有四个结构性局限，后续范式正是逐条打这四个局限。","tags":["ReAct","推理范式","生产化","面试必问"]},{"num":"20","title":"Agent 记忆系统","summary":"记忆的物理载体是向量数据库，但工程难点不在\"存\"，在\"召回什么\"。","tags":["记忆系统","向量数据库","召回治理","面试必问"]},{"num":"21","title":"任务分类与多 Agent 选型","summary":"决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。","tags":["决策中枢","多Agent","任务分类","面试必问"]},{"num":"22","title":"Agent 运行时与安全沙箱","summary":"三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定\"在哪里做 / 怎么做 / 做什么\"。","tags":["运行时","沙箱","安全","面试必问"]},{"num":"23","title":"Harness 工程：模型之外的整套基础设施","summary":"三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。","tags":["Harness","工程化","Hooks","面试必问"]},{"num":"24","title":"RAG：检索增强生成","summary":"RAG 把\"知识\"从参数里搬到上下文里——知识更新不用重训、答案可溯源、幻觉可抑制。","tags":["RAG","检索","GraphRAG","HNSW"]},{"num":"25","title":"LLM-Wiki：知识编译与持久化","summary":"LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。","tags":["LLM-Wiki","知识管理","AGENTS.md","知识图谱"]},{"num":"26","title":"Function Calling 与工具设计","summary":"Function Calling 把「LLM 决定调什么」和「框架负责执行」分开；工程重点是让意图路由到对的工具，并用 JSON Schema + 校验 + 重试把输出约束住。","tags":["FunctionCalling","工具设计","意图分类","StructuredOutput"]},{"num":"27","title":"MCP：工具的标准化接口","summary":"MCP 是 Agent 与工具/数据之间的标准协议（JSON-RPC 2.0，独立 Server 进程），把「工具与框架」从耦合变成解耦——写一次，到处用。","tags":["MCP","JSON-RPC","StreamableHTTP","Gateway"]},{"num":"28","title":"Skills：工具的组合与复用","summary":"Skill 是把工具调用、流程步骤和领域知识打包成一个可复用能力包——Agent 按需加载，用完即卸。","tags":["Skills","原子操作","工作流编排","能力复用"]},{"num":"29","title":"CLI 能力：Agent 操作本地工具","summary":"CLI 能力 = Agent 用自然语言生成 Shell 命令并安全执行（意图理解层 → 命令生成层 → 安全执行层），核心是三件事：NL2Shell 生成、错误自愈、安全沙箱。","tags":["CLI","NL2Shell","错误自愈","SSH"]},{"num":"30","title":"多 Agent 系统架构","summary":"多 Agent 架构的选型本质是在任务确定性与所需灵活性之间权衡——中心化越高越可预测但越死板，去中心化越灵活但越难调试。","tags":["多Agent","Orchestrator","A2A","Handoffs"]},{"num":"31","title":"LangGraph 与状态机","summary":"LangGraph = State（全局状态）+ Node（执行函数）+ Edge（边）+ Conditional Edge（动态路由）+ Checkpoint（自动快照）——用图结构表达 ReAct 循环，换来可控、可观测、可恢复。","tags":["LangGraph","状态机","Checkpoint","HITL"]},{"num":"32","title":"主流 Agent 框架对比","summary":"选框架看的不是\"谁最强\"，而是语言栈 + 部署环境 + 需要什么抽象（图 / 对话 / 角色 / 编排 / 安全护栏）。","tags":["框架选型","AutoGen","CrewAI","GoogleADK"]},{"num":"33","title":"Dify、Coze 与可视化编排","summary":"Dify / Coze 把「Prompt + RAG + 工具 + 工作流 + 发布」做成可视化产品——适合快速原型、非技术团队、内置 LLMOps，不适合深度定制与复杂控制。","tags":["Dify","Coze","n8n","LLMOps"]},{"num":"34","title":"CLI Agent：命令行智能助手","summary":"CLI Agent = 自然语言与 Shell 之间的智能桥梁——用户说人话，Agent 生成并执行命令、格式化返回结果。","tags":["CLIAgent","NL2Shell","命令注入","终端"]},{"num":"35","title":"GUI Agent：浏览器自动化","summary":"GUI Agent 的循环是 截屏 → 视觉理解 → 决策 → 执行 → 结果验证，用 Vision 模型 + 自动化工具去操作没有 API 的界面。","tags":["GUIAgent","ComputerUse","浏览器自动化","CodingAgent"]},{"num":"36","title":"Agent 评估与可观测性","summary":"Agent 评估 = 先定指标与数据集，再开发（EDD）；没有量化评估的\"优化\"都是凭感觉。","tags":["Agent评估","EDD","Ragas","DeepEval"]},{"num":"37","title":"Agent 安全与防护","summary":"Agent 安全的核心命题是「数据永远不能成为指令」+「权限最小化、不可逆操作要人确认」——不是靠模型自律，而是靠结构强制。","tags":["Prompt注入","红队测试","权限控制","数据安全"]},{"num":"38","title":"Agent 部署与运维","summary":"生产级 Agent = API Gateway + 多实例 Agent Service（无状态）+ LLM Proxy + 数据层 + 监控层——再补齐并发/韧性/发布/成本/合规。","tags":["生产部署","可观测性","灰度发布","成本优化"]},{"num":"39","title":"推理框架与模型服务化","summary":"推理框架管五层——模型加载 / Token 处理 / 计算调度（KV Cache、PagedAttention、连续批处理、分布式） / API 服务 / 辅助能力。","tags":["vLLM","PagedAttention","量化","MoE"]},{"num":"40","title":"Jev 决策模型：Agent 的反射神经","summary":"Jev 是 TypeSafe 定义的 System One 决策模型——输入 state + 预定义问题，一次前向（单 Token logits 直判）直接输出带概率的结构化判定（choice / score / noul），不生成文本。","tags":["Jev","SystemOne","RLCD","校准"]},{"num":"41","title":"Agent 技术展望","summary":"Agent 正在从\"独立 App\"变成操作系统的一部分、从单 Agent 走向多 Agent + MCP + Skills 的标准化协作，同时安全治理与评估体系成为硬门槛。","tags":["技术趋势","LoopEngineering","LoRA","QLoRA"]}],"qa":[{"num":"01","id":"O-01","title":"从架构角度说明 Agent 比 ChatBot 多了什么","level":"L3","topic":"Agent 全景与能力框架"},{"num":"01","id":"O-13","title":"一个需求该不该上 Agent？怎么判断？（L4）","level":"L4","topic":"Agent 全景与能力框架"},{"num":"02","id":"O-02","title":"为什么同样一段中文比英文贵？工程上怎么应对？","level":"L3","topic":"Token 与上下文经济学"},{"num":"02","id":"O-03","title":"上下文窗口怎么分配？怎么最大化缓存命中？（★高频 L4）","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-04","title":"上下文窗口满了怎么处理？五种策略怎么选？","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-22","title":"128K 窗口该怎么分配？哪些内容能命中缓存？","level":"L4","topic":"Token 与上下文经济学"},{"num":"03","id":"O-05","title":"为什么要用 Attention 而不是 RNN？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-06","title":"RoPE 怎么工作？为什么长上下文都靠它？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-18","title":"Attention 用 O(n²) 换来了什么？什么时候它反而不如 RNN？","level":"L4","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-19","title":"为什么长上下文模型都选 RoPE？外推到底怎么做？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-21","title":"位置编码到底解决了什么问题？去掉会怎样？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"04","id":"O-07","title":"预训练 / SFT / RLHF 的区别？能互相替代吗？","level":"L3","topic":"模型训练三阶段"},{"num":"04","id":"O-08","title":"DPO 和 PPO 的区别？为什么趋势是 DPO？","level":"L3","topic":"模型训练三阶段"},{"num":"05","id":"O-09","title":"System 和 User Prompt 的区别？怎么防绕过？","level":"L3","topic":"Prompt 工程"},{"num":"05","id":"O-10","title":"CoT 为什么有效？什么时候反而有害？","level":"L3","topic":"Prompt 工程"},{"num":"06","id":"O-11","title":"Embedding 是什么？RAG 为什么不直接塞全文？","level":"L3","topic":"Embedding 与向量检索"},{"num":"06","id":"O-12","title":"余弦 / 欧氏 / 点积怎么选？为什么要先归一化？","level":"L2","topic":"Embedding 与向量检索"},{"num":"07","id":"O-14","title":"\"只决定不执行\"意味着什么？工程后果是什么？","level":"L3","topic":"Function Calling"},{"num":"08","id":"O-15","title":"开源还是闭源？你的选型决策框架是什么？（L4）","level":"L4","topic":"LLM 选型与 API 范式"},{"num":"09","id":"O-16","title":"四种思维框架怎么递进？实际怎么选？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-17","title":"反思模块什么时候触发？不触发会怎样？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-20","title":"给你一个业务场景，你怎么在 CoT / ReAct / ToT / Plan&Execute 之间选？","level":"L4","topic":"思维框架：从 CoT 到 Reflection"},{"num":"11","id":"O-24","title":"意图识别要不要单独拆一个 LLM 子任务？","level":"L4","topic":"运行时链路与意图调度"},{"num":"12","id":"O-25","title":"Agent 怎么安全地执行操作？","level":"L4","topic":"操作可逆性与授权范围"},{"num":"13","id":"O-27","title":"Agent 循环什么时候停？怎么防止死循环？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"13","id":"O-30","title":"为什么用户追问时 Agent 可以不调工具？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"14","id":"O-29","title":"工具调用失败了怎么处理？两个工具一个成功一个超时怎么重试？","level":"L4","topic":"工具 Schema 设计与异常处理"},{"num":"15","id":"O-23","title":"多工具协作说\"不用硬编码\"，到底不用到什么程度？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"15","id":"O-28","title":"什么是 token 递增？Agent 成本该怎么估？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"16","id":"O-26","title":"一个需求该用 Agent 还是传统程序？怎么判断？","level":"L4","topic":"Agent 的边界与混合架构"},{"num":"17","id":"O-31","title":"Prompt 工程分哪三层？各自解决什么问题？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-32","title":"为什么 Agent 系统要用模板引擎写 Prompt，而不是字符串拼接？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-33","title":"工业级 Agent 的 System Prompt 怎么做分区缓存？静态区和动态区怎么划分？","level":"L4","topic":"Prompt 模板化与 PromptOps"},{"num":"18","id":"O-34","title":"上下文工程和提示词工程有什么区别？为什么说前者更重要？","level":"L3","topic":"上下文工程与消息裁剪"},{"num":"18","id":"O-35","title":"Claude Code 的三级压缩链是怎么设计的？为什么要渐进式？","level":"L4","topic":"上下文工程与消息裁剪"},{"num":"19","id":"O-36","title":"ReAct 有哪些局限？后续的范式各自补了什么？","level":"L3","topic":"ReAct 循环与推理范式家族"},{"num":"19","id":"O-37","title":"生产级 Agent 主循环要加哪些稳定性保障？","level":"L4","topic":"ReAct 循环与推理范式家族"},{"num":"20","id":"O-38","title":"Agent 的记忆怎么分类？召回太多会有什么问题？","level":"L4","topic":"Agent 记忆系统"},{"num":"21","id":"O-39","title":"Tool RAG 是什么？它到底解决什么问题？","level":"L3","topic":"任务分类与多 Agent 选型"},{"num":"21","id":"O-40","title":"什么时候该用多 Agent 而不是单 Agent？","level":"L4","topic":"任务分类与多 Agent 选型"},{"num":"22","id":"O-41","title":"Loop / Runtime / Sandbox 三者的关系和职责边界是什么？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"22","id":"O-42","title":"Docker 和 Firecracker 做沙箱有什么区别？你怎么选？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"23","id":"O-43","title":"什么是 Harness Engineering？和 Prompt / Context Engineering 什么关系？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-44","title":"Harness 的六大组件分别解决什么问题？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-45","title":"Hooks 有哪几类？为什么说它是 Harness 的安全网？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-46","title":"让你从零设计一个 Agent 系统，安全与稳定性上你怎么落？","level":"L4","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"24","id":"O-47","title":"向量检索为什么必须配 BM25？混合检索怎么做？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-48","title":"HyDE 是什么？什么时候有效、什么时候会翻车？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-49","title":"线上 RAG 检索不到相关文档，你怎么排查？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-50","title":"RAG 系统怎么评估？指标怎么选？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-51","title":"检索出的内容互相冲突，Agent 该怎么取舍？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-52","title":"新闻、股价这类实时更新的知识，RAG 怎么适配？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-53","title":"GraphRAG 和向量 RAG 有什么区别？什么时候该上 GraphRAG？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-54","title":"HNSW 的原理是什么？为什么不直接线性扫描？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-55","title":"Agentic RAG 和 Deep Research 有什么区别？","level":"L3","topic":"RAG：检索增强生成"},{"num":"25","id":"O-56","title":"LLM-Wiki 是什么？和 RAG 怎么配合？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-57","title":"LLM-Wiki 有哪两种实现形态？AGENTS.md 和 SOUL.md 分别管什么？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-58","title":"两步 CoT Ingest 为什么要拆成两步？知识库怎么保证不腐烂？","level":"L4","topic":"LLM-Wiki：知识编译与持久化"},{"num":"26","id":"O-59","title":"工具调用不稳定、参数老是报错，你怎么系统性保证可靠性？","level":"L4","topic":"Function Calling 与工具设计"},{"num":"26","id":"O-60","title":"工具有上百个，模型怎么选？结构化输出有哪五种约束技巧？","level":"L3","topic":"Function Calling 与工具设计"},{"num":"27","id":"O-61","title":"MCP 和 Function Calling 是什么关系？Streamable HTTP 为什么取代了 SSE？","level":"L4","topic":"MCP：工具的标准化接口"},{"num":"27","id":"O-62","title":"MCP 的协议栈怎么分层？Gateway 解决什么？安全三原则是什么？","level":"L3","topic":"MCP：工具的标准化接口"},{"num":"28","id":"O-63","title":"三层 Skill 体系中，L1 组合层的职责是什么？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"28","id":"O-64","title":"Tools、MCP、Skills 三者怎么分工？为什么说 Agent 是决策者、Skills 是执行者、MCP 是连接者？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"29","id":"O-65","title":"Agent 怎么把自然语言变成一条安全可执行的 Shell 命令？NL2Shell 的准确率怎么提？错误怎么自愈？","level":"L4","topic":"CLI 能力：Agent 操作本地工具"},{"num":"29","id":"O-66","title":"CLI 和 MCP 是什么关系？SSH Agent 远程运维要注意哪五点安全？","level":"L3","topic":"CLI 能力：Agent 操作本地工具"},{"num":"30","id":"O-67","title":"多 Agent 有哪些协作模式和通信机制？工程上要解决哪些挑战？","level":"L4","topic":"多 Agent 系统架构"},{"num":"30","id":"O-68","title":"A2A 和 MCP 什么关系？Handoffs 和编排者模式怎么选？Fork 和 Fresh 子代理呢？","level":"L4","topic":"多 Agent 系统架构"},{"num":"31","id":"O-69","title":"LangGraph 的五个核心概念是什么？它怎么实现 ReAct 循环？Checkpoint 支持什么、不支持什么？","level":"L3","topic":"LangGraph 与状态机"},{"num":"31","id":"O-70","title":"LangGraph 和 LangChain Agent 怎么选？子图有什么用？HITL 三种模式怎么落地？","level":"L4","topic":"LangGraph 与状态机"},{"num":"32","id":"O-71","title":"主流 Agent 框架怎么对比选型？没有\"最强\"的话，选型决策树是什么？","level":"L4","topic":"主流 Agent 框架对比"},{"num":"32","id":"O-72","title":"AutoGen 和 CrewAI 的核心抽象差在哪？ADK 上下文三层是什么？从 AutoGen/CrewAI 迁移到 LangGraph 要做什么？","level":"L3","topic":"主流 Agent 框架对比"},{"num":"33","id":"O-73","title":"什么场景适合用 Dify 而不是代码框架？Dify 的 RAG 管道是怎么搭的？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"33","id":"O-74","title":"Dify、Coze、n8n 三者怎么选？各是什么定位？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"34","id":"O-75","title":"CLI Agent 的四层架构是什么？NL2Shell 的准确率怎么提升？它适合哪些场景？","level":"L3","topic":"CLI Agent：命令行智能助手"},{"num":"34","id":"O-76","title":"命令注入攻击的原理是什么？怎么防？CLI Agent 未来有哪些趋势？","level":"L4","topic":"CLI Agent：命令行智能助手"},{"num":"35","id":"O-77","title":"GUI Agent 的工作流程是什么？有哪些挑战？生产上怎么做错误恢复与成本控制？","level":"L3","topic":"GUI Agent：浏览器自动化"},{"num":"35","id":"O-78","title":"Coding Agent 怎么做代码检索和权限设计？从\"脚本驱动\"到\"模型原生\"的范式跃迁是什么？","level":"L4","topic":"GUI Agent：浏览器自动化"},{"num":"36","id":"O-79","title":"Agent 评估的六个维度、四种方法和核心指标是什么？什么是 EDD？","level":"L4","topic":"Agent 评估与可观测性"},{"num":"36","id":"O-80","title":"Ragas 和 DeepEval 怎么选？评测 Coding Agent 该用什么？生产监控看哪些指标？","level":"L3","topic":"Agent 评估与可观测性"},{"num":"37","id":"O-81","title":"什么是 Prompt 注入？有哪几类？怎么防？","level":"L4","topic":"Agent 安全与防护"},{"num":"37","id":"O-82","title":"企业 RAG 的权限隔离怎么做？红队测试怎么做？资源怎么限制？","level":"L4","topic":"Agent 安全与防护"},{"num":"38","id":"O-83","title":"Demo 能跑 ≠ 生产能用：从 Demo 到生产要补哪六块短板？发布流程怎么设计？","level":"L4","topic":"Agent 部署与运维"},{"num":"38","id":"O-84","title":"生产环境 Agent 要监控哪些层面？灰度有哪些策略？成本怎么压？K8s 配置和普通 Web 有什么不同？","level":"L3","topic":"Agent 部署与运维"},{"num":"39","id":"O-85","title":"PagedAttention 解决了什么问题？vLLM 有哪些核心技术？量化怎么选？多卡怎么分？","level":"L4","topic":"推理框架与模型服务化"},{"num":"39","id":"O-86","title":"MoE 为什么参数大但成本低？投机解码的加速比取决于什么？推理服务监控哪 6 个指标？","level":"L4","topic":"推理框架与模型服务化"},{"num":"40","id":"O-87","title":"Jev 是什么？三种输出类型各用在哪？它为什么快？","level":"L3","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"40","id":"O-88","title":"RLCD 和 RLHF 什么区别？Jev 在 Agent 体系里怎么分工？它的边界在哪？","level":"L4","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"41","id":"O-89","title":"Agent 的五大趋势是什么？Harness 测试有哪三个维度？Loop Engineering 五大要素和 ReAct 什么关系？","level":"L3","topic":"Agent 技术展望"},{"num":"41","id":"O-90","title":"LoRA / QLoRA 怎么选？Agent + Skills + MCP 三大架构是什么？个人怎么建立竞争力？","level":"L4","topic":"Agent 技术展望"}]}</script><script type="module" src="/AiAgentGuide/astro/_astro/BookLayout.astro_astro_type_script_index_0_lang.BeQD2yZY.js"></script></body></html>

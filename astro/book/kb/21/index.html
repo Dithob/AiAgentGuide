@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>任务分类与多 Agent 选型 · AiAgentGuide</title><meta name="description" content="决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。"><meta name="generator" content="Astro v7.5.3"><link rel="icon" type="image/svg+xml" href="/AiAgentGuide/astro/favicon.svg"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aag-book-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+          var f = localStorage.getItem('aag-book-font');
+          if (f) document.documentElement.style.setProperty('--reading-size', f + 'px');
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/AiAgentGuide/astro/_astro/BookLayout.EeF2_OEs.css"></head><body class="has-toolbar" data-base="/AiAgentGuide/astro" data-read-key="kb-21"><div class="progress-bar" id="progress-bar" aria-hidden="true"></div><header class="site-header"><a class="brand" href="/AiAgentGuide/astro/" aria-label="AiAgentGuide 首页"><span class="brand-mark">A<i>i</i></span><span class="brand-text"><b>AiAgentGuide</b><span>AI Agent 知识沉淀</span></span></a><nav class="site-nav" aria-label="主导航"><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/#contents" class="is-active">全书目录</a><a href="/AiAgentGuide/astro/book/qa/">面试题库</a><a href="/AiAgentGuide/3-测验/index.html">测验</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a></nav><div class="header-tools"><button class="search-trigger" type="button" data-search-open aria-label="搜索全书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><span>搜索知识点 / 题号</span><kbd>/</kbd></button><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮/暗主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg></button><button class="icon-btn menu-btn" type="button" data-rail-toggle aria-label="展开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav class="mobile-nav" aria-label="移动端导航"><a href="/AiAgentGuide/astro/">首页 / 全书目录</a><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题</a><a href="/AiAgentGuide/3-测验/index.html">测验工具</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub 仓库 ↗</a></nav></header><div class="shell"><aside class="rail" id="book-rail" aria-label="全书目录"><a class="rail-back" href="/AiAgentGuide/astro/#contents">← 返回目录</a><div class="rail-cap">目录</div><a href="/AiAgentGuide/astro/book/introduction/" data-read-key="intro" class="rail-item"><span class="n">序</span><span class="t">前言 · 怎么读这本书<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第一卷 · 模型与 Agent 基础</div><a href="/AiAgentGuide/astro/book/kb/01/" data-read-key="kb-01" class="rail-item"><span class="n">01</span><span class="t">Agent 全景与能力框架<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/02/" data-read-key="kb-02" class="rail-item"><span class="n">02</span><span class="t">Token 与上下文经济学<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/03/" data-read-key="kb-03" class="rail-item"><span class="n">03</span><span class="t">Transformer 架构与位置编码<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/04/" data-read-key="kb-04" class="rail-item"><span class="n">04</span><span class="t">模型训练三阶段<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/05/" data-read-key="kb-05" class="rail-item"><span class="n">05</span><span class="t">Prompt 工程<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/06/" data-read-key="kb-06" class="rail-item"><span class="n">06</span><span class="t">Embedding 与向量检索<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/07/" data-read-key="kb-07" class="rail-item"><span class="n">07</span><span class="t">Function Calling<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/08/" data-read-key="kb-08" class="rail-item"><span class="n">08</span><span class="t">LLM 选型与 API 范式<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/09/" data-read-key="kb-09" class="rail-item"><span class="n">09</span><span class="t">思维框架：从 CoT 到 Reflection<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第二卷 · Agent 的骨架与工程基石</div><a href="/AiAgentGuide/astro/book/kb/10/" data-read-key="kb-10" class="rail-item"><span class="n">10</span><span class="t">Agent 定义、四模块与三形态光谱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/11/" data-read-key="kb-11" class="rail-item"><span class="n">11</span><span class="t">运行时链路与意图调度<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/12/" data-read-key="kb-12" class="rail-item"><span class="n">12</span><span class="t">操作可逆性与授权范围<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/13/" data-read-key="kb-13" class="rail-item"><span class="n">13</span><span class="t">Agent Loop 与多轮对话<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/14/" data-read-key="kb-14" class="rail-item"><span class="n">14</span><span class="t">工具 Schema 设计与异常处理<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/15/" data-read-key="kb-15" class="rail-item"><span class="n">15</span><span class="t">多工具协作与调用链成本<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/16/" data-read-key="kb-16" class="rail-item"><span class="n">16</span><span class="t">Agent 的边界与混合架构<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第三卷 · 工程化实践</div><a href="/AiAgentGuide/astro/book/kb/17/" data-read-key="kb-17" class="rail-item"><span class="n">17</span><span class="t">Prompt 模板化与 PromptOps<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/18/" data-read-key="kb-18" class="rail-item"><span class="n">18</span><span class="t">上下文工程与消息裁剪<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/19/" data-read-key="kb-19" class="rail-item"><span class="n">19</span><span class="t">ReAct 循环与推理范式家族<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/20/" data-read-key="kb-20" class="rail-item"><span class="n">20</span><span class="t">Agent 记忆系统<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/21/" data-read-key="kb-21" aria-current="page" class="rail-item is-current"><span class="n">21</span><span class="t">任务分类与多 Agent 选型<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/22/" data-read-key="kb-22" class="rail-item"><span class="n">22</span><span class="t">Agent 运行时与安全沙箱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/23/" data-read-key="kb-23" class="rail-item"><span class="n">23</span><span class="t">Harness 工程：模型之外的整套基础设施<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/24/" data-read-key="kb-24" class="rail-item"><span class="n">24</span><span class="t">RAG：检索增强生成<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/25/" data-read-key="kb-25" class="rail-item"><span class="n">25</span><span class="t">LLM-Wiki：知识编译与持久化<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第四卷 · 生产、评测与前沿</div><a href="/AiAgentGuide/astro/book/kb/26/" data-read-key="kb-26" class="rail-item"><span class="n">26</span><span class="t">Function Calling 与工具设计<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/27/" data-read-key="kb-27" class="rail-item"><span class="n">27</span><span class="t">MCP：工具的标准化接口<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/28/" data-read-key="kb-28" class="rail-item"><span class="n">28</span><span class="t">Skills：工具的组合与复用<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/29/" data-read-key="kb-29" class="rail-item"><span class="n">29</span><span class="t">CLI 能力：Agent 操作本地工具<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/30/" data-read-key="kb-30" class="rail-item"><span class="n">30</span><span class="t">多 Agent 系统架构<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/31/" data-read-key="kb-31" class="rail-item"><span class="n">31</span><span class="t">LangGraph 与状态机<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/32/" data-read-key="kb-32" class="rail-item"><span class="n">32</span><span class="t">主流 Agent 框架对比<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/33/" data-read-key="kb-33" class="rail-item"><span class="n">33</span><span class="t">Dify、Coze 与可视化编排<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/34/" data-read-key="kb-34" class="rail-item"><span class="n">34</span><span class="t">CLI Agent：命令行智能助手<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/35/" data-read-key="kb-35" class="rail-item"><span class="n">35</span><span class="t">GUI Agent：浏览器自动化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/36/" data-read-key="kb-36" class="rail-item"><span class="n">36</span><span class="t">Agent 评估与可观测性<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/37/" data-read-key="kb-37" class="rail-item"><span class="n">37</span><span class="t">Agent 安全与防护<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/38/" data-read-key="kb-38" class="rail-item"><span class="n">38</span><span class="t">Agent 部署与运维<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/39/" data-read-key="kb-39" class="rail-item"><span class="n">39</span><span class="t">推理框架与模型服务化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/40/" data-read-key="kb-40" class="rail-item"><span class="n">40</span><span class="t">Jev 决策模型：Agent 的反射神经<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/41/" data-read-key="kb-41" class="rail-item"><span class="n">41</span><span class="t">Agent 技术展望<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-extra"><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题 <span>90 题</span></a><a href="/AiAgentGuide/astro/#contents">全书目录 <span>41 条</span></a></div></aside><div class="rail-scrim" data-rail-close></div><main class="stage"><div class="page"><div class="crumbs"><div><a href="/AiAgentGuide/astro/#contents">全书目录</a><span class="sep">/</span><span>第 21 条 · 第三卷</span></div><div class="right">约 24 分钟阅读</div></div><div class="kicker"><span class="num">21</span><span class="label">第三卷 · 知识点</span></div><h1 class="page-title">任务分类与多 Agent 选型</h1><p class="page-sub">决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。</p><div class="page-meta"><span class="chip accent">决策中枢</span><span class="chip accent">多Agent</span><span class="chip accent">任务分类</span><span class="chip accent">面试必问</span><span class="chip">来源 ch08 §8.1~8.6</span><a class="chip" href="/AiAgentGuide/astro/book/qa/21/" style="text-decoration: none;">配套开放题 →</a></div><div class="toc-box"><button class="toc-head" type="button" aria-label="折叠本条目录"><span>本条内容</span><span class="sign">−</span></button><ol><li><a href="#-30-秒结论">🎯 30 秒结论</a></li><li><a href="#-你的原文记录">📌 你的原文记录</a></li><li><a href="#一七步链路-vs-八步链路两套说法的关系必须先讲清">一、七步链路 vs 八步链路：两套说法的关系（必须先讲清）</a></li><li><a href="#二复合意图拆解从一句话到一张计划">二、复合意图拆解：从”一句话”到”一张计划”</a></li><li><a href="#三tool-rag工具多了怎么选">三、Tool RAG：工具多了怎么选</a></li><li><a href="#四任务分类矩阵复杂度--执行路径">四、任务分类矩阵：复杂度 → 执行路径</a></li><li><a href="#五单-agent-的三个瓶颈--多-agent-的两个收益">五、单 Agent 的三个瓶颈 → 多 Agent 的两个收益</a></li><li><a href="#-你的疑问解答">❓ 你的疑问解答</a></li><li class="d3"><a href="#第一层这道题在考什么">第一层：这道题在考什么</a></li><li class="d3"><a href="#第二层为什么-a-不是核心目的a-是有条件的收益">第二层：为什么 A 不是”核心目的”——A 是有条件的收益</a></li><li class="d3"><a href="#第三层这道题本身出得不够好可以这么跟面试官说">第三层：这道题本身出得不够好（可以这么跟面试官说）</a></li><li><a href="#️-易错点">⚠️ 易错点</a></li><li><a href="#-面试怎么答口述模板">🎤 面试怎么答（口述模板）</a></li><li><a href="#-关联">🔗 关联</a></li></ol></div><article class="prose"><blockquote>
+<p><strong>来源</strong>：ch08 §8.1~8.6　|　<strong>整理</strong>：2026-09-18　|　<strong>最后核对</strong>：2026-09-18<br>
+<strong>标签</strong>：#决策中枢 #多Agent #任务分类 #面试必问　|　<strong>关联</strong>：11（链路与意图调度）、19（ReAct/Fork）、22（运行时）<br>
+<strong>定位</strong>：11 讲「一条请求怎么走完全链路」，本篇讲「<strong>这条链路该怎么走——分类器怎么发路条，什么时候该拆成多个 Agent</strong>」。</p>
+</blockquote>
+<div class="tldr">
+<div class="tldr-kicker">⚡ TL;DR · 先看这三行，下面正文是参考资料</div>
+<ul>
+<li><strong>一句话</strong>：决策中枢只做两件事：<strong>对任务分类</strong>（复杂度 → 执行路径）和<strong>选执行方式</strong>（单 Agent vs 多 Agent）。</li>
+<li><strong>三要点</strong>：①工具多到几十上百个会 token 爆炸 → <strong>Tool RAG</strong> 按意图只注入最相关的 K 个；②单 Agent 三个瓶颈：<strong>上下文爆炸 / 能力冲突 / 串行瓶颈</strong>；③多 Agent 两个收益：<strong>上下文隔离 + 并行执行</strong>；步数 >5 且有并行子任务才拆。</li>
+<li><strong>追问</strong>：Tool RAG 到底解决什么问题？它省下的 token 是哪一部分？（→ <a href="/AiAgentGuide/astro/book/qa/21/">O-39</a>）</li>
+</ul>
+</div>
+<hr>
+<h2 id="-30-秒结论">🎯 30 秒结论</h2>
+<ol>
+<li>决策中枢做两件事：<strong>对任务分类</strong>（复杂度 → 执行路径）和<strong>选执行方式</strong>（单 Agent vs 多 Agent）。</li>
+<li>真实用户的一句话往往包含<strong>复合意图</strong>，必须先拆解再排序——拆解的本质是”把一句自然语言变成一张带条件的执行计划”。</li>
+<li>工具多到几十上百个时，全量注入工具描述会 token 爆炸 → <strong>Tool RAG</strong>：按意图只检索最相关的 K 个工具描述注入。</li>
+<li>单 Agent 有三个结构性瓶颈：<strong>上下文爆炸</strong>、<strong>能力冲突</strong>、<strong>串行瓶颈</strong>。它们正是多 Agent 的存在理由。</li>
+<li>多 Agent 的<strong>两个核心收益</strong>：<strong>上下文隔离</strong>（每个 Agent 只看自己需要的信息）+ <strong>并行执行</strong>（独立子任务同时跑）。</li>
+<li>决策矩阵一句话：<strong>步数 > 5 且有并行子任务 / 需要多角色 / 工具 > 10 个分组</strong> → 多 Agent；否则单 Agent 更简单更便宜。</li>
+</ol>
+<hr>
+<h2 id="-你的原文记录">📌 你的原文记录</h2>
+<blockquote>
+<p>来源：<code>0-记录区/ch08-意图识别与决策中枢.md</code>。<strong>保真收录，不改写。</strong></p>
+</blockquote>
+<p><strong>① 复合意图拆解（原文示例）</strong></p>
+<blockquote>
+<p>用户：“帮我查下北京明天天气，顺便订个闹钟提醒我带伞”</p>
+<p><strong>意图拆解：</strong><br>
+① 查询意图 → 调用天气 API → 获取北京明天天气<br>
+② 判断意图 → 根据天气判断是否需要带伞<br>
+③ 执行意图 → 调用闹钟 API → 设置明早提醒</p>
+<p><strong>Agent 执行计划：</strong><br>
+Pipeline：<code>Step 1: call weather_api(city="北京", date="明天")</code><br>
+<code>Step 2: if rain_probability > 0.3 → call alarm_api(msg="带伞")</code><br>
+<code>Step 3: return "北京明天小雨，已设闹钟提醒带伞"</code></p>
+</blockquote>
+<p><strong>② Tool RAG（原文）</strong></p>
+<blockquote>
+<p>当 Agent 注册了几十个甚至上百个工具时，把所有工具描述都塞进 Prompt 会导致 Token 爆炸。解决方案是 <strong>Tool RAG</strong>——根据用户意图，只检索最相关的工具描述注入 Prompt。</p>
+</blockquote>
+<p><strong>③ 单 Agent 的三大瓶颈（原文）</strong></p>
+<blockquote>
+<ul>
+<li><strong>上下文爆炸</strong>：任务越复杂，需要的工具/记忆/中间结果越多，Prompt 膨胀导致 Token 超限</li>
+<li><strong>能力冲突</strong>：一个 Agent 同时扮演”搜索者”和”写作者”，System Prompt 冲突，角色混乱</li>
+<li><strong>串行瓶颈</strong>：所有步骤串行执行，无法并行处理独立子任务</li>
+</ul>
+</blockquote>
+<p><strong>④ 任务分类矩阵（原文）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">任务类型</th>
+<th align="left">复杂度</th>
+<th align="left">执行路径</th>
+<th align="left">示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">简单问答</td>
+<td align="left">Low</td>
+<td align="left">direct_answer（纯模型推理）</td>
+<td align="left">“什么是 Transformer”</td>
+</tr>
+<tr>
+<td align="left">代码解释</td>
+<td align="left">Medium</td>
+<td align="left">analyze_explain（读取+分析）</td>
+<td align="left">“这段代码什么意思”</td>
+</tr>
+<tr>
+<td align="left">代码修改</td>
+<td align="left">Medium-High</td>
+<td align="left">locate_modify（定位+修改+验证）</td>
+<td align="left">“帮我修复这个 bug”</td>
+</tr>
+<tr>
+<td align="left">复杂开发</td>
+<td align="left">High</td>
+<td align="left">decompose_execute（拆解+多步执行）</td>
+<td align="left">“帮我搭建一个 REST API”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑤ 单 Agent / 多 Agent 决策矩阵（原文）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">单 Agent</th>
+<th align="left">多 Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">任务步数</td>
+<td align="left">≤ 5 步</td>
+<td align="left">> 5 步或有并行子任务</td>
+</tr>
+<tr>
+<td align="left">工具数量</td>
+<td align="left">≤ 10 个</td>
+<td align="left">> 10 个，可分组</td>
+</tr>
+<tr>
+<td align="left">角色需求</td>
+<td align="left">单一角色</td>
+<td align="left">多角色（搜索者+写作者+审核者）</td>
+</tr>
+<tr>
+<td align="left">上下文</td>
+<td align="left">可放入一个 Prompt</td>
+<td align="left">超出单 Prompt 容量</td>
+</tr>
+<tr>
+<td align="left">延迟要求</td>
+<td align="left">串行可接受</td>
+<td align="left">需要并行加速</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑥ 八股 Q7：决策中枢的七步链路（原文）</strong></p>
+<blockquote>
+<p>①<strong>感知</strong>（接收输入）→ ②<strong>意图识别</strong>（理解用户目标）→ ③<strong>任务分类</strong>（判断复杂度）→ ④<strong>任务规划</strong>（拆解子任务）→ ⑤<strong>工具路由</strong>（选工具）→ ⑥<strong>执行调度</strong>（调模型/工具）→ ⑦<strong>上下文管理</strong>（压缩/记忆）。<br>
+这七步循环运行，就是 Agent Loop。每一轮的上下文管理结果会反馈到下一轮的感知阶段，形成闭环。</p>
+</blockquote>
+<hr>
+<h2 id="一七步链路-vs-八步链路两套说法的关系必须先讲清">一、七步链路 vs 八步链路：两套说法的关系（必须先讲清）</h2>
+<p>你在 ch02 记的是<strong>8 步链路</strong>（已沉淀进 <a href="/AiAgentGuide/astro/book/kb/11/">11</a>），ch08 八股给的是<strong>7 步链路</strong>。面试被问到”几条链路”时，如果两套都答不出来会显得没体系。<strong>它们只是切分粒度不同，不是两套环。</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">ch08 七步</th>
+<th align="left">对应 ch02 八步</th>
+<th align="left">差异说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">① 感知</td>
+<td align="left">① 输入接收</td>
+<td align="left">同一件事：接原始输入并格式化</td>
+</tr>
+<tr>
+<td align="left">② 意图识别</td>
+<td align="left">② 意图识别</td>
+<td align="left">完全对应</td>
+</tr>
+<tr>
+<td align="left">③ 任务分类</td>
+<td align="left">③ 任务分类</td>
+<td align="left">完全对应</td>
+</tr>
+<tr>
+<td align="left">④ 任务规划</td>
+<td align="left">④ 任务拆解</td>
+<td align="left">同一件事，<strong>且同样是条件步骤</strong>（简单任务跳过）</td>
+</tr>
+<tr>
+<td align="left">⑤ 工具路由</td>
+<td align="left">⑥ 工具调用</td>
+<td align="left">ch08 把”<strong>选哪个工具</strong>”单独拎出来（Tool RAG 的用武之地）</td>
+</tr>
+<tr>
+<td align="left">⑥ 执行调度</td>
+<td align="left">⑤ 执行调度</td>
+<td align="left">ch08 更强调”调模型还是调工具”这一次决策</td>
+</tr>
+<tr>
+<td align="left">⑦ 上下文管理</td>
+<td align="left">⑦ 结果整合 + ⑧ 输出返回</td>
+<td align="left">ch08 用”上下文管理”把”缝答案 + 写记忆 + 压缩”统一收口</td>
+</tr>
+</tbody>
+</table>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>ch08 七步：感知 → 意图识别 → 任务分类 → 任务规划 → 工具路由 → 执行调度 → 上下文管理</span></span>
+<span class="line"><span>                                                              │</span></span>
+<span class="line"><span>                                        ┌─────────────────────┘</span></span>
+<span class="line"><span>                                        ▼  （上下文管理结果反馈回感知）</span></span>
+<span class="line"><span>ch02 八步：输入 → 意图识别 → 任务分类 → 任务拆解 → 执行调度 → 工具调用 → 结果整合 → 输出</span></span>
+<span class="line"><span>                                                              │</span></span>
+<span class="line"><span>                                        └──── 回边：工具返回新信息时重新理解意图 ────┘</span></span></code></pre>
+<blockquote>
+<p><strong>答题建议</strong>：面试时说”<strong>七步和八步是同一套链路的不同切分</strong>”，然后给出上面这张映射表——比背下某一个版本更能体现体系感。</p>
+</blockquote>
+<hr>
+<h2 id="二复合意图拆解从一句话到一张计划">二、复合意图拆解：从”一句话”到”一张计划”</h2>
+<p>用户一句话常含多个意图，<strong>且它们之间有依赖和条件</strong>：</p>
+<table>
+<thead>
+<tr>
+<th align="left">步骤</th>
+<th align="left">原文示例</th>
+<th align="left">意图类型</th>
+<th align="left">关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">①</td>
+<td align="left">查北京明天天气</td>
+<td align="left"><strong>查询意图</strong></td>
+<td align="left">需要外部数据 → 调工具</td>
+</tr>
+<tr>
+<td align="left">②</td>
+<td align="left">根据天气判断是否带伞</td>
+<td align="left"><strong>判断意图</strong></td>
+<td align="left">需要推理 → 调模型</td>
+</tr>
+<tr>
+<td align="left">③</td>
+<td align="left">订闹钟提醒</td>
+<td align="left"><strong>执行意图</strong></td>
+<td align="left">有副作用的工具 → 需权限（见 <a href="/AiAgentGuide/astro/book/kb/12/">12</a>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这张计划里藏了三个面试考点</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">考点</th>
+<th align="left">例子里的体现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>条件执行</strong></td>
+<td align="left"><code>if rain_probability > 0.3</code> —— ②③ 不是无条件执行，取决于 ① 的结果</td>
+</tr>
+<tr>
+<td align="left"><strong>异质步骤混合</strong></td>
+<td align="left">同一条链里既有”调工具”（①③）又有”调模型”（②）——呼应当调度器”模型思考、工具行动”</td>
+</tr>
+<tr>
+<td align="left"><strong>副作用分级</strong></td>
+<td align="left">③ 是写操作（设置闹钟），可逆性低于查询——<strong>权限判定要按步骤粒度做，不能按整条链做</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📌 <strong>一个容易被忽略的坑</strong>：如果 ① 失败（天气 API 超时），② 的条件判断就没有输入。这时不能让 ③ 无条件执行——<strong>条件链的失败必须向下传播</strong>，否则用户会收到一个”设了闹钟但不知道要不要带伞”的荒谬结果。</p>
+</blockquote>
+<hr>
+<h2 id="三tool-rag工具多了怎么选">三、Tool RAG：工具多了怎么选</h2>
+<p><strong>问题</strong>：工具 > 20 个时，把全部工具描述塞进 Prompt → token 爆炸，而且<strong>工具描述之间互相干扰，选错工具的概率反而上升</strong>。</p>
+<p><strong>做法</strong>：把工具描述向量化入索引，按用户意图检索 <strong>Top-K 个最相关工具</strong>，只注入这几个。</p>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">全量注入</th>
+<th align="left">Tool RAG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Prompt 占用</td>
+<td align="left">随工具数线性增长</td>
+<td align="left">恒定（只注入 Top-K）</td>
+</tr>
+<tr>
+<td align="left">选工具准确率</td>
+<td align="left"><strong>工具越多越容易选错</strong>（描述互相干扰）</td>
+<td align="left">候选集更小更聚焦</td>
+</tr>
+<tr>
+<td align="left">新增工具</td>
+<td align="left">直接推高每次调用的 token</td>
+<td align="left">增量入索引，不影响 Prompt 体积</td>
+</tr>
+<tr>
+<td align="left">实现成本</td>
+<td align="left">0</td>
+<td align="left">需要工具描述的向量索引 + 检索</td>
+</tr>
+<tr>
+<td align="left">风险</td>
+<td align="left">—</td>
+<td align="left"><strong>检索漏掉了真正该用的工具</strong> → 需兜底（关键词命中 / 全量回退）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>它其实是 RAG 思想在”工具”上的复用</strong>：把”从海量文档找相关段落”换成”从海量工具找相关工具”，底层用的是同一套 <a href="/AiAgentGuide/astro/book/kb/06/">Embedding 与向量检索</a> 机制。</p>
+</blockquote>
+<hr>
+<h2 id="四任务分类矩阵复杂度--执行路径">四、任务分类矩阵：复杂度 → 执行路径</h2>
+<table>
+<thead>
+<tr>
+<th align="left">任务类型</th>
+<th align="left">复杂度</th>
+<th align="left">执行路径</th>
+<th align="left">示例</th>
+<th align="left">需要的工程能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">简单问答</td>
+<td align="left">Low</td>
+<td align="left"><code>direct_answer</code>（纯模型推理）</td>
+<td align="left">“什么是 Transformer”</td>
+<td align="left">无工具</td>
+</tr>
+<tr>
+<td align="left">代码解释</td>
+<td align="left">Medium</td>
+<td align="left"><code>analyze_explain</code>（读取+分析）</td>
+<td align="left">“这段代码什么意思”</td>
+<td align="left">只读工具</td>
+</tr>
+<tr>
+<td align="left">代码修改</td>
+<td align="left">Medium-High</td>
+<td align="left"><code>locate_modify</code>（定位+修改+验证）</td>
+<td align="left">“帮我修复这个 bug”</td>
+<td align="left">读写工具 + <strong>验证环节</strong></td>
+</tr>
+<tr>
+<td align="left">复杂开发</td>
+<td align="left">High</td>
+<td align="left"><code>decompose_execute</code>（拆解+多步执行）</td>
+<td align="left">“帮我搭建一个 REST API”</td>
+<td align="left">拆解 + 循环 + 状态管理</td>
+</tr>
+</tbody>
+</table>
+<p><strong>与 <a href="/AiAgentGuide/astro/book/kb/11/">11 §三</a> 的四个判别维度互补</strong>：11 给的是”用什么问题判断复杂度”（是否需外部数据 / 是否多步 / 输入复杂度 / 步骤间依赖），这里给的是”复杂度落到哪条执行路径”。</p>
+<blockquote>
+<p>关键：<strong><code>locate_modify</code> 比 <code>analyze_explain</code> 多了一个”验证”</strong>——写操作必须闭环验证。这正是”改 bug 的 Agent 比解释代码的 Agent 难做”的原因，也和 <a href="/AiAgentGuide/astro/book/kb/12/">12</a> 的可逆性分级对上。</p>
+</blockquote>
+<hr>
+<h2 id="五单-agent-的三个瓶颈--多-agent-的两个收益">五、单 Agent 的三个瓶颈 → 多 Agent 的两个收益</h2>
+<p><strong>瓶颈（为什么单 Agent 不够）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">瓶颈</th>
+<th align="left">机制</th>
+<th align="left">具体表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>① 上下文爆炸</strong></td>
+<td align="left">任务越复杂 → 需要的工具/记忆/中间结果越多</td>
+<td align="left">Prompt 膨胀导致 token 超限（呼应 <a href="/AiAgentGuide/astro/book/kb/18/">18</a>）</td>
+</tr>
+<tr>
+<td align="left"><strong>② 能力冲突</strong></td>
+<td align="left">一个 Agent 同时扮演”搜索者”和”写作者”</td>
+<td align="left"><strong>System Prompt 冲突</strong>，角色混乱，两边都不像</td>
+</tr>
+<tr>
+<td align="left"><strong>③ 串行瓶颈</strong></td>
+<td align="left">所有步骤串行执行</td>
+<td align="left">独立子任务无法并行，总延迟 = 各步延迟之和</td>
+</tr>
+</tbody>
+</table>
+<p><strong>收益（多 Agent 买到了什么）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">收益</th>
+<th align="left">机制</th>
+<th align="left">对应解决的瓶颈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>上下文隔离</strong></td>
+<td align="left"><strong>每个 Agent 只看自己需要的信息</strong></td>
+<td align="left">① 上下文爆炸</td>
+</tr>
+<tr>
+<td align="left"><strong>并行执行</strong></td>
+<td align="left">独立子任务同时跑</td>
+<td align="left">③ 串行瓶颈</td>
+</tr>
+<tr>
+<td align="left"><strong>角色专精</strong></td>
+<td align="left">每个 Agent 一套独立 System Prompt</td>
+<td align="left">② 能力冲突</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：多 Agent 不是”更先进”，是<strong>买隔离和并行要付的代价</strong>——多了通信开销、状态同步、结果整合（还有”谁来综合判断”的问题，呼应 <a href="/AiAgentGuide/astro/book/kb/19/">19 §五 Fork 四规则</a> 的”不推诿理解”）。</p>
+</blockquote>
+<p><strong>决策矩阵（可直接背）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">单 Agent</th>
+<th align="left">多 Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">任务步数</td>
+<td align="left">≤ 5 步</td>
+<td align="left"><strong>> 5 步或有并行子任务</strong></td>
+</tr>
+<tr>
+<td align="left">工具数量</td>
+<td align="left">≤ 10 个</td>
+<td align="left"><strong>> 10 个，可分组</strong></td>
+</tr>
+<tr>
+<td align="left">角色需求</td>
+<td align="left">单一角色</td>
+<td align="left"><strong>多角色</strong>（搜索者+写作者+审核者）</td>
+</tr>
+<tr>
+<td align="left">上下文</td>
+<td align="left">可放入一个 Prompt</td>
+<td align="left">超出单 Prompt 容量</td>
+</tr>
+<tr>
+<td align="left">延迟要求</td>
+<td align="left">串行可接受</td>
+<td align="left">需要并行加速</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-你的疑问解答">❓ 你的疑问解答</h2>
+<blockquote>
+<p>你在 ch08 记录区写下的疑问：<br>
+<strong>「这道题难道不是选 A 吗，答案选 B 是不是有点太浅显了？」</strong><br>
+（原题：Tool RAG 的核心目的是什么？A 提高工具调用准确率 / B 减少 Token 消耗 / C 增加工具数量 / D 提升工具执行速度）</p>
+</blockquote>
+<p><strong>先说结论：你的直觉不完全错，但这道题考的是”设计动机”，而且这两个选项之间其实有因果关系。</strong> 这里把三种层次分开讲。</p>
+<h3 id="第一层这道题在考什么">第一层：这道题在考什么</h3>
+<p>题目问的是”<strong>核心目的</strong>”——也就是<strong>当初为什么要造这个东西</strong>，而不是”它带来了哪些好处”。</p>
+<table>
+<thead>
+<tr>
+<th align="left">选项</th>
+<th align="left">属于</th>
+<th align="left">判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">B 减少 Token 消耗</td>
+<td align="left"><strong>设计动机</strong>（出发点是问题驱动）</td>
+<td align="left">✅ 原答案</td>
+</tr>
+<tr>
+<td align="left">A 提高工具调用准确率</td>
+<td align="left"><strong>附带收益</strong>，而且是有条件的</td>
+<td align="left">❌ 不是”核心目的”</td>
+</tr>
+<tr>
+<td align="left">C 增加工具数量</td>
+<td align="left">事实相反——Tool RAG 是为了<strong>在工具多的情况下还能用</strong>，不是为了增加</td>
+<td align="left">❌ 明显错误</td>
+</tr>
+<tr>
+<td align="left">D 提升工具执行速度</td>
+<td align="left">检索工具描述跟工具执行速度无关</td>
+<td align="left">❌ 无关选项</td>
+</tr>
+</tbody>
+</table>
+<p>原文的叙述逻辑也在暗示这一点：<strong>“当 Agent 注册了几十个甚至上百个工具时，把所有工具描述都塞进 Prompt 会导致 Token 爆炸。解决方案是 Tool RAG”</strong>——<strong>问题是 token 爆炸，方案是 Tool RAG</strong>。问题的定义决定了目的。</p>
+<h3 id="第二层为什么-a-不是核心目的a-是有条件的收益">第二层：为什么 A 不是”核心目的”——A 是<strong>有条件的</strong>收益</h3>
+<p>这是你的直觉真正有价值的地方。A 成立需要额外前提：</p>
+<table>
+<thead>
+<tr>
+<th align="left">场景</th>
+<th align="left">工具全量注入</th>
+<th align="left">Tool RAG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">工具少（≤10）、描述清晰、彼此不重叠</td>
+<td align="left">选得准</td>
+<td align="left">选得准（无差别）</td>
+</tr>
+<tr>
+<td align="left">工具多、<strong>描述语义重叠</strong></td>
+<td align="left">干扰大，选错率高</td>
+<td align="left">候选集聚焦，<strong>选得准</strong> ✅</td>
+</tr>
+<tr>
+<td align="left">工具多、但<strong>检索召回失败</strong>（该用的工具没被检索出来）</td>
+<td align="left">选得准</td>
+<td align="left"><strong>选错了</strong> ❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键：A 的收益依赖检索质量。</strong> 检索召回率不满 100% 时，Tool RAG 反而可能选错工具。所以 A 是”<strong>在检索可靠的前提下</strong>才成立的收益”，而 B（省 token）是<strong>无条件成立的结构性收益</strong>——不管检索准不准，注入的描述都少了。</p>
+<blockquote>
+<p>换句话说：<strong>B 是这个机制的定义性收益，A 是它的衍生收益。</strong> 题目问”核心目的”，选 B 是合理的。但——</p>
+</blockquote>
+<h3 id="第三层这道题本身出得不够好可以这么跟面试官说">第三层：这道题本身出得不够好（可以这么跟面试官说）</h3>
+<p><strong>诚实评价：这题问得偏浅，而且”核心目的”这个词有歧义。</strong> 两个选项在工程现实中是<strong>互为因果、共同驱动</strong>的：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>工具数量增长 ──┬─► token 爆炸 ──► 塞不下 ──┐</span></span>
+<span class="line"><span>               │                            ├─► Tool RAG</span></span>
+<span class="line"><span>               └─► 描述互相干扰 ──► 选错 ────┘</span></span></code></pre>
+<p>更准确的说法应该是：</p>
+<blockquote>
+<p><strong>Tool RAG 的直接目的是控制工具描述的注入开销（省 token）；间接收益是把候选集收窄，从而在大量工具下提升选择准确率。二者不是竞争关系，是一体两面。</strong></p>
+</blockquote>
+<p><strong>如果面试官问这题，推荐这样答（L3→L4）</strong>：</p>
+<blockquote>
+<p>“如果只能选一个，我选 B——因为<strong>问题是 token 爆炸，Tool RAG 是解法</strong>，这是设计动机。但我想补一句：<strong>A 是一个真实且重要的收益</strong>，前提是检索本身可靠。工具描述语义重叠严重时，全量注入的干扰会让选错率上升，收窄候选集确实能提升准确率。反过来说，如果检索召回失败、把该用的工具漏掉了，Tool RAG 反而更差——所以工程上必须配兜底，比如关键词命中兜底、或对高置信度任务回退到全量注入。<br>
+所以我的表述是：<strong>省 token 是定义性收益，提准确率是衍生收益，而两者都被”检索召回率”这个新引入的故障点约束着。</strong>”</p>
+</blockquote>
+<blockquote>
+<p><strong>一句话收尾</strong>：这道题的正确打开方式不是”选哪个”，而是**“为什么 A 依赖前提、B 无条件成立”**——能把这一层说出来，比选对字母值钱。</p>
+</blockquote>
+<hr>
+<h2 id="️-易错点">⚠️ 易错点</h2>
+<table>
+<thead>
+<tr>
+<th align="left">常见错误说法</th>
+<th align="left">正解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">七步链路和八步链路是两套不同的机制</td>
+<td align="left">是<strong>同一套链路的不同切分</strong>：七步把”选工具”单列，把”缝答案+写记忆”收进”上下文管理”</td>
+</tr>
+<tr>
+<td align="left">多 Agent 比单 Agent 先进，能拆就拆</td>
+<td align="left">多 Agent 是<strong>为隔离和并行付代价</strong>：多了通信、状态同步、结果整合的开销</td>
+</tr>
+<tr>
+<td align="left">Tool RAG 的核心目的是提高准确率</td>
+<td align="left"><strong>核心目的是省 token</strong>；准确率提升是<strong>有条件的衍生收益</strong>（依赖检索召回率）</td>
+</tr>
+<tr>
+<td align="left">工具越多越该全量注入（信息更全）</td>
+<td align="left">工具多时描述互相干扰，<strong>全量注入反而更容易选错</strong></td>
+</tr>
+<tr>
+<td align="left">复合意图拆解完就可以无条件顺序执行</td>
+<td align="left">拆解出的步骤常带<strong>条件依赖</strong>（<code>if rain_prob > 0.3</code>）；条件链的失败必须向下传播</td>
+</tr>
+<tr>
+<td align="left">权限判定按整条调用链做一次就够</td>
+<td align="left">同一条链里可能既有读（可逆）又有写（不可逆），<strong>权限要按步骤粒度判</strong></td>
+</tr>
+<tr>
+<td align="left">“代码修改”和”代码解释”只是复杂度差一点</td>
+<td align="left">前者多了<strong>验证环节</strong>（<code>locate_modify</code> vs <code>analyze_explain</code>）——写操作必须闭环验证</td>
+</tr>
+<tr>
+<td align="left">上下文隔离只是”省 token”</td>
+<td align="left">它同时解决<strong>能力冲突</strong>（每个 Agent 一套独立 System Prompt）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-面试怎么答口述模板">🎤 面试怎么答（口述模板）</h2>
+<blockquote>
+<p><strong>问：Agent 的决策中枢是怎么工作的？</strong><br>
+“我按七步讲：<strong>感知 → 意图识别 → 任务分类 → 任务规划 → 工具路由 → 执行调度 → 上下文管理</strong>，这七步循环运行就是 Agent Loop，而且上下文管理的结果会反馈回下一轮的感知，形成闭环。<br>
+补充一点：这七步和常说的八步链路是<strong>同一套链路的不同切分</strong>——七步把’选哪个工具’单列出来，把’缝答案、写记忆、压缩’统一收口成’上下文管理’。面试里我倾向把两套都点一下，显得有体系。<br>
+决策中枢的核心动作是两个：<strong>分类</strong>（复杂度决定走哪条执行路径）和<strong>选型</strong>（单 Agent 还是多 Agent）。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：工具特别多的时候怎么办？</strong><br>
+“用 <strong>Tool RAG</strong>——把工具描述向量化建索引，按用户意图只检索 Top-K 个最相关的注入 Prompt。<br>
+它的<strong>直接目的是控制注入开销</strong>：工具几十上百个时，全量注入会 token 爆炸，而且描述之间互相干扰，反而更容易选错。收窄候选集顺带提升了准确率，但这是<strong>有条件的衍生收益</strong>——它依赖检索召回率。<br>
+如果检索把该用的工具漏掉了，Tool RAG 会比全量注入更差。所以工程上一定要配兜底：关键词命中兜底、或者对高置信度任务回退全量注入。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：什么时候该拆成多 Agent？</strong><br>
+“先看单 Agent 的三个瓶颈。①<strong>上下文爆炸</strong>——任务越复杂，工具、记忆、中间结果越多，Prompt 直接超限；②<strong>能力冲突</strong>——一个 Agent 同时当搜索者和写作者，System Prompt 是矛盾的，角色会乱；③<strong>串行瓶颈</strong>——所有步骤排队跑，独立子任务没法并行。<br>
+决策矩阵很简单：<strong>步数 > 5 且有并行子任务、需要多角色、或者工具 > 10 个能分组</strong> → 考虑多 Agent；否则单 Agent 更简单也更便宜。<br>
+多 Agent 买到的是<strong>上下文隔离 + 并行执行 + 角色专精</strong>，但代价是通信开销、状态同步和结果整合——尤其要小心’谁来综合判断’，<strong>综合判断必须留在有全局视角的主 Agent 手里</strong>。”</p>
+</blockquote>
+<hr>
+<h2 id="-关联">🔗 关联</h2>
+<ul>
+<li><strong>前置条目</strong>：<a href="/AiAgentGuide/astro/book/kb/11/">11-运行时链路与意图调度</a>（8 步链路、意图识别漏斗、调度器——本篇与其互补，不重复）</li>
+<li><strong>强关联</strong>：<a href="/AiAgentGuide/astro/book/kb/06/">06-Embedding与向量检索</a>（Tool RAG 的底层机制）、<a href="/AiAgentGuide/astro/book/kb/19/">19-ReAct循环与推理范式家族</a>（Fork 子代理、并行化）、<a href="/AiAgentGuide/astro/book/kb/12/">12-权限与可逆性分级</a>（按步骤粒度判权限）、<a href="/AiAgentGuide/astro/book/kb/22/">22-Agent运行时与安全沙箱</a>（工具注册层）</li>
+<li><strong>你的疑问</strong>：Tool RAG 的”核心目的”到底是不是选 A → 本文「❓ 你的疑问解答」</li>
+<li><strong>开放题</strong>：<code>O-39</code>（Tool RAG）、<code>O-40</code>（多 Agent 选型）</li>
+<li><strong>延伸章节</strong>：第 15 章 多 Agent 协作、第 16 章 工具生态</li>
+</ul></article><nav class="pager" aria-label="条目导航"><a href="/AiAgentGuide/astro/book/kb/20/"><span class="dir">← 上一条</span><span class="ttl">20 · Agent 记忆系统</span></a><a class="next" href="/AiAgentGuide/astro/book/kb/22/"><span class="dir">下一条 →</span><span class="ttl">22 · Agent 运行时与安全沙箱</span></a></nav></div></main></div><div class="read-toolbar" role="toolbar" aria-label="阅读工具"><div class="inner"><button class="tool-btn" type="button" data-toc-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>本条目录</button><button class="tool-btn" type="button" data-mark-read data-read-key=""><span class="dot"></span><span data-read-label>标记已读</span></button><button class="tool-btn" type="button" data-font-toggle title="调整正文字号"><span style="font-family: var(--font-serif); font-size: 15px;">Aa</span><span class="badge" data-font-size>16</span></button><button class="tool-btn" type="button" data-focus-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span data-focus-label>专注阅读</span></button></div></div><div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="搜索全书"><div class="search-box"><div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input id="search-input" type="search" placeholder="搜索知识点、题号或关键词…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-hint">输入关键词，搜索 41 个知识点与 90 道开放题</div></div></div></div><script type="application/json" id="book-search-data">{"base":"/AiAgentGuide/astro/book","kb":[{"num":"01","title":"Agent 全景与能力框架","summary":"Agent 与 ChatBot 的差异不在模型，在架构——外挂了工具层 + 记忆层 + 循环控制层。","tags":["Agent基础","面试必问"]},{"num":"02","title":"Token 与上下文经济学","summary":"Token 是计费与容量的最小单位，成本与窗口的几乎所有工程决策都从它推导出来。","tags":["LLM基础","成本优化","面试高频"]},{"num":"03","title":"Transformer 架构与位置编码","summary":"Transformer 抛弃 RNN/CNN 只用 Attention，一次解决\"长距离依赖丢失\"与\"无法并行\"两个致命缺陷。","tags":["底层原理","八股硬骨头"]},{"num":"04","title":"模型训练三阶段","summary":"预训练学知识（占 99%+ 算力）→ SFT 学格式 → RLHF/DPO 学偏好，三段不可互相替代。","tags":["训练流程","SFT","RLHF","DPO"]},{"num":"05","title":"Prompt 工程","summary":"Prompt 三层：System 定\"怎么做\"、User 定\"做什么\"、Context 给背景；System 是安全与一致性的锚。","tags":["Prompt","工程实践"]},{"num":"06","title":"Embedding 与向量检索","summary":"Embedding 把文本映射成高维稠密向量（768~3072 维），是 Agent 外部记忆与知识检索的地基。","tags":["Embedding","RAG","相似度"]},{"num":"07","title":"Function Calling","summary":"LLM 只负责\"决定\"，不负责\"执行\"——它输出结构化调用，真正的执行由你的代码完成，结果再注入回模型。","tags":["工具调用","Agent基石"]},{"num":"08","title":"LLM 选型与 API 范式","summary":"开源 vs 闭源不是能力差距，是成本 / 隐私 / 可控性的权衡；没有最好的模型，只有最适合场景的模型。","tags":["模型选型","API设计"]},{"num":"09","title":"思维框架：从 CoT 到 Reflection","summary":"CoT → ReAct → Plan&Execute → Reflection 是递进叠加，不是互斥选项；框架越匹配越好，不是越复杂越好。","tags":["思维框架","CoT","ReAct","顶层设计"]},{"num":"10","title":"Agent 定义、四模块与三形态光谱","summary":"ChatBot 回答问题，Agent 解决问题——差别在闭环完不完整、自主性在谁手里。","tags":["Agent定义","四模块","闭环","Copilot"]},{"num":"11","title":"运行时链路与意图调度","summary":"一条请求走完 8 步链路，且 Step 5 → Step 2 有回边——所以 Agent 不是直线，是可循环迭代的。","tags":["8步链路","意图识别","任务分类","调度器"]},{"num":"12","title":"操作可逆性与授权范围","summary":"授权的判据不是\"危险等级\"，而是可不可逆——可逆性比安全性更实用。","tags":["权限","安全","工程实践","面试加分"]},{"num":"13","title":"Agent Loop 与多轮对话","summary":"Agent 的核心就是一个 while True 循环：感知 → 决策 → 行动 → 观察 → 循环（ReAct 的简化版）。","tags":["AgentLoop","ReAct","工程实现"]},{"num":"14","title":"工具 Schema 设计与异常处理","summary":"Schema 里最重要的是 description——AI 靠它判断\"要不要调这个工具\"，name 只是标识。","tags":["Schema设计","异常处理","重试","工程健壮性"]},{"num":"15","title":"多工具协作与调用链成本","summary":"调用顺序由 LLM 自行推理、不需要硬编码，代价是出错率 / 延迟 / 成本三升，外加 token 递增。","tags":["多工具","成本","可观测性","token递增"]},{"num":"16","title":"Agent 的边界与混合架构","summary":"理解 Agent 的边界，比理解它的能力更重要——确定性任务不需要决策，而决策才是 Agent 的核心价值。","tags":["架构选型","成本陷阱","面试必问"]},{"num":"17","title":"Prompt 模板化与 PromptOps","summary":"Prompt 从\"一段文字\"变成\"工程产物\"：结构可拆、模板可渲染、版本可管、缓存可算。","tags":["Prompt","工程化","缓存","面试必问"]},{"num":"18","title":"上下文工程与消息裁剪","summary":"提示词工程管单轮\"怎么说\"，上下文工程管每次\"带什么\"；跑到 30 轮以后，后者比前者更重要。","tags":["上下文工程","成本","面试必问"]},{"num":"19","title":"ReAct 循环与推理范式家族","summary":"ReAct 的全部内核就 5 步、50 行代码能跑通；但它有四个结构性局限，后续范式正是逐条打这四个局限。","tags":["ReAct","推理范式","生产化","面试必问"]},{"num":"20","title":"Agent 记忆系统","summary":"记忆的物理载体是向量数据库，但工程难点不在\"存\"，在\"召回什么\"。","tags":["记忆系统","向量数据库","召回治理","面试必问"]},{"num":"21","title":"任务分类与多 Agent 选型","summary":"决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。","tags":["决策中枢","多Agent","任务分类","面试必问"]},{"num":"22","title":"Agent 运行时与安全沙箱","summary":"三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定\"在哪里做 / 怎么做 / 做什么\"。","tags":["运行时","沙箱","安全","面试必问"]},{"num":"23","title":"Harness 工程：模型之外的整套基础设施","summary":"三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。","tags":["Harness","工程化","Hooks","面试必问"]},{"num":"24","title":"RAG：检索增强生成","summary":"RAG 把\"知识\"从参数里搬到上下文里——知识更新不用重训、答案可溯源、幻觉可抑制。","tags":["RAG","检索","GraphRAG","HNSW"]},{"num":"25","title":"LLM-Wiki：知识编译与持久化","summary":"LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。","tags":["LLM-Wiki","知识管理","AGENTS.md","知识图谱"]},{"num":"26","title":"Function Calling 与工具设计","summary":"Function Calling 把「LLM 决定调什么」和「框架负责执行」分开；工程重点是让意图路由到对的工具，并用 JSON Schema + 校验 + 重试把输出约束住。","tags":["FunctionCalling","工具设计","意图分类","StructuredOutput"]},{"num":"27","title":"MCP：工具的标准化接口","summary":"MCP 是 Agent 与工具/数据之间的标准协议（JSON-RPC 2.0，独立 Server 进程），把「工具与框架」从耦合变成解耦——写一次，到处用。","tags":["MCP","JSON-RPC","StreamableHTTP","Gateway"]},{"num":"28","title":"Skills：工具的组合与复用","summary":"Skill 是把工具调用、流程步骤和领域知识打包成一个可复用能力包——Agent 按需加载，用完即卸。","tags":["Skills","原子操作","工作流编排","能力复用"]},{"num":"29","title":"CLI 能力：Agent 操作本地工具","summary":"CLI 能力 = Agent 用自然语言生成 Shell 命令并安全执行（意图理解层 → 命令生成层 → 安全执行层），核心是三件事：NL2Shell 生成、错误自愈、安全沙箱。","tags":["CLI","NL2Shell","错误自愈","SSH"]},{"num":"30","title":"多 Agent 系统架构","summary":"多 Agent 架构的选型本质是在任务确定性与所需灵活性之间权衡——中心化越高越可预测但越死板，去中心化越灵活但越难调试。","tags":["多Agent","Orchestrator","A2A","Handoffs"]},{"num":"31","title":"LangGraph 与状态机","summary":"LangGraph = State（全局状态）+ Node（执行函数）+ Edge（边）+ Conditional Edge（动态路由）+ Checkpoint（自动快照）——用图结构表达 ReAct 循环，换来可控、可观测、可恢复。","tags":["LangGraph","状态机","Checkpoint","HITL"]},{"num":"32","title":"主流 Agent 框架对比","summary":"选框架看的不是\"谁最强\"，而是语言栈 + 部署环境 + 需要什么抽象（图 / 对话 / 角色 / 编排 / 安全护栏）。","tags":["框架选型","AutoGen","CrewAI","GoogleADK"]},{"num":"33","title":"Dify、Coze 与可视化编排","summary":"Dify / Coze 把「Prompt + RAG + 工具 + 工作流 + 发布」做成可视化产品——适合快速原型、非技术团队、内置 LLMOps，不适合深度定制与复杂控制。","tags":["Dify","Coze","n8n","LLMOps"]},{"num":"34","title":"CLI Agent：命令行智能助手","summary":"CLI Agent = 自然语言与 Shell 之间的智能桥梁——用户说人话，Agent 生成并执行命令、格式化返回结果。","tags":["CLIAgent","NL2Shell","命令注入","终端"]},{"num":"35","title":"GUI Agent：浏览器自动化","summary":"GUI Agent 的循环是 截屏 → 视觉理解 → 决策 → 执行 → 结果验证，用 Vision 模型 + 自动化工具去操作没有 API 的界面。","tags":["GUIAgent","ComputerUse","浏览器自动化","CodingAgent"]},{"num":"36","title":"Agent 评估与可观测性","summary":"Agent 评估 = 先定指标与数据集，再开发（EDD）；没有量化评估的\"优化\"都是凭感觉。","tags":["Agent评估","EDD","Ragas","DeepEval"]},{"num":"37","title":"Agent 安全与防护","summary":"Agent 安全的核心命题是「数据永远不能成为指令」+「权限最小化、不可逆操作要人确认」——不是靠模型自律，而是靠结构强制。","tags":["Prompt注入","红队测试","权限控制","数据安全"]},{"num":"38","title":"Agent 部署与运维","summary":"生产级 Agent = API Gateway + 多实例 Agent Service（无状态）+ LLM Proxy + 数据层 + 监控层——再补齐并发/韧性/发布/成本/合规。","tags":["生产部署","可观测性","灰度发布","成本优化"]},{"num":"39","title":"推理框架与模型服务化","summary":"推理框架管五层——模型加载 / Token 处理 / 计算调度（KV Cache、PagedAttention、连续批处理、分布式） / API 服务 / 辅助能力。","tags":["vLLM","PagedAttention","量化","MoE"]},{"num":"40","title":"Jev 决策模型：Agent 的反射神经","summary":"Jev 是 TypeSafe 定义的 System One 决策模型——输入 state + 预定义问题，一次前向（单 Token logits 直判）直接输出带概率的结构化判定（choice / score / noul），不生成文本。","tags":["Jev","SystemOne","RLCD","校准"]},{"num":"41","title":"Agent 技术展望","summary":"Agent 正在从\"独立 App\"变成操作系统的一部分、从单 Agent 走向多 Agent + MCP + Skills 的标准化协作，同时安全治理与评估体系成为硬门槛。","tags":["技术趋势","LoopEngineering","LoRA","QLoRA"]}],"qa":[{"num":"01","id":"O-01","title":"从架构角度说明 Agent 比 ChatBot 多了什么","level":"L3","topic":"Agent 全景与能力框架"},{"num":"01","id":"O-13","title":"一个需求该不该上 Agent？怎么判断？（L4）","level":"L4","topic":"Agent 全景与能力框架"},{"num":"02","id":"O-02","title":"为什么同样一段中文比英文贵？工程上怎么应对？","level":"L3","topic":"Token 与上下文经济学"},{"num":"02","id":"O-03","title":"上下文窗口怎么分配？怎么最大化缓存命中？（★高频 L4）","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-04","title":"上下文窗口满了怎么处理？五种策略怎么选？","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-22","title":"128K 窗口该怎么分配？哪些内容能命中缓存？","level":"L4","topic":"Token 与上下文经济学"},{"num":"03","id":"O-05","title":"为什么要用 Attention 而不是 RNN？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-06","title":"RoPE 怎么工作？为什么长上下文都靠它？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-18","title":"Attention 用 O(n²) 换来了什么？什么时候它反而不如 RNN？","level":"L4","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-19","title":"为什么长上下文模型都选 RoPE？外推到底怎么做？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-21","title":"位置编码到底解决了什么问题？去掉会怎样？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"04","id":"O-07","title":"预训练 / SFT / RLHF 的区别？能互相替代吗？","level":"L3","topic":"模型训练三阶段"},{"num":"04","id":"O-08","title":"DPO 和 PPO 的区别？为什么趋势是 DPO？","level":"L3","topic":"模型训练三阶段"},{"num":"05","id":"O-09","title":"System 和 User Prompt 的区别？怎么防绕过？","level":"L3","topic":"Prompt 工程"},{"num":"05","id":"O-10","title":"CoT 为什么有效？什么时候反而有害？","level":"L3","topic":"Prompt 工程"},{"num":"06","id":"O-11","title":"Embedding 是什么？RAG 为什么不直接塞全文？","level":"L3","topic":"Embedding 与向量检索"},{"num":"06","id":"O-12","title":"余弦 / 欧氏 / 点积怎么选？为什么要先归一化？","level":"L2","topic":"Embedding 与向量检索"},{"num":"07","id":"O-14","title":"\"只决定不执行\"意味着什么？工程后果是什么？","level":"L3","topic":"Function Calling"},{"num":"08","id":"O-15","title":"开源还是闭源？你的选型决策框架是什么？（L4）","level":"L4","topic":"LLM 选型与 API 范式"},{"num":"09","id":"O-16","title":"四种思维框架怎么递进？实际怎么选？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-17","title":"反思模块什么时候触发？不触发会怎样？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-20","title":"给你一个业务场景，你怎么在 CoT / ReAct / ToT / Plan&Execute 之间选？","level":"L4","topic":"思维框架：从 CoT 到 Reflection"},{"num":"11","id":"O-24","title":"意图识别要不要单独拆一个 LLM 子任务？","level":"L4","topic":"运行时链路与意图调度"},{"num":"12","id":"O-25","title":"Agent 怎么安全地执行操作？","level":"L4","topic":"操作可逆性与授权范围"},{"num":"13","id":"O-27","title":"Agent 循环什么时候停？怎么防止死循环？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"13","id":"O-30","title":"为什么用户追问时 Agent 可以不调工具？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"14","id":"O-29","title":"工具调用失败了怎么处理？两个工具一个成功一个超时怎么重试？","level":"L4","topic":"工具 Schema 设计与异常处理"},{"num":"15","id":"O-23","title":"多工具协作说\"不用硬编码\"，到底不用到什么程度？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"15","id":"O-28","title":"什么是 token 递增？Agent 成本该怎么估？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"16","id":"O-26","title":"一个需求该用 Agent 还是传统程序？怎么判断？","level":"L4","topic":"Agent 的边界与混合架构"},{"num":"17","id":"O-31","title":"Prompt 工程分哪三层？各自解决什么问题？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-32","title":"为什么 Agent 系统要用模板引擎写 Prompt，而不是字符串拼接？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-33","title":"工业级 Agent 的 System Prompt 怎么做分区缓存？静态区和动态区怎么划分？","level":"L4","topic":"Prompt 模板化与 PromptOps"},{"num":"18","id":"O-34","title":"上下文工程和提示词工程有什么区别？为什么说前者更重要？","level":"L3","topic":"上下文工程与消息裁剪"},{"num":"18","id":"O-35","title":"Claude Code 的三级压缩链是怎么设计的？为什么要渐进式？","level":"L4","topic":"上下文工程与消息裁剪"},{"num":"19","id":"O-36","title":"ReAct 有哪些局限？后续的范式各自补了什么？","level":"L3","topic":"ReAct 循环与推理范式家族"},{"num":"19","id":"O-37","title":"生产级 Agent 主循环要加哪些稳定性保障？","level":"L4","topic":"ReAct 循环与推理范式家族"},{"num":"20","id":"O-38","title":"Agent 的记忆怎么分类？召回太多会有什么问题？","level":"L4","topic":"Agent 记忆系统"},{"num":"21","id":"O-39","title":"Tool RAG 是什么？它到底解决什么问题？","level":"L3","topic":"任务分类与多 Agent 选型"},{"num":"21","id":"O-40","title":"什么时候该用多 Agent 而不是单 Agent？","level":"L4","topic":"任务分类与多 Agent 选型"},{"num":"22","id":"O-41","title":"Loop / Runtime / Sandbox 三者的关系和职责边界是什么？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"22","id":"O-42","title":"Docker 和 Firecracker 做沙箱有什么区别？你怎么选？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"23","id":"O-43","title":"什么是 Harness Engineering？和 Prompt / Context Engineering 什么关系？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-44","title":"Harness 的六大组件分别解决什么问题？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-45","title":"Hooks 有哪几类？为什么说它是 Harness 的安全网？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-46","title":"让你从零设计一个 Agent 系统，安全与稳定性上你怎么落？","level":"L4","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"24","id":"O-47","title":"向量检索为什么必须配 BM25？混合检索怎么做？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-48","title":"HyDE 是什么？什么时候有效、什么时候会翻车？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-49","title":"线上 RAG 检索不到相关文档，你怎么排查？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-50","title":"RAG 系统怎么评估？指标怎么选？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-51","title":"检索出的内容互相冲突，Agent 该怎么取舍？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-52","title":"新闻、股价这类实时更新的知识，RAG 怎么适配？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-53","title":"GraphRAG 和向量 RAG 有什么区别？什么时候该上 GraphRAG？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-54","title":"HNSW 的原理是什么？为什么不直接线性扫描？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-55","title":"Agentic RAG 和 Deep Research 有什么区别？","level":"L3","topic":"RAG：检索增强生成"},{"num":"25","id":"O-56","title":"LLM-Wiki 是什么？和 RAG 怎么配合？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-57","title":"LLM-Wiki 有哪两种实现形态？AGENTS.md 和 SOUL.md 分别管什么？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-58","title":"两步 CoT Ingest 为什么要拆成两步？知识库怎么保证不腐烂？","level":"L4","topic":"LLM-Wiki：知识编译与持久化"},{"num":"26","id":"O-59","title":"工具调用不稳定、参数老是报错，你怎么系统性保证可靠性？","level":"L4","topic":"Function Calling 与工具设计"},{"num":"26","id":"O-60","title":"工具有上百个，模型怎么选？结构化输出有哪五种约束技巧？","level":"L3","topic":"Function Calling 与工具设计"},{"num":"27","id":"O-61","title":"MCP 和 Function Calling 是什么关系？Streamable HTTP 为什么取代了 SSE？","level":"L4","topic":"MCP：工具的标准化接口"},{"num":"27","id":"O-62","title":"MCP 的协议栈怎么分层？Gateway 解决什么？安全三原则是什么？","level":"L3","topic":"MCP：工具的标准化接口"},{"num":"28","id":"O-63","title":"三层 Skill 体系中，L1 组合层的职责是什么？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"28","id":"O-64","title":"Tools、MCP、Skills 三者怎么分工？为什么说 Agent 是决策者、Skills 是执行者、MCP 是连接者？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"29","id":"O-65","title":"Agent 怎么把自然语言变成一条安全可执行的 Shell 命令？NL2Shell 的准确率怎么提？错误怎么自愈？","level":"L4","topic":"CLI 能力：Agent 操作本地工具"},{"num":"29","id":"O-66","title":"CLI 和 MCP 是什么关系？SSH Agent 远程运维要注意哪五点安全？","level":"L3","topic":"CLI 能力：Agent 操作本地工具"},{"num":"30","id":"O-67","title":"多 Agent 有哪些协作模式和通信机制？工程上要解决哪些挑战？","level":"L4","topic":"多 Agent 系统架构"},{"num":"30","id":"O-68","title":"A2A 和 MCP 什么关系？Handoffs 和编排者模式怎么选？Fork 和 Fresh 子代理呢？","level":"L4","topic":"多 Agent 系统架构"},{"num":"31","id":"O-69","title":"LangGraph 的五个核心概念是什么？它怎么实现 ReAct 循环？Checkpoint 支持什么、不支持什么？","level":"L3","topic":"LangGraph 与状态机"},{"num":"31","id":"O-70","title":"LangGraph 和 LangChain Agent 怎么选？子图有什么用？HITL 三种模式怎么落地？","level":"L4","topic":"LangGraph 与状态机"},{"num":"32","id":"O-71","title":"主流 Agent 框架怎么对比选型？没有\"最强\"的话，选型决策树是什么？","level":"L4","topic":"主流 Agent 框架对比"},{"num":"32","id":"O-72","title":"AutoGen 和 CrewAI 的核心抽象差在哪？ADK 上下文三层是什么？从 AutoGen/CrewAI 迁移到 LangGraph 要做什么？","level":"L3","topic":"主流 Agent 框架对比"},{"num":"33","id":"O-73","title":"什么场景适合用 Dify 而不是代码框架？Dify 的 RAG 管道是怎么搭的？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"33","id":"O-74","title":"Dify、Coze、n8n 三者怎么选？各是什么定位？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"34","id":"O-75","title":"CLI Agent 的四层架构是什么？NL2Shell 的准确率怎么提升？它适合哪些场景？","level":"L3","topic":"CLI Agent：命令行智能助手"},{"num":"34","id":"O-76","title":"命令注入攻击的原理是什么？怎么防？CLI Agent 未来有哪些趋势？","level":"L4","topic":"CLI Agent：命令行智能助手"},{"num":"35","id":"O-77","title":"GUI Agent 的工作流程是什么？有哪些挑战？生产上怎么做错误恢复与成本控制？","level":"L3","topic":"GUI Agent：浏览器自动化"},{"num":"35","id":"O-78","title":"Coding Agent 怎么做代码检索和权限设计？从\"脚本驱动\"到\"模型原生\"的范式跃迁是什么？","level":"L4","topic":"GUI Agent：浏览器自动化"},{"num":"36","id":"O-79","title":"Agent 评估的六个维度、四种方法和核心指标是什么？什么是 EDD？","level":"L4","topic":"Agent 评估与可观测性"},{"num":"36","id":"O-80","title":"Ragas 和 DeepEval 怎么选？评测 Coding Agent 该用什么？生产监控看哪些指标？","level":"L3","topic":"Agent 评估与可观测性"},{"num":"37","id":"O-81","title":"什么是 Prompt 注入？有哪几类？怎么防？","level":"L4","topic":"Agent 安全与防护"},{"num":"37","id":"O-82","title":"企业 RAG 的权限隔离怎么做？红队测试怎么做？资源怎么限制？","level":"L4","topic":"Agent 安全与防护"},{"num":"38","id":"O-83","title":"Demo 能跑 ≠ 生产能用：从 Demo 到生产要补哪六块短板？发布流程怎么设计？","level":"L4","topic":"Agent 部署与运维"},{"num":"38","id":"O-84","title":"生产环境 Agent 要监控哪些层面？灰度有哪些策略？成本怎么压？K8s 配置和普通 Web 有什么不同？","level":"L3","topic":"Agent 部署与运维"},{"num":"39","id":"O-85","title":"PagedAttention 解决了什么问题？vLLM 有哪些核心技术？量化怎么选？多卡怎么分？","level":"L4","topic":"推理框架与模型服务化"},{"num":"39","id":"O-86","title":"MoE 为什么参数大但成本低？投机解码的加速比取决于什么？推理服务监控哪 6 个指标？","level":"L4","topic":"推理框架与模型服务化"},{"num":"40","id":"O-87","title":"Jev 是什么？三种输出类型各用在哪？它为什么快？","level":"L3","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"40","id":"O-88","title":"RLCD 和 RLHF 什么区别？Jev 在 Agent 体系里怎么分工？它的边界在哪？","level":"L4","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"41","id":"O-89","title":"Agent 的五大趋势是什么？Harness 测试有哪三个维度？Loop Engineering 五大要素和 ReAct 什么关系？","level":"L3","topic":"Agent 技术展望"},{"num":"41","id":"O-90","title":"LoRA / QLoRA 怎么选？Agent + Skills + MCP 三大架构是什么？个人怎么建立竞争力？","level":"L4","topic":"Agent 技术展望"}]}</script><script type="module" src="/AiAgentGuide/astro/_astro/BookLayout.astro_astro_type_script_index_0_lang.BeQD2yZY.js"></script></body></html>

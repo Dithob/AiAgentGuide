@@ -1,0 +1,183 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import toc from '../data/toc.json';
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const book = `${base}/book`;
+const parts = toc.parts as any[];
+const kb = toc.kb as any[];
+const first = kb[0];
+---
+
+<BookLayout title="AiAgentGuide" description="写给想真正弄懂 AI Agent 的开发者：把 29 章教程笔记按知识点重新编排，先讲清原理，再用开放题和测验检验有没有记住。">
+  <div class="home-wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-kicker">一本开源学习笔记</div>
+        <h1 class="hero-title">
+          <span class="line">深入理解</span>
+          <span class="serif"><em>AI Agent.</em></span>
+        </h1>
+        <p class="hero-lead">从它为什么能答对，<br />读到怎样让它靠得住。</p>
+        <p class="hero-desc">
+          写给想弄懂 AI Agent 的开发者，也写给正在准备面试的人。原教程按章节推进，读到后面常常要翻回前面；这本书把 <span class="hl">29 章的教程笔记</span>按知识点重新整理，每条先交代它在解决什么问题，再讲做法和容易踩的坑。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href={`${book}/kb/${first.num}/`}>
+            开始阅读
+            <span class="arrow">→</span>
+          </a>
+          <a class="btn-text" href="#contents">浏览目录 ↓</a>
+        </div>
+        <div class="hero-byline">整理者：<b>AiAgentGuide</b> 与开源社区</div>
+      </div>
+
+      <div class="hero-right">
+        <div class="loop-panel">
+          <div class="loop-top">
+            <span>智能体循环</span>
+            <span>概念模型</span>
+          </div>
+
+          <svg class="loop-svg" viewBox="0 0 520 392" role="img" aria-label="Agent 循环示意：上下文 / LLM / 工具 / 环境">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--line-strong)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+
+            <!-- 上下文 → LLM -->
+            <path d="M168 132 H196" stroke="var(--line-strong)" stroke-width="1.4" marker-end="url(#ah)" />
+            <!-- LLM → 工具 -->
+            <path d="M336 132 H364" stroke="var(--line-strong)" stroke-width="1.4" marker-end="url(#ah)" />
+            <!-- 工具 → 环境 -->
+            <path d="M440 168 V240 Q440 262 418 262 H326" fill="none" stroke="var(--line-strong)" stroke-width="1.4" marker-end="url(#ah)" />
+            <!-- 环境 → 上下文（观察信息回环） -->
+            <path d="M214 262 H122 Q100 262 100 240 V196" fill="none" stroke="var(--line-strong)" stroke-width="1.4" marker-end="url(#ah)" />
+            <text x="150" y="252" font-size="10.5" fill="var(--muted)" text-anchor="middle">观察信息</text>
+            <text x="408" y="216" font-size="10.5" fill="var(--muted)" text-anchor="middle">行动</text>
+            <text x="190" y="120" font-size="10.5" fill="var(--muted)" text-anchor="middle">推理</text>
+
+            <!-- 上下文节点 -->
+            <g transform="translate(56, 96)">
+              <rect x="0" y="0" width="96" height="72" rx="10" fill="var(--panel)" stroke="var(--line)" />
+              <rect x="16" y="16" width="30" height="22" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.4" />
+              <path d="M22 23 h18 M22 29 h12" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="58" cy="26" r="9" fill="none" stroke="var(--muted)" stroke-width="1.4" />
+              <path d="M64 32 l8 8" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" />
+              <text x="48" y="98" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">上下文</text>
+              <text x="48" y="116" font-size="10.5" fill="var(--muted)" text-anchor="middle">任务 · 历史</text>
+              <text x="48" y="131" font-size="10.5" fill="var(--muted)" text-anchor="middle">观察结果</text>
+            </g>
+
+            <!-- LLM 核心 -->
+            <g>
+              <circle cx="262" cy="132" r="78" fill="none" stroke="var(--accent)" stroke-width="10" opacity="0.28" />
+              <circle cx="262" cy="132" r="62" fill="var(--ink)" />
+              <text x="262" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="var(--bg)" text-anchor="middle">LLM</text>
+              <text x="262" y="236" font-size="10.5" fill="var(--muted)" text-anchor="middle">推理引擎</text>
+            </g>
+
+            <!-- 工具节点 -->
+            <g transform="translate(366, 96)">
+              <rect x="0" y="0" width="96" height="72" rx="10" fill="var(--panel)" stroke="var(--line)" />
+              <rect x="16" y="18" width="22" height="22" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.4" />
+              <path d="M21 29 h12 M27 23 v12" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M50 22 l-8 9 8 9" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M58 22 l8 9 -8 9" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="48" y="98" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">工具</text>
+              <text x="48" y="116" font-size="10.5" fill="var(--muted)" text-anchor="middle">搜索 · 代码</text>
+              <text x="48" y="131" font-size="10.5" fill="var(--muted)" text-anchor="middle">APIs</text>
+            </g>
+
+            <!-- 环境节点 -->
+            <g transform="translate(214, 262)">
+              <rect x="0" y="0" width="96" height="66" rx="10" fill="var(--panel)" stroke="var(--line)" />
+              <rect x="16" y="16" width="20" height="20" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.4" />
+              <circle cx="48" cy="28" r="8" fill="none" stroke="var(--muted)" stroke-width="1.4" />
+              <path d="M64 34 v-10 M70 34 v-10" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" />
+              <text x="48" y="92" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">环境</text>
+              <text x="48" y="110" font-size="10.5" fill="var(--muted)" text-anchor="middle">文件 · 浏览器 · 人</text>
+            </g>
+          </svg>
+
+          <div class="loop-caption">
+            <div class="big">决策，行动。<i>观察世界的变化。</i></div>
+            <div class="loop-pills" role="tablist" aria-label="循环阶段">
+              <button type="button" data-pill class="is-active">推理</button>
+              <button type="button" data-pill>行动</button>
+              <button type="button" data-pill>观察</button>
+              <button type="button" class="pause">❚❚ 暂停</button>
+            </div>
+            <div class="small">工具作用于环境，结果成为新的观察信息。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band promises" aria-label="这本书怎么读">
+      <div class="inner">
+        <div class="stat"><b>概念看不懂时</b><span>每条从问题讲起，开头三句话先给结论，下面再展开来龙去脉。赶时间只看那里也够。</span></div>
+        <div class="stat"><b>准备面试时</b><span>常被追问的地方都改成了开放题。合上答案自己讲一遍，卡住了再翻回去看。</span></div>
+        <div class="stat"><b>想检查记住没有</b><span>选择题按知识点抽，做错的会留在池子里，下一次组卷还会遇到。</span></div>
+        <div class="stat"><b>忘了某个细节</b><span>目录按知识点排，不按章节。同一件事只在最合适的地方讲一次，不用来回对照。</span></div>
+      </div>
+    </section>
+
+    <section class="contents" id="contents">
+      <div class="contents-head">
+        <div class="eyebrow">CONTENTS · 全书目录</div>
+        <h2>四卷，跟着做一个 Agent 的顺序走</h2>
+        <p>同一件事在好几章里反复出现，这里并成了一条。每条开头先给三句话：结论是什么、为什么成立、哪里最容易答错；往下才是展开的正文和原始记录。</p>
+      </div>
+
+      {parts.map((p) => (
+        <div class="part-block" id={`part-${p.id}`}>
+          <div class="part-head">
+            <span class="plabel">{p.label}</span>
+            <h3>{p.title}</h3>
+            <span class="range">{p.range}</span>
+          </div>
+          <p class="part-desc">{p.desc}</p>
+          <div class="part-grid">
+            {kb.filter((k) => k.part === p.id).map((k) => (
+              <a class="kb-card" href={`${book}/kb/${k.num}/`}>
+                <div class="top">
+                  <span class="n">{k.num}</span>
+                  <span class="r">约 {k.readMin} 分钟</span>
+                </div>
+                <div class="t">{k.title}</div>
+                <div class="s">{k.summary}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="qa-cta">
+      <div class="box">
+        <div>
+          <div class="eyebrow">INTERVIEW · 面试冲刺</div>
+          <h3>把答案合上，先自己讲一遍</h3>
+          <p>题目取自教程里的思考题和容易答错的地方，按知识点归好了组。能不看答案顺着讲下来，才算真的吃透；哪一步卡住，就点回对应的知识点看完，再回来重讲一次。</p>
+        </div>
+        <a class="btn-primary" href={`${book}/qa/`}>
+          进入题库
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <span>AiAgentGuide · 一份读得进去、也用得上的 Agent 笔记</span>
+        <span>
+          <a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub 仓库</a>
+          &nbsp;·&nbsp;
+          <a href="https://dithob.github.io/AiAgentGuide/">回到工作台</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+</BookLayout>

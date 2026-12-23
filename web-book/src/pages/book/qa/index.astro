@@ -1,0 +1,98 @@
+---
+import BookLayout from '../../../layouts/BookLayout.astro';
+import toc from '../../../data/toc.json';
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const book = `${base}/book`;
+const parts = toc.parts as any[];
+const kb = toc.kb as any[];
+const qa = toc.qa as any[];
+const kbByNum = new Map<string, any>(kb.map((k) => [k.num, k]));
+const groups = parts.map((p) => ({
+  part: p,
+  items: qa
+    .filter((q) => q.part === p.id)
+    .map((q) => ({ ...q, kbTitle: kbByNum.get(q.num)?.title || q.title })),
+})).filter((g) => g.items.length > 0);
+---
+
+<BookLayout
+  title="面试题库 · 开放题"
+  description="按知识点整理的面试开放题。合上答案自己讲一遍，卡住了再对照追问链和容易踩的坑。"
+  active="qa"
+  showRail={false}
+>
+  <div class="stage" style="padding-top: 40px;">
+    <div class="page">
+      <div class="kicker">
+        <span class="num">QA</span>
+        <span class="label">面试冲刺 · 开放题</span>
+      </div>
+      <h1 class="page-title">开放题口述题库</h1>
+      <p class="page-sub">
+        这里的问题都从上面的知识点长出来。练习时先别看参考答案，出声讲一遍；能顺着讲下来，才算掌握。卡在哪一步，就点回对应的知识点看完，再回来重讲。
+      </p>
+      <div class="page-meta">
+        <span class="chip">按知识点分组，组内越往后越接近面试里的追问深度</span>
+        <button class="chip" type="button" data-search-open style="cursor: pointer;">搜索题号 / 关键词</button>
+      </div>
+
+      <div class="part-filter" role="tablist" aria-label="按卷筛选">
+        <button type="button" class="is-active" data-part-filter="all">全部</button>
+        {groups.map((g) => (
+          <button type="button" data-part-filter={String(g.part.id)}>
+            {g.part.label} · {g.part.title}
+          </button>
+        ))}
+      </div>
+
+      {groups.map((g) => (
+        <section class="qa-group" data-part={g.part.id}>
+          <div class="qa-group-head">
+            <span class="n">{g.part.label} · {g.part.range}</span>
+            <span class="c">{g.items.reduce((s, x) => s + x.count, 0)} 题 / {g.items.length} 组</span>
+          </div>
+          {g.items.map((item) => (
+            <div style="margin-bottom: 22px;">
+              <div class="qa-group-head" style="margin-bottom: 8px;">
+                <a href={`${book}/qa/${item.num}/`} style="font-size: 15px;">
+                  <span class="n" style="margin-right: 6px;">{item.num}</span>{item.kbTitle}
+                </a>
+                <span class="c">
+                  {item.topLevel} · {item.count} 题 ·
+                  <a href={`${book}/qa/${item.num}/`} style="color: var(--accent-strong);">进入分组 →</a>
+                </span>
+              </div>
+              <ul class="qa-list">
+                {(item.questions || []).map((q: any) => (
+                  <li>
+                    <a class="qa-row" href={`${book}/qa/${item.num}/#${q.id.toLowerCase()}`}>
+                      <span class={`lv ${q.level ? q.level.toLowerCase() : ''}`}>{q.level || 'L?'}</span>
+                      <span class="body">
+                        <span class="qt"><span class="qid">{q.id}</span>{q.title}</span>
+                      </span>
+                      <span class="go">看回答 →</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+</BookLayout>
+
+<script>
+  document.querySelectorAll('[data-part-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const part = btn.getAttribute('data-part-filter');
+      document.querySelectorAll('[data-part-filter]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.querySelectorAll('.qa-group').forEach((g) => {
+        (g as HTMLElement).style.display = part === 'all' || g.getAttribute('data-part') === part ? '' : 'none';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+---
+
+<div class="read-toolbar" role="toolbar" aria-label="阅读工具">
+  <div class="inner">
+    <button class="tool-btn" type="button" data-toc-toggle>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>
+      本条目录
+    </button>
+    <button class="tool-btn" type="button" data-mark-read data-read-key="">
+      <span class="dot"></span>
+      <span data-read-label>标记已读</span>
+    </button>
+    <button class="tool-btn" type="button" data-font-toggle title="调整正文字号">
+      <span style="font-family: var(--font-serif); font-size: 15px;">Aa</span>
+      <span class="badge" data-font-size>16</span>
+    </button>
+    <button class="tool-btn" type="button" data-focus-toggle>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+      <span data-focus-label>专注阅读</span>
+    </button>
+  </div>
+</div>

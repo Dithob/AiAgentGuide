@@ -1,0 +1,740 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prompt 模板化与 PromptOps · AiAgentGuide</title><meta name="description" content="Prompt 从&quot;一段文字&quot;变成&quot;工程产物&quot;：结构可拆、模板可渲染、版本可管、缓存可算。"><meta name="generator" content="Astro v7.5.3"><link rel="icon" type="image/svg+xml" href="/AiAgentGuide/astro/favicon.svg"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aag-book-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+          var f = localStorage.getItem('aag-book-font');
+          if (f) document.documentElement.style.setProperty('--reading-size', f + 'px');
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/AiAgentGuide/astro/_astro/BookLayout.EeF2_OEs.css"></head><body class="has-toolbar" data-base="/AiAgentGuide/astro" data-read-key="kb-17"><div class="progress-bar" id="progress-bar" aria-hidden="true"></div><header class="site-header"><a class="brand" href="/AiAgentGuide/astro/" aria-label="AiAgentGuide 首页"><span class="brand-mark">A<i>i</i></span><span class="brand-text"><b>AiAgentGuide</b><span>AI Agent 知识沉淀</span></span></a><nav class="site-nav" aria-label="主导航"><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/#contents" class="is-active">全书目录</a><a href="/AiAgentGuide/astro/book/qa/">面试题库</a><a href="/AiAgentGuide/3-测验/index.html">测验</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a></nav><div class="header-tools"><button class="search-trigger" type="button" data-search-open aria-label="搜索全书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><span>搜索知识点 / 题号</span><kbd>/</kbd></button><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮/暗主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg></button><button class="icon-btn menu-btn" type="button" data-rail-toggle aria-label="展开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav class="mobile-nav" aria-label="移动端导航"><a href="/AiAgentGuide/astro/">首页 / 全书目录</a><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题</a><a href="/AiAgentGuide/3-测验/index.html">测验工具</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub 仓库 ↗</a></nav></header><div class="shell"><aside class="rail" id="book-rail" aria-label="全书目录"><a class="rail-back" href="/AiAgentGuide/astro/#contents">← 返回目录</a><div class="rail-cap">目录</div><a href="/AiAgentGuide/astro/book/introduction/" data-read-key="intro" class="rail-item"><span class="n">序</span><span class="t">前言 · 怎么读这本书<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第一卷 · 模型与 Agent 基础</div><a href="/AiAgentGuide/astro/book/kb/01/" data-read-key="kb-01" class="rail-item"><span class="n">01</span><span class="t">Agent 全景与能力框架<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/02/" data-read-key="kb-02" class="rail-item"><span class="n">02</span><span class="t">Token 与上下文经济学<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/03/" data-read-key="kb-03" class="rail-item"><span class="n">03</span><span class="t">Transformer 架构与位置编码<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/04/" data-read-key="kb-04" class="rail-item"><span class="n">04</span><span class="t">模型训练三阶段<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/05/" data-read-key="kb-05" class="rail-item"><span class="n">05</span><span class="t">Prompt 工程<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/06/" data-read-key="kb-06" class="rail-item"><span class="n">06</span><span class="t">Embedding 与向量检索<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/07/" data-read-key="kb-07" class="rail-item"><span class="n">07</span><span class="t">Function Calling<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/08/" data-read-key="kb-08" class="rail-item"><span class="n">08</span><span class="t">LLM 选型与 API 范式<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/09/" data-read-key="kb-09" class="rail-item"><span class="n">09</span><span class="t">思维框架：从 CoT 到 Reflection<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第二卷 · Agent 的骨架与工程基石</div><a href="/AiAgentGuide/astro/book/kb/10/" data-read-key="kb-10" class="rail-item"><span class="n">10</span><span class="t">Agent 定义、四模块与三形态光谱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/11/" data-read-key="kb-11" class="rail-item"><span class="n">11</span><span class="t">运行时链路与意图调度<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/12/" data-read-key="kb-12" class="rail-item"><span class="n">12</span><span class="t">操作可逆性与授权范围<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/13/" data-read-key="kb-13" class="rail-item"><span class="n">13</span><span class="t">Agent Loop 与多轮对话<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/14/" data-read-key="kb-14" class="rail-item"><span class="n">14</span><span class="t">工具 Schema 设计与异常处理<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/15/" data-read-key="kb-15" class="rail-item"><span class="n">15</span><span class="t">多工具协作与调用链成本<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/16/" data-read-key="kb-16" class="rail-item"><span class="n">16</span><span class="t">Agent 的边界与混合架构<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第三卷 · 工程化实践</div><a href="/AiAgentGuide/astro/book/kb/17/" data-read-key="kb-17" aria-current="page" class="rail-item is-current"><span class="n">17</span><span class="t">Prompt 模板化与 PromptOps<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/18/" data-read-key="kb-18" class="rail-item"><span class="n">18</span><span class="t">上下文工程与消息裁剪<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/19/" data-read-key="kb-19" class="rail-item"><span class="n">19</span><span class="t">ReAct 循环与推理范式家族<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/20/" data-read-key="kb-20" class="rail-item"><span class="n">20</span><span class="t">Agent 记忆系统<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/21/" data-read-key="kb-21" class="rail-item"><span class="n">21</span><span class="t">任务分类与多 Agent 选型<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/22/" data-read-key="kb-22" class="rail-item"><span class="n">22</span><span class="t">Agent 运行时与安全沙箱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/23/" data-read-key="kb-23" class="rail-item"><span class="n">23</span><span class="t">Harness 工程：模型之外的整套基础设施<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/24/" data-read-key="kb-24" class="rail-item"><span class="n">24</span><span class="t">RAG：检索增强生成<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/25/" data-read-key="kb-25" class="rail-item"><span class="n">25</span><span class="t">LLM-Wiki：知识编译与持久化<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第四卷 · 生产、评测与前沿</div><a href="/AiAgentGuide/astro/book/kb/26/" data-read-key="kb-26" class="rail-item"><span class="n">26</span><span class="t">Function Calling 与工具设计<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/27/" data-read-key="kb-27" class="rail-item"><span class="n">27</span><span class="t">MCP：工具的标准化接口<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/28/" data-read-key="kb-28" class="rail-item"><span class="n">28</span><span class="t">Skills：工具的组合与复用<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/29/" data-read-key="kb-29" class="rail-item"><span class="n">29</span><span class="t">CLI 能力：Agent 操作本地工具<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/30/" data-read-key="kb-30" class="rail-item"><span class="n">30</span><span class="t">多 Agent 系统架构<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/31/" data-read-key="kb-31" class="rail-item"><span class="n">31</span><span class="t">LangGraph 与状态机<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/32/" data-read-key="kb-32" class="rail-item"><span class="n">32</span><span class="t">主流 Agent 框架对比<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/33/" data-read-key="kb-33" class="rail-item"><span class="n">33</span><span class="t">Dify、Coze 与可视化编排<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/34/" data-read-key="kb-34" class="rail-item"><span class="n">34</span><span class="t">CLI Agent：命令行智能助手<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/35/" data-read-key="kb-35" class="rail-item"><span class="n">35</span><span class="t">GUI Agent：浏览器自动化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/36/" data-read-key="kb-36" class="rail-item"><span class="n">36</span><span class="t">Agent 评估与可观测性<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/37/" data-read-key="kb-37" class="rail-item"><span class="n">37</span><span class="t">Agent 安全与防护<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/38/" data-read-key="kb-38" class="rail-item"><span class="n">38</span><span class="t">Agent 部署与运维<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/39/" data-read-key="kb-39" class="rail-item"><span class="n">39</span><span class="t">推理框架与模型服务化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/40/" data-read-key="kb-40" class="rail-item"><span class="n">40</span><span class="t">Jev 决策模型：Agent 的反射神经<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/41/" data-read-key="kb-41" class="rail-item"><span class="n">41</span><span class="t">Agent 技术展望<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-extra"><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题 <span>90 题</span></a><a href="/AiAgentGuide/astro/#contents">全书目录 <span>41 条</span></a></div></aside><div class="rail-scrim" data-rail-close></div><main class="stage"><div class="page"><div class="crumbs"><div><a href="/AiAgentGuide/astro/#contents">全书目录</a><span class="sep">/</span><span>第 17 条 · 第三卷</span></div><div class="right">约 30 分钟阅读</div></div><div class="kicker"><span class="num">17</span><span class="label">第三卷 · 知识点</span></div><h1 class="page-title">Prompt 模板化与 PromptOps</h1><p class="page-sub">Prompt 从&quot;一段文字&quot;变成&quot;工程产物&quot;：结构可拆、模板可渲染、版本可管、缓存可算。</p><div class="page-meta"><span class="chip accent">Prompt</span><span class="chip accent">工程化</span><span class="chip accent">缓存</span><span class="chip accent">面试必问</span><span class="chip">来源 ch04 §4.1~4.7</span><a class="chip" href="/AiAgentGuide/astro/book/qa/17/" style="text-decoration: none;">配套开放题 →</a></div><div class="toc-box"><button class="toc-head" type="button" aria-label="折叠本条目录"><span>本条内容</span><span class="sign">−</span></button><ol><li><a href="#-30-秒结论">🎯 30 秒结论</a></li><li><a href="#-你的原文记录">📌 你的原文记录</a></li><li><a href="#一三层结构prompt-是怎么从文字变成产品的">一、三层结构：Prompt 是怎么从「文字」变成「产品」的</a></li><li><a href="#二llm-参数工程采样参数别和-prompt-混为一谈">二、LLM 参数工程（采样参数，别和 Prompt 混为一谈）</a></li><li><a href="#三模板化提示词为什么必须上模板引擎">三、模板化提示词：为什么必须上模板引擎</a></li><li><a href="#四promptops把-prompt-当接口管">四、PromptOps：把 Prompt 当接口管</a></li><li><a href="#五prompt-分区缓存设计高频考点">五、Prompt 分区缓存设计（高频考点）</a></li><li><a href="#-强化延伸你标了--的三处">🔆 强化延伸（你标了 == 的三处）</a></li><li class="d3"><a href="#1-为什么模板化是-promptops-的前置条件而不是可选项">🔆1 为什么”模板化”是 PromptOps 的前置条件，而不是可选项</a></li><li class="d3"><a href="#2-逐条追问链练到能连续答">🔆2 逐条追问链（练到能连续答）</a></li><li><a href="#-你的疑问解答">❓ 你的疑问解答</a></li><li><a href="#️-易错点">⚠️ 易错点</a></li><li><a href="#-面试怎么答口述模板">🎤 面试怎么答（口述模板）</a></li><li><a href="#-关联">🔗 关联</a></li></ol></div><article class="prose"><blockquote>
+<p><strong>来源</strong>：ch04 §4.1~4.7　|　<strong>整理</strong>：2026-09-18　|　<strong>最后核对</strong>：2026-09-18<br>
+<strong>标签</strong>：#Prompt #工程化 #缓存 #面试必问　|　<strong>关联</strong>：05（Prompt 基础）、02（缓存经济学）、09（思维框架）<br>
+<strong>前置</strong>：<a href="/AiAgentGuide/astro/book/kb/05/">05-Prompt工程</a>——本篇是它的「工程化」续集，不重复讲三层结构与六种技巧。</p>
+</blockquote>
+<div class="tldr">
+<div class="tldr-kicker">⚡ TL;DR · 先看这三行，下面正文是参考资料</div>
+<ul>
+<li><strong>一句话</strong>：Prompt 从”一段文字”变成”工程产物”：结构可拆、模板可渲染、版本可管、缓存可算。</li>
+<li><strong>三要点</strong>：①三层：<strong>结构层</strong>（骨架 6 单元）→ <strong>工程方法层</strong>（CoT/ToT/ReAct）→ <strong>输出工程</strong>（结构化+解析+验证）；②字符串拼接三个死穴：可读性差、无法条件渲染、无法复用 → 解药是<strong>模板引擎</strong>；③<strong>分区缓存</strong>：静态区 → 半静态区 → 动态区，<strong>越稳定越靠前</strong>。</li>
+<li><strong>追问</strong>：工业级 Agent 的 System Prompt 怎么做分区缓存？静态区和动态区怎么划？（→ <a href="/AiAgentGuide/astro/book/qa/17/">O-33</a>）</li>
+</ul>
+</div>
+<hr>
+<h2 id="-30-秒结论">🎯 30 秒结论</h2>
+<ol>
+<li>05 条讲的是「<strong>怎么写一条好 Prompt</strong>」，本篇讲的是「<strong>当 Prompt 变成工程产物</strong>」——结构可拆、模板可渲染、版本可管、缓存可算。</li>
+<li>Prompt 的第一个进阶认知是<strong>它不是一段文字，而是三层</strong>：<strong>结构层</strong>（骨架，6 个结构单元）→ <strong>工程方法层</strong>（怎么思考，CoT/ToT/ReAct…）→ <strong>输出工程</strong>（给程序消费，结构化+解析+验证）。</li>
+<li>字符串拼接写 Prompt 的三个死穴：<strong>可读性差</strong>（变量 > 3 个就乱）、<strong>无法条件渲染</strong>、<strong>无法复用</strong>。解药是<strong>模板引擎</strong>（Jinja2 / Handlebars）。</li>
+<li><strong>PromptOps = 把 Prompt 当接口管</strong>：输入契约 / 输出约定 / 错误处理 / 版本控制——四要素和 API 一一对应。</li>
+<li>工业级的分水岭是<strong>分区缓存</strong>：越稳定的越靠前（静态区 → 半静态区 → 动态区），最大化前缀缓存命中。<strong>能给 Prompt 分区，比能把 Prompt 写漂亮值钱得多。</strong></li>
+<li>一条判据贯穿：<strong>每轮都变的 section 一定破坏前缀缓存</strong>——所以给它命名的函数里会带 <code>DANGEROUS</code>。</li>
+</ol>
+<hr>
+<h2 id="-你的原文记录">📌 你的原文记录</h2>
+<blockquote>
+<p>来源：<code>0-记录区/ch04-提示词工程.md</code>。<strong>保真收录，不改写。</strong></p>
+</blockquote>
+<p><strong>① Prompt 的结构层：6 个结构单元</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">单元</th>
+<th align="left">作用</th>
+<th align="left">必填</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Role</strong></td>
+<td align="left">角色设定，决定知识边界与回答风格</td>
+<td align="left">✅</td>
+</tr>
+<tr>
+<td align="left"><strong>Directive</strong></td>
+<td align="left">核心指令，描述要做什么</td>
+<td align="left">✅</td>
+</tr>
+<tr>
+<td align="left"><strong>Context</strong></td>
+<td align="left">背景信息，提供决策依据</td>
+<td align="left">可选</td>
+</tr>
+<tr>
+<td align="left"><strong>Exemplars</strong></td>
+<td align="left">示例（Few-shot），引导输出格式与风格</td>
+<td align="left">可选</td>
+</tr>
+<tr>
+<td align="left"><strong>Format</strong></td>
+<td align="left">输出格式约束（JSON/Markdown/表格）</td>
+<td align="left">推荐</td>
+</tr>
+<tr>
+<td align="left"><strong>Style</strong></td>
+<td align="left">风格约束（语气、长度、细节程度）</td>
+<td align="left">可选</td>
+</tr>
+</tbody>
+</table>
+<p><strong>② 输出工程三要素</strong></p>
+<blockquote>
+<p><strong>① 结构化</strong>：用 JSON Schema 约束输出格式，而非自由文本<br>
+<strong>② 解析</strong>：下游代码用 JSON.parse() 而非正则表达式提取信息<br>
+<strong>③ 验证</strong>：校验字段完整性、类型正确性、业务逻辑合法性</p>
+</blockquote>
+<p><strong>③ C.L.E.A.R 原则（你摘录的完整对照表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">原则</th>
+<th align="left">含义</th>
+<th align="left">反例 → 正例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">C — Concise</td>
+<td align="left">简洁，剔除冗余</td>
+<td align="left">“帮我生成一个你觉得合适的设计” → “生成一个 SaaS 产品落地页，包含 Hero、Features、Pricing 三段”</td>
+</tr>
+<tr>
+<td align="left">L — Logical</td>
+<td align="left">有逻辑，条理分明</td>
+<td align="left">大段文字描述 → 用编号步骤：①分析需求 ②设计方案 ③输出代码</td>
+</tr>
+<tr>
+<td align="left">E — Explicit</td>
+<td align="left">明确，不留歧义</td>
+<td align="left">“写得专业一点” → “语气正式，用第三人称，每段不超过 3 句话”</td>
+</tr>
+<tr>
+<td align="left">A — Adaptive</td>
+<td align="left">可迭代优化</td>
+<td align="left">一次性写死 → 先草稿，测试效果后逐步改进</td>
+</tr>
+<tr>
+<td align="left">R — Reflective</td>
+<td align="left">可复盘复用</td>
+<td align="left">用过就丢 → 保存高质量 Prompt 到模板库，标注适用场景</td>
+</tr>
+</tbody>
+</table>
+<p><strong>④ Few-shot 选择四技巧</strong></p>
+<blockquote>
+<p><strong>① 示例数量</strong>：1-3 个通常足够，超过 5 个边际收益递减<br>
+<strong>② 示例多样性</strong>：不要给 3 个高度相似的例子，要覆盖不同情况<br>
+<strong>③ 示例顺序</strong>：将最相关的示例放在最后（靠近实际输入），效果最佳<br>
+<strong>④ 标签一致</strong>：所有示例的输出格式必须完全一致，否则模型会困惑</p>
+</blockquote>
+<p><strong>⑤ 八股 Q6 / Q8</strong></p>
+<blockquote>
+<p><strong>Q6: C.L.E.A.R 原则是什么？举个反例和正例。</strong><br>
+反例：“帮我写一个好的产品介绍”——不简洁、不明确、无格式约束。<br>
+正例：“为 SaaS 产品写 150 字介绍，突出自动化和节约成本两个卖点，语气正式，用第三人称，输出 Markdown 格式”。</p>
+</blockquote>
+<blockquote>
+<p><strong>Q8: 工业级 Agent 的 System Prompt 为什么要做分区缓存设计？静态区和动态区如何划分？</strong><br>
+<strong>原因</strong>：工业级 Agent 的 System Prompt 可达 4000-6000 token（工具规则+安全策略+环境信息+记忆文件）。如果每轮全量发送，不仅成本高，还增加首 token 延迟。<br>
+<strong>划分方式</strong>：①<strong>静态区</strong>（工具规则、安全策略）跨用户可缓存；②<strong>半静态区</strong>（用户偏好、记忆文件）同会话内可缓存；③<strong>动态区</strong>（MCP 指令、临时指令）每轮可能变化。<br>
+<strong>实现</strong>：用 SYSTEM_PROMPT_DYNAMIC_BOUNDARY 标记分隔静态区和动态区。</p>
+</blockquote>
+<hr>
+<h2 id="一三层结构prompt-是怎么从文字变成产品的">一、三层结构：Prompt 是怎么从「文字」变成「产品」的</h2>
+<table>
+<thead>
+<tr>
+<th align="left">层</th>
+<th align="left">回答的问题</th>
+<th align="left">核心内容</th>
+<th align="left">交付物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>① 结构层</strong></td>
+<td align="left">Prompt 由哪些部件组成？</td>
+<td align="left">6 个结构单元（Role/Directive/Context/Exemplars/Format/Style）</td>
+<td align="left">一份 Prompt 骨架</td>
+</tr>
+<tr>
+<td align="left"><strong>② 工程方法层</strong></td>
+<td align="left">怎么引导模型<strong>思考</strong>？</td>
+<td align="left">System Prompt / Role Playing / Few-shot / CoT / ToT / ReAct / APE</td>
+<td align="left">一套推理策略</td>
+</tr>
+<tr>
+<td align="left"><strong>③ 输出工程</strong></td>
+<td align="left">怎么让输出<strong>可被程序消费</strong>？</td>
+<td align="left">结构化 → 解析 → 验证</td>
+<td align="left">一个可解析的契约</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>关键认知：在 Agent 系统里，<strong>LLM 的输出不是给人看的，是给下游代码消费的</strong>——所以第三层（输出工程）从”可选”变成”必选”。</p>
+</blockquote>
+<p><strong>② 层的七种技术全景（你摘录的原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">技术</th>
+<th align="left">一句话说明</th>
+<th align="left">适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">System Prompt</td>
+<td align="left">模型行为的”操作系统”</td>
+<td align="left">所有 Agent 的基础</td>
+</tr>
+<tr>
+<td align="left">Role Playing</td>
+<td align="left">让 LLM 扮演特定角色</td>
+<td align="left">专业领域输出</td>
+</tr>
+<tr>
+<td align="left">Few-shot</td>
+<td align="left">给几个示例引导输出</td>
+<td align="left">格式固定、模式明确</td>
+</tr>
+<tr>
+<td align="left">CoT</td>
+<td align="left">“请逐步思考”——展示推理过程</td>
+<td align="left">数学、逻辑、多步推理</td>
+</tr>
+<tr>
+<td align="left">ToT</td>
+<td align="left">探索多条路径再选最优</td>
+<td align="left">规划、决策、创意</td>
+</tr>
+<tr>
+<td align="left">ReAct</td>
+<td align="left">Thought→Action→Observation 循环</td>
+<td align="left">工具调用、Agent 主循环</td>
+</tr>
+<tr>
+<td align="left">APE</td>
+<td align="left">让 LLM 自动生成和优化提示词</td>
+<td align="left">批量优化、自动化</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="二llm-参数工程采样参数别和-prompt-混为一谈">二、LLM 参数工程（采样参数，别和 Prompt 混为一谈）</h2>
+<table>
+<thead>
+<tr>
+<th align="left">参数</th>
+<th align="left">做法</th>
+<th align="left">一句话记忆</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Temperature</strong></td>
+<td align="left">控制概率分布的”尖锐程度”</td>
+<td align="left">低 = 分布尖锐、选高概率 Token（确定性）；高 = 分布平坦（多样性）</td>
+</tr>
+<tr>
+<td align="left"><strong>Top-K</strong></td>
+<td align="left"><strong>硬截断</strong>：只从概率最高的 K 个 Token 中选</td>
+<td align="left">K=1 等于贪心解码；K=50 就是从 Top 50 里采样</td>
+</tr>
+<tr>
+<td align="left"><strong>Top-P</strong>（核采样）</td>
+<td align="left"><strong>动态截断</strong>：从概率累积和达到 P 的最小 Token 集合中选</td>
+<td align="left">P=0.1 只考虑少数几个；P=0.9 保留更多选项</td>
+</tr>
+<tr>
+<td align="left"><strong>Repetition Penalty</strong>（1.0–1.3）</td>
+<td align="left">降低<strong>已出现</strong> Token 的概率</td>
+<td align="left">越高惩罚越强，但太高会导致输出不通顺</td>
+</tr>
+<tr>
+<td align="left"><strong>Frequency Penalty</strong>（0.0–0.3）</td>
+<td align="left">按<strong>出现频率</strong>惩罚</td>
+<td align="left">出现次数越多，被惩罚越重</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>易混点：<strong>Repetition Penalty 是”出现过就罚”，Frequency Penalty 是”出现越多罚越重”。</strong> 前者是开关式，后者是累加式。</p>
+</blockquote>
+<hr>
+<h2 id="三模板化提示词为什么必须上模板引擎">三、模板化提示词：为什么必须上模板引擎</h2>
+<p>当变量超过 3 个，字符串拼接就开始混乱；遇到”有工具时渲染工具列表、没工具时渲染兜底话术”，f-string 直接写不出来。</p>
+<p><strong>字符串拼接 vs 模板引擎</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">字符串拼接（f-string / <code>+</code>）</th>
+<th align="left">模板引擎（Jinja2）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">可读性</td>
+<td align="left">变量 > 3 个就乱</td>
+<td align="left">模板与数据分离，读起来像文档</td>
+</tr>
+<tr>
+<td align="left">条件渲染</td>
+<td align="left"><strong>写不出来</strong>（要靠 Python 拼 if）</td>
+<td align="left"><code>{% if %}</code></td>
+</tr>
+<tr>
+<td align="left">循环渲染</td>
+<td align="left">要手写 for 拼字符串</td>
+<td align="left"><code>{% for %}</code></td>
+</tr>
+<tr>
+<td align="left">复用</td>
+<td align="left">无法继承</td>
+<td align="left"><code>{% extends %}</code> / <code>{% block %}</code></td>
+</tr>
+<tr>
+<td align="left">边界</td>
+<td align="left">简单场景够用</td>
+<td align="left">引入模板层，需管理模板文件</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Jinja2 四大能力</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">能力</th>
+<th align="left">语法</th>
+<th align="left">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">变量注入</td>
+<td align="left"><code>{{ var }}</code></td>
+<td align="left">把运行时数据填进模板</td>
+</tr>
+<tr>
+<td align="left">条件逻辑</td>
+<td align="left"><code>{% if %}</code> / <code>{% else %}</code></td>
+<td align="left">按运行时状态决定渲染哪段</td>
+</tr>
+<tr>
+<td align="left">循环渲染</td>
+<td align="left"><code>{% for tool in tools %}</code></td>
+<td align="left">把工具列表 / few-shot 示例批量铺开</td>
+</tr>
+<tr>
+<td align="left">模板继承</td>
+<td align="left"><code>{% extends %}</code> / <code>{% block %}</code></td>
+<td align="left">多 Agent 共享基础模板，只覆写差异块</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>工程价值一句话：<strong>模板文件管理提示词，代码只负责准备数据</strong>——Prompt 与业务逻辑解耦。这也是 PromptOps 的地基。</p>
+</blockquote>
+<hr>
+<h2 id="四promptops把-prompt-当接口管">四、PromptOps：把 Prompt 当接口管</h2>
+<p>当你有 10+ 个 Prompt 模板、5+ 个 Agent 角色、频繁迭代时，「改一个词 → 手动测试 → 上线 → 发现回退」就撑不住了。</p>
+<p><strong>提示词即接口（Prompt as Interface）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">设计要素</th>
+<th align="left">含义</th>
+<th align="left">类比 API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>输入契约</strong></td>
+<td align="left">模板变量 + 类型约束 + 必填校验</td>
+<td align="left">API 请求参数</td>
+</tr>
+<tr>
+<td align="left"><strong>输出约定</strong></td>
+<td align="left">JSON Schema / 格式约束 + 字段说明</td>
+<td align="left">API 响应格式</td>
+</tr>
+<tr>
+<td align="left"><strong>错误处理</strong></td>
+<td align="left">解析失败重试、降级策略、超时处理</td>
+<td align="left">API 错误码</td>
+</tr>
+<tr>
+<td align="left"><strong>版本控制</strong></td>
+<td align="left">语义化版本 + 变更日志 + 回滚能力</td>
+<td align="left">API 版本号</td>
+</tr>
+</tbody>
+</table>
+<p><strong>教学级 vs 工业级 PromptOps</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">教学级（§4.6）</th>
+<th align="left">工业级（§4.7）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>关注点</strong></td>
+<td align="left">模板版本管理、灰度发布</td>
+<td align="left">缓存命中率、token 成本优化</td>
+</tr>
+<tr>
+<td align="left"><strong>Prompt 结构</strong></td>
+<td align="left">单一模板字符串</td>
+<td align="left">分区组装（静态/半静态/动态）</td>
+</tr>
+<tr>
+<td align="left"><strong>缓存策略</strong></td>
+<td align="left">不关注</td>
+<td align="left">memoized vs uncached，boundary 分界</td>
+</tr>
+<tr>
+<td align="left"><strong>Token 优化</strong></td>
+<td align="left">模板复用减少重复编写</td>
+<td align="left">dedup 去重、路径归一化、描述预算</td>
+</tr>
+<tr>
+<td align="left"><strong>可观测性</strong></td>
+<td align="left">版本日志、质量评分</td>
+<td align="left">缓存命中率监控、token 消耗追踪</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>一句话对照记忆：<strong>教学级管「版本」，工业级管「缓存 + 成本」。</strong></p>
+</blockquote>
+<hr>
+<h2 id="五prompt-分区缓存设计高频考点">五、Prompt 分区缓存设计（高频考点）</h2>
+<p><strong>三级分区</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">分区</th>
+<th align="left">内容</th>
+<th align="left">跨用户可缓存</th>
+<th align="left">跨会话可缓存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>静态区</strong></td>
+<td align="left">工具使用规则、安全策略、输出格式规范、Git 安全协议</td>
+<td align="left">✅ 是</td>
+<td align="left">✅ 是</td>
+</tr>
+<tr>
+<td align="left"><strong>半静态区</strong></td>
+<td align="left">用户偏好、项目配置、记忆文件</td>
+<td align="left">❌ 否</td>
+<td align="left">✅ 同会话内</td>
+</tr>
+<tr>
+<td align="left"><strong>动态区</strong></td>
+<td align="left">MCP 指令（服务器连接状态变化）、临时指令、Agent 列表</td>
+<td align="left">❌ 否</td>
+<td align="left">❌ 每轮变化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Memoized vs Uncached：两种动态分节策略</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">分节类型</th>
+<th align="left">包装函数</th>
+<th align="left">重算时机</th>
+<th align="left">典型内容</th>
+<th align="left">代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Memoized</strong></td>
+<td align="left"><code>systemPromptSection()</code></td>
+<td align="left"><code>/clear</code> 或 <code>/compact</code> 前保持不变，跨轮复用</td>
+<td align="left">用户偏好、项目配置、记忆文件摘要</td>
+<td align="left">无（配置不变则命中）</td>
+</tr>
+<tr>
+<td align="left"><strong>Uncached</strong></td>
+<td align="left"><code>DANGEROUS_uncachedSystemPromptSection()</code></td>
+<td align="left"><strong>每轮重新计算</strong></td>
+<td align="left">MCP instructions（服务器连接状态每轮可能变）</td>
+<td align="left">prompt prefix 改变 → 提供商 cache <strong>全部 miss</strong>，1000+ token 的 miss 意味着额外延迟和成本</td>
+</tr>
+</tbody>
+</table>
+<p><strong>System Prompt 的 16 个分节与 boundary</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────┐</span></span>
+<span class="line"><span>│  静态区（跨用户可缓存）                     │</span></span>
+<span class="line"><span>│  1. intro          自我介绍               │</span></span>
+<span class="line"><span>│  2. system         系统级指令             │</span></span>
+<span class="line"><span>│  3. doingTasks     任务执行规则            │</span></span>
+<span class="line"><span>│  4. actions        操作安全策略            │</span></span>
+<span class="line"><span>│  5. usingTools     工具使用规则            │</span></span>
+<span class="line"><span>│  6. toneStyle      沟通风格               │</span></span>
+<span class="line"><span>│  7. outputEfficiency 输出效率              │</span></span>
+<span class="line"><span>├─────────────────────────────────────────┤  ← DYNAMIC_BOUNDARY</span></span>
+<span class="line"><span>│  半静态区（同会话内可缓存）                  │</span></span>
+<span class="line"><span>│  8. session_guidance 会话级引导            │</span></span>
+<span class="line"><span>│  9. memory         记忆文件摘要            │</span></span>
+<span class="line"><span>│  10. env_info      环境信息               │</span></span>
+<span class="line"><span>│  11. language      语言偏好               │</span></span>
+<span class="line"><span>│  12. output_style  输出样式               │</span></span>
+<span class="line"><span>├─────────────────────────────────────────┤</span></span>
+<span class="line"><span>│  动态区（每轮可能变化）                      │</span></span>
+<span class="line"><span>│  13. mcp_instructions MCP 服务器指令       │</span></span>
+<span class="line"><span>│  14. scratchpad     临时草稿              │</span></span>
+<span class="line"><span>│  15. frc            功能路由上下文          │</span></span>
+<span class="line"><span>│  16. summarize_tool_results 工具结果摘要   │</span></span>
+<span class="line"><span>└─────────────────────────────────────────┘</span></span></code></pre>
+<blockquote>
+<p>命名哲学：函数名里带 <code>DANGEROUS</code> 不是吓人，是<strong>提醒调用方”这里每轮都在破坏缓存”</strong>——把代价写在 API 名字上，比写在文档里有效。</p>
+</blockquote>
+<hr>
+<h2 id="-强化延伸你标了--的三处">🔆 强化延伸（你标了 <code>==</code> 的三处）</h2>
+<p>你标的是 <code>==模板化提示词==</code>、<code>==Jinja2 四大能力==</code>、<code>==Q5==</code>——三处指向同一个知识点：<strong>Prompt 的模板化</strong>。这里把它讲透。</p>
+<h3 id="1-为什么模板化是-promptops-的前置条件而不是可选项">🔆1 为什么”模板化”是 PromptOps 的前置条件，而不是可选项</h3>
+<p>面试官如果追问”模板化到底解决了什么”，按这个顺序答能答到 L4：</p>
+<table>
+<thead>
+<tr>
+<th align="left">层次</th>
+<th align="left">模板化解决的事</th>
+<th align="left">不做会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>L1 可读性</strong></td>
+<td align="left">模板与数据分离</td>
+<td align="left">变量 > 3 个，Prompt 变成一行巨型 f-string，review 不了</td>
+</tr>
+<tr>
+<td align="left"><strong>L2 可维护性</strong></td>
+<td align="left">改文案不动代码</td>
+<td align="left">改一个语气词要动 Python 文件，得回归测试代码</td>
+</tr>
+<tr>
+<td align="left"><strong>L3 可组合性</strong></td>
+<td align="left"><code>extends</code> / <code>block</code> 继承</td>
+<td align="left">10 个 Agent 角色各抄一份 4000 token 的 System Prompt，改一处要改十处</td>
+</tr>
+<tr>
+<td align="left"><strong>L4 可缓存性</strong></td>
+<td align="left"><strong>模板边界 = 缓存边界</strong></td>
+<td align="left">这是最容易被漏掉的一层 ↓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第 4 层是关键，也是本条目和 02/05 的接缝</strong>：</p>
+<blockquote>
+<p>前缀缓存要求”前缀逐字节相同”。模板化让 <strong>静态区/半静态区/动态区的分界是显式的、可审计的</strong>——<br>
+你能一眼看出”哪些 section 每轮都在变”，从而把它们推到 Prompt 末尾。<br>
+<strong>反过来说：不做模板化，你根本没法可靠地做分区缓存，因为分界藏在字符串拼接的执行路径里。</strong></p>
+</blockquote>
+<p><strong>Jinja2 在 Agent 里的三个真实落点</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">落点</th>
+<th align="left">模板需要渲染什么</th>
+<th align="left">为什么必须动态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>工具清单</strong></td>
+<td align="left"><code>{% for tool in tools %}</code> 把注册表渲染成 tool 描述块</td>
+<td align="left">工具是注册的，不同会话可用工具不同（呼应 O-26 的 Tool RAG）</td>
+</tr>
+<tr>
+<td align="left"><strong>Few-shot 示例</strong></td>
+<td align="left"><code>{% for ex in exemplars %}</code></td>
+<td align="left">示例经常按场景切换，甚至从向量库检索</td>
+</tr>
+<tr>
+<td align="left"><strong>Skill 指令</strong></td>
+<td align="left"><code>{% extends 'base.j2' %}</code> + <code>{% block directive %}</code></td>
+<td align="left">多 Skill 共享同一套骨架，只覆写核心指令段</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⚠️ 一个反直觉的坑</strong></p>
+<blockquote>
+<p>动态渲染本身<strong>会破坏缓存</strong>。所以工程上的正确姿势是：<br>
+<strong>模板化的价值不在于”能渲染”，而在于”让可缓存的部分保持逐字节稳定”。</strong><br>
+工具清单这类”会话内不变、跨会话可能变”的内容，应该渲染进<strong>半静态区</strong>（同会话 memoize），而不是每次调用都重新渲染进系统提示的开头。</p>
+</blockquote>
+<h3 id="2-逐条追问链练到能连续答">🔆2 逐条追问链（练到能连续答）</h3>
+<ol>
+<li><strong>问</strong>：为什么不用 f-string？<br>
+→ 变量 > 3 个可读性崩；<strong>条件渲染和循环渲染写不出</strong>；无法继承复用。</li>
+<li><strong>问</strong>：模板引擎和 Prompt 缓存有什么关系？<br>
+→ <strong>模板边界让缓存边界显式化</strong>。前缀缓存只认逐字节相同的前缀，模板化才能可靠地把”每轮都变”的分节推到末尾（对应 §五的 <code>DYNAMIC_BOUNDARY</code>）。</li>
+<li><strong>问</strong>：那动态渲染是不是越少越好？<br>
+→ 是，但要看<strong>变化频率</strong>：会话内不变 → memoize（半静态区）；每轮都变 → uncached（动态区），且<strong>必须放最后</strong>，否则整段缓存全 miss。</li>
+<li><strong>问</strong>：把 Prompt 模板放进文件系统，会不会引入安全问题？<br>
+→ 会。模板 = 可执行的渲染逻辑 + 外挂的文本资产。所以工业级 Agent 会<strong>禁止 Agent 自己写模板/配置文件</strong>（Claude Code 就禁止写入 <code>settings.json</code> 和 <code>.claude/skills/</code>，见 <a href="/AiAgentGuide/astro/book/kb/22/">22 §沙箱</a>），否则等于给它留了改自己 System Prompt 的后门。</li>
+</ol>
+<hr>
+<h2 id="-你的疑问解答">❓ 你的疑问解答</h2>
+<blockquote>
+<p>你在 ch04 记录区写下的疑问：<br>
+<strong>「所以为什么 MCP 指令会破坏缓存，服务器连接状态每轮可能变化？」</strong></p>
+</blockquote>
+<p><strong>先回答”为什么它的内容会每轮变”</strong></p>
+<p>MCP（Model Context Protocol）服务器的连接状态是<strong>运行时外部状态</strong>，不受 Agent 的 Prompt 结构控制：</p>
+<table>
+<thead>
+<tr>
+<th align="left">变化来源</th>
+<th align="left">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">服务器上线/掉线</td>
+<td align="left">你刚连的 MCP server 挂了重连，<code>tools/list</code> 结果变了</td>
+</tr>
+<tr>
+<td align="left">工具集变化</td>
+<td align="left">服务器动态注册了新工具（如按需加载的 Skill 工具）</td>
+</tr>
+<tr>
+<td align="left">授权状态变化</td>
+<td align="left">OAuth token 过期 → 该服务器的指令段被移除</td>
+</tr>
+<tr>
+<td align="left">instructions 字段本身</td>
+<td align="left">server 的 <code>instructions</code> 由 server 方维护，可能热更</td>
+</tr>
+</tbody>
+</table>
+<p>所以 MCP instructions 段<strong>不能假设”会话内不变”</strong>，只能放进 Uncached 分节、每轮重算。</p>
+<p><strong>再回答”为什么”每轮重算就等于”破坏缓存”</strong>（这是你真正在问的）</p>
+<p>前缀缓存（Prompt Caching）的命中条件只有一个：<strong>从第 0 个 token 开始逐字节相同</strong>。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>第 N 轮 prompt:  [ 静态区 3000t ][ 半静态区 1500t ][ MCP 800t ][ 动态区 ... ]</span></span>
+<span class="line"><span>                                  ↑</span></span>
+<span class="line"><span>第 N+1 轮:        [ 静态区 3000t ][ 半静态区 1500t ][ MCP 803t ][ 动态区 ... ]</span></span>
+<span class="line"><span>                                                      ↑ 只改了 3 个 token</span></span></code></pre>
+<p>结果：<strong>cacheable prefix 在第 4500 个 token 处断裂</strong>，后面 800 + N 个 token 全部按未命中计价。</p>
+<table>
+<thead>
+<tr>
+<th align="left">后果</th>
+<th align="left">具体数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>命中长度</strong></td>
+<td align="left">从”全量 5300”掉到”前 4500”</td>
+</tr>
+<tr>
+<td align="left"><strong>成本</strong></td>
+<td align="left">未命中部分按全价计费（通常约为缓存价的 10 倍量级）</td>
+</tr>
+<tr>
+<td align="left"><strong>延迟</strong></td>
+<td align="left">未命中前缀需要重新 prefill，TTFT 显著上升</td>
+</tr>
+</tbody>
+</table>
+<p><strong>所以真正的设计原则是一条排序律：</strong></p>
+<blockquote>
+<p><strong>按”变化频率”降序排列 section —— 最不变的塞最前面，每轮变的甩到最后面。</strong><br>
+MCP 指令之所以”危险”，不是因为它不重要，而是因为<strong>它长在 Prompt 的中段</strong>：它一抖，后半段全废。</p>
+</blockquote>
+<p><strong>反向思考（面试可以主动抛出来加分）</strong></p>
+<p>如果 MCP 指令必须每轮变、又不想破坏后面的缓存，有两条出路：</p>
+<ol>
+<li><strong>把它挪到 Prompt 末尾</strong>（或干脆作为一条 user 消息注入）——代价是模型对它的注意力权重下降；</li>
+<li><strong>降低它的变化频率</strong>：只在服务器集合真正变化时才重算（把”每轮重算”改成”事件驱动重算”），这本质上就是把它从 Uncached 降级成 Memoized。</li>
+</ol>
+<p><strong>自测两问</strong></p>
+<ol>
+<li>一个 section 从”每轮变”改成”会话内不变”，它应该从哪个分节搬到哪个分节？成本变化如何？<br>
+<br>→ Uncached（动态区）→ Memoized（半静态区）；命中长度增加该 section 的 token 数，TTFT 与单轮成本同步下降。</li>
+<li>把 MCP 指令从 Prompt 中段移到末尾，缓存命中了，但可能引入什么新问题？<br>
+<br>→ 指令遵循度下降（长上下文”中间遗忘 / 尾部注意力”，且越靠后的约束越容易被后续动态内容冲淡），需要在”缓存省钱”与”指令可靠”之间权衡。</li>
+</ol>
+<hr>
+<h2 id="️-易错点">⚠️ 易错点</h2>
+<table>
+<thead>
+<tr>
+<th align="left">常见错误说法</th>
+<th align="left">正解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">模板引擎只是”写起来好看”</td>
+<td align="left">它的第四层价值是<strong>让缓存边界显式化</strong>——不做模板化就做不可靠的分区缓存</td>
+</tr>
+<tr>
+<td align="left">Temperature 调高 = 更聪明</td>
+<td align="left">只是分布更平坦、更多样；<strong>推理任务应该调低</strong>，创作才调高</td>
+</tr>
+<tr>
+<td align="left">Top-K 和 Top-P 是一回事</td>
+<td align="left">Top-K 是<strong>固定数量</strong>硬截断；Top-P 是<strong>动态集合</strong>累积概率截断</td>
+</tr>
+<tr>
+<td align="left">Repetition Penalty 和 Frequency Penalty 一样</td>
+<td align="left">前者”出现过就罚”（开关式），后者”出现越多罚越重”（累加式）</td>
+</tr>
+<tr>
+<td align="left">Few-shot 示例越多越好</td>
+<td align="left">1~3 个足够，<strong>超过 5 个边际收益递减</strong>；且示例要多样、标签要一致</td>
+</tr>
+<tr>
+<td align="left">动态 section 越多越灵活</td>
+<td align="left">每个动态 section 都是一个<strong>缓存断裂点</strong>；能 memoize 就别 uncached</td>
+</tr>
+<tr>
+<td align="left">Prompt 里塞变量用字符串拼接也行</td>
+<td align="left">变量 > 3 个就失控，且<strong>条件渲染/循环渲染根本写不出</strong></td>
+</tr>
+<tr>
+<td align="left">C.L.E.A.R 是”风格偏好”</td>
+<td align="left">其中 <strong>A（Adaptive）和 R（Reflective）是工程纪律</strong>——迭代 + 入库复用，不是文案技巧</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-面试怎么答口述模板">🎤 面试怎么答（口述模板）</h2>
+<blockquote>
+<p><strong>问：你为什么在 Agent 项目里用模板引擎，而不是直接拼字符串？</strong><br>
+“三个理由，按重要性递增。第一是<strong>可读性</strong>——变量超过 3 个，f-string 就变成一行巨型字符串，没法 review。第二是<strong>能力</strong>——「有工具时渲染工具列表、没工具时渲染兜底话术」这种条件渲染，还有把工具注册表铺开的循环渲染，字符串拼接根本写不出来；Jinja2 的 <code>{% if %}</code>、<code>{% for %}</code>、<code>{% extends %}</code> 直接覆盖。第三，也是最关键的一点——<strong>模板边界就是缓存边界</strong>。<br>
+前缀缓存只认逐字节相同的前缀，模板化让静态区、半静态区、动态区的分界变成显式的、可以审计的东西，我才能可靠地把「每轮都变」的分节推到 Prompt 末尾。不做模板化，这个分界藏在字符串拼接的执行路径里，缓存命中率是会飘的。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：那模板化了，缓存命中率就能保证吗？</strong><br>
+“不能，模板化只是让边界可见。真正决定命中率的是 <strong>section 的排序</strong>——原则是按变化频率降序：最不变的塞最前面。比如静态区放工具使用规则、安全策略，这部分跨用户都能命中；半静态区放用户偏好、记忆摘要，只在会话内命中，用 memoize 包起来，<code>/clear</code> 或 <code>/compact</code> 才重算；动态区放 MCP 指令这种每轮可能变的东西，函数名在 Claude Code 里直接叫 <code>DANGEROUS_uncachedSystemPromptSection</code>。<br>
+有个具体的坑：MCP 指令长在 Prompt 中段，它一变，<strong>后面的全部 miss</strong>——命中长度从 5300 掉到 4500，而且未命中部分是按全价计的。所以要么把它挪到末尾，要么把「每轮重算」改成「事件驱动重算」，本质上就是把它从 Uncached 降级成 Memoized。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：PromptOps 和「把 Prompt 存 git」有什么区别？</strong><br>
+“存 git 只是版本控制，是 PromptOps 四要素里的一条。完整的 PromptOps 是<strong>把 Prompt 当接口管</strong>：输入契约（模板变量 + 类型约束 + 必填校验，对应 API 请求参数）、输出约定（JSON Schema + 字段说明，对应响应格式）、错误处理（解析失败重试、降级、超时，对应错误码）、版本控制（语义化版本 + 变更日志 + 回滚，对应版本号）。<br>
+教学级 PromptOps 管的是版本和灰度；工业级管的是<strong>缓存命中率和 token 成本</strong>——观察指标从「质量评分」变成「缓存命中率监控 + token 消耗追踪」。”</p>
+</blockquote>
+<hr>
+<h2 id="-关联">🔗 关联</h2>
+<ul>
+<li><strong>前置条目</strong>：<a href="/AiAgentGuide/astro/book/kb/05/">05-Prompt工程</a>（三层结构、六种技巧、四原则——本篇不重复）</li>
+<li><strong>强关联</strong>：<a href="/AiAgentGuide/astro/book/kb/02/">02-Token与上下文经济学</a>（前缀缓存与计费口径）、<a href="/AiAgentGuide/astro/book/kb/18/">18-上下文工程与消息裁剪</a>（运行时压缩的三级链）、<a href="/AiAgentGuide/astro/book/kb/22/">22-Agent运行时与安全沙箱</a>（为什么禁止 Agent 改自己的模板/配置）</li>
+<li><strong>你的疑问</strong>：MCP 指令为什么破坏缓存 → 本文「❓ 你的疑问解答」</li>
+<li><strong>开放题</strong>：<code>O-32</code>（模板化）、<code>O-33</code>（分区缓存）</li>
+<li><strong>延伸章节</strong>：第 5 章 上下文工程、第 6 章 ReAct、第 12 章 Claude Code System Prompt 分层</li>
+</ul></article><nav class="pager" aria-label="条目导航"><a href="/AiAgentGuide/astro/book/kb/16/"><span class="dir">← 上一条</span><span class="ttl">16 · Agent 的边界与混合架构</span></a><a class="next" href="/AiAgentGuide/astro/book/kb/18/"><span class="dir">下一条 →</span><span class="ttl">18 · 上下文工程与消息裁剪</span></a></nav></div></main></div><div class="read-toolbar" role="toolbar" aria-label="阅读工具"><div class="inner"><button class="tool-btn" type="button" data-toc-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>本条目录</button><button class="tool-btn" type="button" data-mark-read data-read-key=""><span class="dot"></span><span data-read-label>标记已读</span></button><button class="tool-btn" type="button" data-font-toggle title="调整正文字号"><span style="font-family: var(--font-serif); font-size: 15px;">Aa</span><span class="badge" data-font-size>16</span></button><button class="tool-btn" type="button" data-focus-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span data-focus-label>专注阅读</span></button></div></div><div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="搜索全书"><div class="search-box"><div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input id="search-input" type="search" placeholder="搜索知识点、题号或关键词…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-hint">输入关键词，搜索 41 个知识点与 90 道开放题</div></div></div></div><script type="application/json" id="book-search-data">{"base":"/AiAgentGuide/astro/book","kb":[{"num":"01","title":"Agent 全景与能力框架","summary":"Agent 与 ChatBot 的差异不在模型，在架构——外挂了工具层 + 记忆层 + 循环控制层。","tags":["Agent基础","面试必问"]},{"num":"02","title":"Token 与上下文经济学","summary":"Token 是计费与容量的最小单位，成本与窗口的几乎所有工程决策都从它推导出来。","tags":["LLM基础","成本优化","面试高频"]},{"num":"03","title":"Transformer 架构与位置编码","summary":"Transformer 抛弃 RNN/CNN 只用 Attention，一次解决\"长距离依赖丢失\"与\"无法并行\"两个致命缺陷。","tags":["底层原理","八股硬骨头"]},{"num":"04","title":"模型训练三阶段","summary":"预训练学知识（占 99%+ 算力）→ SFT 学格式 → RLHF/DPO 学偏好，三段不可互相替代。","tags":["训练流程","SFT","RLHF","DPO"]},{"num":"05","title":"Prompt 工程","summary":"Prompt 三层：System 定\"怎么做\"、User 定\"做什么\"、Context 给背景；System 是安全与一致性的锚。","tags":["Prompt","工程实践"]},{"num":"06","title":"Embedding 与向量检索","summary":"Embedding 把文本映射成高维稠密向量（768~3072 维），是 Agent 外部记忆与知识检索的地基。","tags":["Embedding","RAG","相似度"]},{"num":"07","title":"Function Calling","summary":"LLM 只负责\"决定\"，不负责\"执行\"——它输出结构化调用，真正的执行由你的代码完成，结果再注入回模型。","tags":["工具调用","Agent基石"]},{"num":"08","title":"LLM 选型与 API 范式","summary":"开源 vs 闭源不是能力差距，是成本 / 隐私 / 可控性的权衡；没有最好的模型，只有最适合场景的模型。","tags":["模型选型","API设计"]},{"num":"09","title":"思维框架：从 CoT 到 Reflection","summary":"CoT → ReAct → Plan&Execute → Reflection 是递进叠加，不是互斥选项；框架越匹配越好，不是越复杂越好。","tags":["思维框架","CoT","ReAct","顶层设计"]},{"num":"10","title":"Agent 定义、四模块与三形态光谱","summary":"ChatBot 回答问题，Agent 解决问题——差别在闭环完不完整、自主性在谁手里。","tags":["Agent定义","四模块","闭环","Copilot"]},{"num":"11","title":"运行时链路与意图调度","summary":"一条请求走完 8 步链路，且 Step 5 → Step 2 有回边——所以 Agent 不是直线，是可循环迭代的。","tags":["8步链路","意图识别","任务分类","调度器"]},{"num":"12","title":"操作可逆性与授权范围","summary":"授权的判据不是\"危险等级\"，而是可不可逆——可逆性比安全性更实用。","tags":["权限","安全","工程实践","面试加分"]},{"num":"13","title":"Agent Loop 与多轮对话","summary":"Agent 的核心就是一个 while True 循环：感知 → 决策 → 行动 → 观察 → 循环（ReAct 的简化版）。","tags":["AgentLoop","ReAct","工程实现"]},{"num":"14","title":"工具 Schema 设计与异常处理","summary":"Schema 里最重要的是 description——AI 靠它判断\"要不要调这个工具\"，name 只是标识。","tags":["Schema设计","异常处理","重试","工程健壮性"]},{"num":"15","title":"多工具协作与调用链成本","summary":"调用顺序由 LLM 自行推理、不需要硬编码，代价是出错率 / 延迟 / 成本三升，外加 token 递增。","tags":["多工具","成本","可观测性","token递增"]},{"num":"16","title":"Agent 的边界与混合架构","summary":"理解 Agent 的边界，比理解它的能力更重要——确定性任务不需要决策，而决策才是 Agent 的核心价值。","tags":["架构选型","成本陷阱","面试必问"]},{"num":"17","title":"Prompt 模板化与 PromptOps","summary":"Prompt 从\"一段文字\"变成\"工程产物\"：结构可拆、模板可渲染、版本可管、缓存可算。","tags":["Prompt","工程化","缓存","面试必问"]},{"num":"18","title":"上下文工程与消息裁剪","summary":"提示词工程管单轮\"怎么说\"，上下文工程管每次\"带什么\"；跑到 30 轮以后，后者比前者更重要。","tags":["上下文工程","成本","面试必问"]},{"num":"19","title":"ReAct 循环与推理范式家族","summary":"ReAct 的全部内核就 5 步、50 行代码能跑通；但它有四个结构性局限，后续范式正是逐条打这四个局限。","tags":["ReAct","推理范式","生产化","面试必问"]},{"num":"20","title":"Agent 记忆系统","summary":"记忆的物理载体是向量数据库，但工程难点不在\"存\"，在\"召回什么\"。","tags":["记忆系统","向量数据库","召回治理","面试必问"]},{"num":"21","title":"任务分类与多 Agent 选型","summary":"决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。","tags":["决策中枢","多Agent","任务分类","面试必问"]},{"num":"22","title":"Agent 运行时与安全沙箱","summary":"三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定\"在哪里做 / 怎么做 / 做什么\"。","tags":["运行时","沙箱","安全","面试必问"]},{"num":"23","title":"Harness 工程：模型之外的整套基础设施","summary":"三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。","tags":["Harness","工程化","Hooks","面试必问"]},{"num":"24","title":"RAG：检索增强生成","summary":"RAG 把\"知识\"从参数里搬到上下文里——知识更新不用重训、答案可溯源、幻觉可抑制。","tags":["RAG","检索","GraphRAG","HNSW"]},{"num":"25","title":"LLM-Wiki：知识编译与持久化","summary":"LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。","tags":["LLM-Wiki","知识管理","AGENTS.md","知识图谱"]},{"num":"26","title":"Function Calling 与工具设计","summary":"Function Calling 把「LLM 决定调什么」和「框架负责执行」分开；工程重点是让意图路由到对的工具，并用 JSON Schema + 校验 + 重试把输出约束住。","tags":["FunctionCalling","工具设计","意图分类","StructuredOutput"]},{"num":"27","title":"MCP：工具的标准化接口","summary":"MCP 是 Agent 与工具/数据之间的标准协议（JSON-RPC 2.0，独立 Server 进程），把「工具与框架」从耦合变成解耦——写一次，到处用。","tags":["MCP","JSON-RPC","StreamableHTTP","Gateway"]},{"num":"28","title":"Skills：工具的组合与复用","summary":"Skill 是把工具调用、流程步骤和领域知识打包成一个可复用能力包——Agent 按需加载，用完即卸。","tags":["Skills","原子操作","工作流编排","能力复用"]},{"num":"29","title":"CLI 能力：Agent 操作本地工具","summary":"CLI 能力 = Agent 用自然语言生成 Shell 命令并安全执行（意图理解层 → 命令生成层 → 安全执行层），核心是三件事：NL2Shell 生成、错误自愈、安全沙箱。","tags":["CLI","NL2Shell","错误自愈","SSH"]},{"num":"30","title":"多 Agent 系统架构","summary":"多 Agent 架构的选型本质是在任务确定性与所需灵活性之间权衡——中心化越高越可预测但越死板，去中心化越灵活但越难调试。","tags":["多Agent","Orchestrator","A2A","Handoffs"]},{"num":"31","title":"LangGraph 与状态机","summary":"LangGraph = State（全局状态）+ Node（执行函数）+ Edge（边）+ Conditional Edge（动态路由）+ Checkpoint（自动快照）——用图结构表达 ReAct 循环，换来可控、可观测、可恢复。","tags":["LangGraph","状态机","Checkpoint","HITL"]},{"num":"32","title":"主流 Agent 框架对比","summary":"选框架看的不是\"谁最强\"，而是语言栈 + 部署环境 + 需要什么抽象（图 / 对话 / 角色 / 编排 / 安全护栏）。","tags":["框架选型","AutoGen","CrewAI","GoogleADK"]},{"num":"33","title":"Dify、Coze 与可视化编排","summary":"Dify / Coze 把「Prompt + RAG + 工具 + 工作流 + 发布」做成可视化产品——适合快速原型、非技术团队、内置 LLMOps，不适合深度定制与复杂控制。","tags":["Dify","Coze","n8n","LLMOps"]},{"num":"34","title":"CLI Agent：命令行智能助手","summary":"CLI Agent = 自然语言与 Shell 之间的智能桥梁——用户说人话，Agent 生成并执行命令、格式化返回结果。","tags":["CLIAgent","NL2Shell","命令注入","终端"]},{"num":"35","title":"GUI Agent：浏览器自动化","summary":"GUI Agent 的循环是 截屏 → 视觉理解 → 决策 → 执行 → 结果验证，用 Vision 模型 + 自动化工具去操作没有 API 的界面。","tags":["GUIAgent","ComputerUse","浏览器自动化","CodingAgent"]},{"num":"36","title":"Agent 评估与可观测性","summary":"Agent 评估 = 先定指标与数据集，再开发（EDD）；没有量化评估的\"优化\"都是凭感觉。","tags":["Agent评估","EDD","Ragas","DeepEval"]},{"num":"37","title":"Agent 安全与防护","summary":"Agent 安全的核心命题是「数据永远不能成为指令」+「权限最小化、不可逆操作要人确认」——不是靠模型自律，而是靠结构强制。","tags":["Prompt注入","红队测试","权限控制","数据安全"]},{"num":"38","title":"Agent 部署与运维","summary":"生产级 Agent = API Gateway + 多实例 Agent Service（无状态）+ LLM Proxy + 数据层 + 监控层——再补齐并发/韧性/发布/成本/合规。","tags":["生产部署","可观测性","灰度发布","成本优化"]},{"num":"39","title":"推理框架与模型服务化","summary":"推理框架管五层——模型加载 / Token 处理 / 计算调度（KV Cache、PagedAttention、连续批处理、分布式） / API 服务 / 辅助能力。","tags":["vLLM","PagedAttention","量化","MoE"]},{"num":"40","title":"Jev 决策模型：Agent 的反射神经","summary":"Jev 是 TypeSafe 定义的 System One 决策模型——输入 state + 预定义问题，一次前向（单 Token logits 直判）直接输出带概率的结构化判定（choice / score / noul），不生成文本。","tags":["Jev","SystemOne","RLCD","校准"]},{"num":"41","title":"Agent 技术展望","summary":"Agent 正在从\"独立 App\"变成操作系统的一部分、从单 Agent 走向多 Agent + MCP + Skills 的标准化协作，同时安全治理与评估体系成为硬门槛。","tags":["技术趋势","LoopEngineering","LoRA","QLoRA"]}],"qa":[{"num":"01","id":"O-01","title":"从架构角度说明 Agent 比 ChatBot 多了什么","level":"L3","topic":"Agent 全景与能力框架"},{"num":"01","id":"O-13","title":"一个需求该不该上 Agent？怎么判断？（L4）","level":"L4","topic":"Agent 全景与能力框架"},{"num":"02","id":"O-02","title":"为什么同样一段中文比英文贵？工程上怎么应对？","level":"L3","topic":"Token 与上下文经济学"},{"num":"02","id":"O-03","title":"上下文窗口怎么分配？怎么最大化缓存命中？（★高频 L4）","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-04","title":"上下文窗口满了怎么处理？五种策略怎么选？","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-22","title":"128K 窗口该怎么分配？哪些内容能命中缓存？","level":"L4","topic":"Token 与上下文经济学"},{"num":"03","id":"O-05","title":"为什么要用 Attention 而不是 RNN？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-06","title":"RoPE 怎么工作？为什么长上下文都靠它？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-18","title":"Attention 用 O(n²) 换来了什么？什么时候它反而不如 RNN？","level":"L4","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-19","title":"为什么长上下文模型都选 RoPE？外推到底怎么做？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-21","title":"位置编码到底解决了什么问题？去掉会怎样？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"04","id":"O-07","title":"预训练 / SFT / RLHF 的区别？能互相替代吗？","level":"L3","topic":"模型训练三阶段"},{"num":"04","id":"O-08","title":"DPO 和 PPO 的区别？为什么趋势是 DPO？","level":"L3","topic":"模型训练三阶段"},{"num":"05","id":"O-09","title":"System 和 User Prompt 的区别？怎么防绕过？","level":"L3","topic":"Prompt 工程"},{"num":"05","id":"O-10","title":"CoT 为什么有效？什么时候反而有害？","level":"L3","topic":"Prompt 工程"},{"num":"06","id":"O-11","title":"Embedding 是什么？RAG 为什么不直接塞全文？","level":"L3","topic":"Embedding 与向量检索"},{"num":"06","id":"O-12","title":"余弦 / 欧氏 / 点积怎么选？为什么要先归一化？","level":"L2","topic":"Embedding 与向量检索"},{"num":"07","id":"O-14","title":"\"只决定不执行\"意味着什么？工程后果是什么？","level":"L3","topic":"Function Calling"},{"num":"08","id":"O-15","title":"开源还是闭源？你的选型决策框架是什么？（L4）","level":"L4","topic":"LLM 选型与 API 范式"},{"num":"09","id":"O-16","title":"四种思维框架怎么递进？实际怎么选？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-17","title":"反思模块什么时候触发？不触发会怎样？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-20","title":"给你一个业务场景，你怎么在 CoT / ReAct / ToT / Plan&Execute 之间选？","level":"L4","topic":"思维框架：从 CoT 到 Reflection"},{"num":"11","id":"O-24","title":"意图识别要不要单独拆一个 LLM 子任务？","level":"L4","topic":"运行时链路与意图调度"},{"num":"12","id":"O-25","title":"Agent 怎么安全地执行操作？","level":"L4","topic":"操作可逆性与授权范围"},{"num":"13","id":"O-27","title":"Agent 循环什么时候停？怎么防止死循环？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"13","id":"O-30","title":"为什么用户追问时 Agent 可以不调工具？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"14","id":"O-29","title":"工具调用失败了怎么处理？两个工具一个成功一个超时怎么重试？","level":"L4","topic":"工具 Schema 设计与异常处理"},{"num":"15","id":"O-23","title":"多工具协作说\"不用硬编码\"，到底不用到什么程度？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"15","id":"O-28","title":"什么是 token 递增？Agent 成本该怎么估？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"16","id":"O-26","title":"一个需求该用 Agent 还是传统程序？怎么判断？","level":"L4","topic":"Agent 的边界与混合架构"},{"num":"17","id":"O-31","title":"Prompt 工程分哪三层？各自解决什么问题？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-32","title":"为什么 Agent 系统要用模板引擎写 Prompt，而不是字符串拼接？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-33","title":"工业级 Agent 的 System Prompt 怎么做分区缓存？静态区和动态区怎么划分？","level":"L4","topic":"Prompt 模板化与 PromptOps"},{"num":"18","id":"O-34","title":"上下文工程和提示词工程有什么区别？为什么说前者更重要？","level":"L3","topic":"上下文工程与消息裁剪"},{"num":"18","id":"O-35","title":"Claude Code 的三级压缩链是怎么设计的？为什么要渐进式？","level":"L4","topic":"上下文工程与消息裁剪"},{"num":"19","id":"O-36","title":"ReAct 有哪些局限？后续的范式各自补了什么？","level":"L3","topic":"ReAct 循环与推理范式家族"},{"num":"19","id":"O-37","title":"生产级 Agent 主循环要加哪些稳定性保障？","level":"L4","topic":"ReAct 循环与推理范式家族"},{"num":"20","id":"O-38","title":"Agent 的记忆怎么分类？召回太多会有什么问题？","level":"L4","topic":"Agent 记忆系统"},{"num":"21","id":"O-39","title":"Tool RAG 是什么？它到底解决什么问题？","level":"L3","topic":"任务分类与多 Agent 选型"},{"num":"21","id":"O-40","title":"什么时候该用多 Agent 而不是单 Agent？","level":"L4","topic":"任务分类与多 Agent 选型"},{"num":"22","id":"O-41","title":"Loop / Runtime / Sandbox 三者的关系和职责边界是什么？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"22","id":"O-42","title":"Docker 和 Firecracker 做沙箱有什么区别？你怎么选？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"23","id":"O-43","title":"什么是 Harness Engineering？和 Prompt / Context Engineering 什么关系？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-44","title":"Harness 的六大组件分别解决什么问题？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-45","title":"Hooks 有哪几类？为什么说它是 Harness 的安全网？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-46","title":"让你从零设计一个 Agent 系统，安全与稳定性上你怎么落？","level":"L4","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"24","id":"O-47","title":"向量检索为什么必须配 BM25？混合检索怎么做？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-48","title":"HyDE 是什么？什么时候有效、什么时候会翻车？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-49","title":"线上 RAG 检索不到相关文档，你怎么排查？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-50","title":"RAG 系统怎么评估？指标怎么选？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-51","title":"检索出的内容互相冲突，Agent 该怎么取舍？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-52","title":"新闻、股价这类实时更新的知识，RAG 怎么适配？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-53","title":"GraphRAG 和向量 RAG 有什么区别？什么时候该上 GraphRAG？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-54","title":"HNSW 的原理是什么？为什么不直接线性扫描？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-55","title":"Agentic RAG 和 Deep Research 有什么区别？","level":"L3","topic":"RAG：检索增强生成"},{"num":"25","id":"O-56","title":"LLM-Wiki 是什么？和 RAG 怎么配合？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-57","title":"LLM-Wiki 有哪两种实现形态？AGENTS.md 和 SOUL.md 分别管什么？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-58","title":"两步 CoT Ingest 为什么要拆成两步？知识库怎么保证不腐烂？","level":"L4","topic":"LLM-Wiki：知识编译与持久化"},{"num":"26","id":"O-59","title":"工具调用不稳定、参数老是报错，你怎么系统性保证可靠性？","level":"L4","topic":"Function Calling 与工具设计"},{"num":"26","id":"O-60","title":"工具有上百个，模型怎么选？结构化输出有哪五种约束技巧？","level":"L3","topic":"Function Calling 与工具设计"},{"num":"27","id":"O-61","title":"MCP 和 Function Calling 是什么关系？Streamable HTTP 为什么取代了 SSE？","level":"L4","topic":"MCP：工具的标准化接口"},{"num":"27","id":"O-62","title":"MCP 的协议栈怎么分层？Gateway 解决什么？安全三原则是什么？","level":"L3","topic":"MCP：工具的标准化接口"},{"num":"28","id":"O-63","title":"三层 Skill 体系中，L1 组合层的职责是什么？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"28","id":"O-64","title":"Tools、MCP、Skills 三者怎么分工？为什么说 Agent 是决策者、Skills 是执行者、MCP 是连接者？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"29","id":"O-65","title":"Agent 怎么把自然语言变成一条安全可执行的 Shell 命令？NL2Shell 的准确率怎么提？错误怎么自愈？","level":"L4","topic":"CLI 能力：Agent 操作本地工具"},{"num":"29","id":"O-66","title":"CLI 和 MCP 是什么关系？SSH Agent 远程运维要注意哪五点安全？","level":"L3","topic":"CLI 能力：Agent 操作本地工具"},{"num":"30","id":"O-67","title":"多 Agent 有哪些协作模式和通信机制？工程上要解决哪些挑战？","level":"L4","topic":"多 Agent 系统架构"},{"num":"30","id":"O-68","title":"A2A 和 MCP 什么关系？Handoffs 和编排者模式怎么选？Fork 和 Fresh 子代理呢？","level":"L4","topic":"多 Agent 系统架构"},{"num":"31","id":"O-69","title":"LangGraph 的五个核心概念是什么？它怎么实现 ReAct 循环？Checkpoint 支持什么、不支持什么？","level":"L3","topic":"LangGraph 与状态机"},{"num":"31","id":"O-70","title":"LangGraph 和 LangChain Agent 怎么选？子图有什么用？HITL 三种模式怎么落地？","level":"L4","topic":"LangGraph 与状态机"},{"num":"32","id":"O-71","title":"主流 Agent 框架怎么对比选型？没有\"最强\"的话，选型决策树是什么？","level":"L4","topic":"主流 Agent 框架对比"},{"num":"32","id":"O-72","title":"AutoGen 和 CrewAI 的核心抽象差在哪？ADK 上下文三层是什么？从 AutoGen/CrewAI 迁移到 LangGraph 要做什么？","level":"L3","topic":"主流 Agent 框架对比"},{"num":"33","id":"O-73","title":"什么场景适合用 Dify 而不是代码框架？Dify 的 RAG 管道是怎么搭的？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"33","id":"O-74","title":"Dify、Coze、n8n 三者怎么选？各是什么定位？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"34","id":"O-75","title":"CLI Agent 的四层架构是什么？NL2Shell 的准确率怎么提升？它适合哪些场景？","level":"L3","topic":"CLI Agent：命令行智能助手"},{"num":"34","id":"O-76","title":"命令注入攻击的原理是什么？怎么防？CLI Agent 未来有哪些趋势？","level":"L4","topic":"CLI Agent：命令行智能助手"},{"num":"35","id":"O-77","title":"GUI Agent 的工作流程是什么？有哪些挑战？生产上怎么做错误恢复与成本控制？","level":"L3","topic":"GUI Agent：浏览器自动化"},{"num":"35","id":"O-78","title":"Coding Agent 怎么做代码检索和权限设计？从\"脚本驱动\"到\"模型原生\"的范式跃迁是什么？","level":"L4","topic":"GUI Agent：浏览器自动化"},{"num":"36","id":"O-79","title":"Agent 评估的六个维度、四种方法和核心指标是什么？什么是 EDD？","level":"L4","topic":"Agent 评估与可观测性"},{"num":"36","id":"O-80","title":"Ragas 和 DeepEval 怎么选？评测 Coding Agent 该用什么？生产监控看哪些指标？","level":"L3","topic":"Agent 评估与可观测性"},{"num":"37","id":"O-81","title":"什么是 Prompt 注入？有哪几类？怎么防？","level":"L4","topic":"Agent 安全与防护"},{"num":"37","id":"O-82","title":"企业 RAG 的权限隔离怎么做？红队测试怎么做？资源怎么限制？","level":"L4","topic":"Agent 安全与防护"},{"num":"38","id":"O-83","title":"Demo 能跑 ≠ 生产能用：从 Demo 到生产要补哪六块短板？发布流程怎么设计？","level":"L4","topic":"Agent 部署与运维"},{"num":"38","id":"O-84","title":"生产环境 Agent 要监控哪些层面？灰度有哪些策略？成本怎么压？K8s 配置和普通 Web 有什么不同？","level":"L3","topic":"Agent 部署与运维"},{"num":"39","id":"O-85","title":"PagedAttention 解决了什么问题？vLLM 有哪些核心技术？量化怎么选？多卡怎么分？","level":"L4","topic":"推理框架与模型服务化"},{"num":"39","id":"O-86","title":"MoE 为什么参数大但成本低？投机解码的加速比取决于什么？推理服务监控哪 6 个指标？","level":"L4","topic":"推理框架与模型服务化"},{"num":"40","id":"O-87","title":"Jev 是什么？三种输出类型各用在哪？它为什么快？","level":"L3","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"40","id":"O-88","title":"RLCD 和 RLHF 什么区别？Jev 在 Agent 体系里怎么分工？它的边界在哪？","level":"L4","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"41","id":"O-89","title":"Agent 的五大趋势是什么？Harness 测试有哪三个维度？Loop Engineering 五大要素和 ReAct 什么关系？","level":"L3","topic":"Agent 技术展望"},{"num":"41","id":"O-90","title":"LoRA / QLoRA 怎么选？Agent + Skills + MCP 三大架构是什么？个人怎么建立竞争力？","level":"L4","topic":"Agent 技术展望"}]}</script><script type="module" src="/AiAgentGuide/astro/_astro/BookLayout.astro_astro_type_script_index_0_lang.BeQD2yZY.js"></script></body></html>

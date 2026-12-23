@@ -1,0 +1,1026 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent 运行时与安全沙箱 · AiAgentGuide</title><meta name="description" content="三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定&quot;在哪里做 / 怎么做 / 做什么&quot;。"><meta name="generator" content="Astro v7.5.3"><link rel="icon" type="image/svg+xml" href="/AiAgentGuide/astro/favicon.svg"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aag-book-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+          var f = localStorage.getItem('aag-book-font');
+          if (f) document.documentElement.style.setProperty('--reading-size', f + 'px');
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/AiAgentGuide/astro/_astro/BookLayout.EeF2_OEs.css"></head><body class="has-toolbar" data-base="/AiAgentGuide/astro" data-read-key="kb-22"><div class="progress-bar" id="progress-bar" aria-hidden="true"></div><header class="site-header"><a class="brand" href="/AiAgentGuide/astro/" aria-label="AiAgentGuide 首页"><span class="brand-mark">A<i>i</i></span><span class="brand-text"><b>AiAgentGuide</b><span>AI Agent 知识沉淀</span></span></a><nav class="site-nav" aria-label="主导航"><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/#contents" class="is-active">全书目录</a><a href="/AiAgentGuide/astro/book/qa/">面试题库</a><a href="/AiAgentGuide/3-测验/index.html">测验</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a></nav><div class="header-tools"><button class="search-trigger" type="button" data-search-open aria-label="搜索全书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><span>搜索知识点 / 题号</span><kbd>/</kbd></button><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮/暗主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg></button><button class="icon-btn menu-btn" type="button" data-rail-toggle aria-label="展开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav class="mobile-nav" aria-label="移动端导航"><a href="/AiAgentGuide/astro/">首页 / 全书目录</a><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题</a><a href="/AiAgentGuide/3-测验/index.html">测验工具</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub 仓库 ↗</a></nav></header><div class="shell"><aside class="rail" id="book-rail" aria-label="全书目录"><a class="rail-back" href="/AiAgentGuide/astro/#contents">← 返回目录</a><div class="rail-cap">目录</div><a href="/AiAgentGuide/astro/book/introduction/" data-read-key="intro" class="rail-item"><span class="n">序</span><span class="t">前言 · 怎么读这本书<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第一卷 · 模型与 Agent 基础</div><a href="/AiAgentGuide/astro/book/kb/01/" data-read-key="kb-01" class="rail-item"><span class="n">01</span><span class="t">Agent 全景与能力框架<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/02/" data-read-key="kb-02" class="rail-item"><span class="n">02</span><span class="t">Token 与上下文经济学<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/03/" data-read-key="kb-03" class="rail-item"><span class="n">03</span><span class="t">Transformer 架构与位置编码<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/04/" data-read-key="kb-04" class="rail-item"><span class="n">04</span><span class="t">模型训练三阶段<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/05/" data-read-key="kb-05" class="rail-item"><span class="n">05</span><span class="t">Prompt 工程<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/06/" data-read-key="kb-06" class="rail-item"><span class="n">06</span><span class="t">Embedding 与向量检索<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/07/" data-read-key="kb-07" class="rail-item"><span class="n">07</span><span class="t">Function Calling<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/08/" data-read-key="kb-08" class="rail-item"><span class="n">08</span><span class="t">LLM 选型与 API 范式<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/09/" data-read-key="kb-09" class="rail-item"><span class="n">09</span><span class="t">思维框架：从 CoT 到 Reflection<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第二卷 · Agent 的骨架与工程基石</div><a href="/AiAgentGuide/astro/book/kb/10/" data-read-key="kb-10" class="rail-item"><span class="n">10</span><span class="t">Agent 定义、四模块与三形态光谱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/11/" data-read-key="kb-11" class="rail-item"><span class="n">11</span><span class="t">运行时链路与意图调度<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/12/" data-read-key="kb-12" class="rail-item"><span class="n">12</span><span class="t">操作可逆性与授权范围<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/13/" data-read-key="kb-13" class="rail-item"><span class="n">13</span><span class="t">Agent Loop 与多轮对话<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/14/" data-read-key="kb-14" class="rail-item"><span class="n">14</span><span class="t">工具 Schema 设计与异常处理<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/15/" data-read-key="kb-15" class="rail-item"><span class="n">15</span><span class="t">多工具协作与调用链成本<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/16/" data-read-key="kb-16" class="rail-item"><span class="n">16</span><span class="t">Agent 的边界与混合架构<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第三卷 · 工程化实践</div><a href="/AiAgentGuide/astro/book/kb/17/" data-read-key="kb-17" class="rail-item"><span class="n">17</span><span class="t">Prompt 模板化与 PromptOps<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/18/" data-read-key="kb-18" class="rail-item"><span class="n">18</span><span class="t">上下文工程与消息裁剪<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/19/" data-read-key="kb-19" class="rail-item"><span class="n">19</span><span class="t">ReAct 循环与推理范式家族<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/20/" data-read-key="kb-20" class="rail-item"><span class="n">20</span><span class="t">Agent 记忆系统<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/21/" data-read-key="kb-21" class="rail-item"><span class="n">21</span><span class="t">任务分类与多 Agent 选型<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/22/" data-read-key="kb-22" aria-current="page" class="rail-item is-current"><span class="n">22</span><span class="t">Agent 运行时与安全沙箱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/23/" data-read-key="kb-23" class="rail-item"><span class="n">23</span><span class="t">Harness 工程：模型之外的整套基础设施<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/24/" data-read-key="kb-24" class="rail-item"><span class="n">24</span><span class="t">RAG：检索增强生成<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/25/" data-read-key="kb-25" class="rail-item"><span class="n">25</span><span class="t">LLM-Wiki：知识编译与持久化<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第四卷 · 生产、评测与前沿</div><a href="/AiAgentGuide/astro/book/kb/26/" data-read-key="kb-26" class="rail-item"><span class="n">26</span><span class="t">Function Calling 与工具设计<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/27/" data-read-key="kb-27" class="rail-item"><span class="n">27</span><span class="t">MCP：工具的标准化接口<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/28/" data-read-key="kb-28" class="rail-item"><span class="n">28</span><span class="t">Skills：工具的组合与复用<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/29/" data-read-key="kb-29" class="rail-item"><span class="n">29</span><span class="t">CLI 能力：Agent 操作本地工具<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/30/" data-read-key="kb-30" class="rail-item"><span class="n">30</span><span class="t">多 Agent 系统架构<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/31/" data-read-key="kb-31" class="rail-item"><span class="n">31</span><span class="t">LangGraph 与状态机<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/32/" data-read-key="kb-32" class="rail-item"><span class="n">32</span><span class="t">主流 Agent 框架对比<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/33/" data-read-key="kb-33" class="rail-item"><span class="n">33</span><span class="t">Dify、Coze 与可视化编排<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/34/" data-read-key="kb-34" class="rail-item"><span class="n">34</span><span class="t">CLI Agent：命令行智能助手<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/35/" data-read-key="kb-35" class="rail-item"><span class="n">35</span><span class="t">GUI Agent：浏览器自动化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/36/" data-read-key="kb-36" class="rail-item"><span class="n">36</span><span class="t">Agent 评估与可观测性<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/37/" data-read-key="kb-37" class="rail-item"><span class="n">37</span><span class="t">Agent 安全与防护<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/38/" data-read-key="kb-38" class="rail-item"><span class="n">38</span><span class="t">Agent 部署与运维<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/39/" data-read-key="kb-39" class="rail-item"><span class="n">39</span><span class="t">推理框架与模型服务化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/40/" data-read-key="kb-40" class="rail-item"><span class="n">40</span><span class="t">Jev 决策模型：Agent 的反射神经<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/41/" data-read-key="kb-41" class="rail-item"><span class="n">41</span><span class="t">Agent 技术展望<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-extra"><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题 <span>90 题</span></a><a href="/AiAgentGuide/astro/#contents">全书目录 <span>41 条</span></a></div></aside><div class="rail-scrim" data-rail-close></div><main class="stage"><div class="page"><div class="crumbs"><div><a href="/AiAgentGuide/astro/#contents">全书目录</a><span class="sep">/</span><span>第 22 条 · 第三卷</span></div><div class="right">约 43 分钟阅读</div></div><div class="kicker"><span class="num">22</span><span class="label">第三卷 · 知识点</span></div><h1 class="page-title">Agent 运行时与安全沙箱</h1><p class="page-sub">三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定&quot;在哪里做 / 怎么做 / 做什么&quot;。</p><div class="page-meta"><span class="chip accent">运行时</span><span class="chip accent">沙箱</span><span class="chip accent">安全</span><span class="chip accent">面试必问</span><span class="chip">来源 ch09 §9.1~9.9</span><a class="chip" href="/AiAgentGuide/astro/book/qa/22/" style="text-decoration: none;">配套开放题 →</a></div><div class="toc-box"><button class="toc-head" type="button" aria-label="折叠本条目录"><span>本条内容</span><span class="sign">−</span></button><ol><li><a href="#-30-秒结论">🎯 30 秒结论</a></li><li><a href="#-你的原文记录">📌 你的原文记录</a></li><li><a href="#一三层嵌套一张表记住谁决定什么">一、三层嵌套：一张表记住”谁决定什么”</a></li><li><a href="#二agent-loop-六步多出来的evaluate为什么重要">二、Agent Loop 六步：多出来的”Evaluate”为什么重要</a></li><li><a href="#三runtime-五层职责边界速查">三、Runtime 五层：职责边界速查</a></li><li><a href="#四沙箱隔离技术五级方案怎么选">四、沙箱隔离技术：五级方案怎么选</a></li><li><a href="#五工业级沙箱claude-code-的三层纵深防御">五、工业级沙箱：Claude Code 的三层纵深防御</a></li><li><a href="#六loop-稳定性心跳checkpoint-与熔断">六、Loop 稳定性：心跳、Checkpoint 与熔断</a></li><li><a href="#️-易错点">⚠️ 易错点</a></li><li><a href="#-面试怎么答口述模板">🎤 面试怎么答（口述模板）</a></li><li><a href="#-关联">🔗 关联</a></li></ol></div><article class="prose"><blockquote>
+<p><strong>来源</strong>：ch09 §9.1~9.9　|　<strong>整理</strong>：2026-09-18　|　<strong>最后核对</strong>：2026-09-18<br>
+<strong>标签</strong>：#运行时 #沙箱 #安全 #面试必问　|　<strong>关联</strong>：19（Loop 稳定性）、12（权限分级）、21（多 Agent）<br>
+<strong>定位</strong>：19 讲「循环里该有什么」，本篇讲「循环跑在什么上面、代码在哪执行<strong>以及被什么约束着</strong>」。</p>
+</blockquote>
+<div class="tldr">
+<div class="tldr-kicker">⚡ TL;DR · 先看这三行，下面正文是参考资料</div>
+<ul>
+<li><strong>一句话</strong>：<strong>三层嵌套</strong>：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定”在哪里做 / 怎么做 / 做什么”。</li>
+<li><strong>三要点</strong>：①Runtime 是<strong>五层架构</strong>，职责<strong>不包括执行 LLM 推理</strong>（推理在模型服务端）；②沙箱五级<strong>没有免费午餐</strong>：进程级 → 容器级 → 微虚拟机 → WASM → 云沙箱；③黄金法则：<strong>默认拒绝一切，按需开白</strong>；工业级是<strong>三层纵深防御</strong>不是单点。</li>
+<li><strong>追问</strong>：Loop / Runtime / Sandbox 三者的关系和职责边界是什么？（→ <a href="/AiAgentGuide/astro/book/qa/22/">O-41</a>）</li>
+</ul>
+</div>
+<hr>
+<h2 id="-30-秒结论">🎯 30 秒结论</h2>
+<ol>
+<li><strong>三层嵌套</strong>：Sandbox 在最外层（所有行为最终都在某个隔离环境中执行）→ Runtime 在中间层（提供基础设施）→ Agent Loop 在最内层（一个逻辑循环）。<strong>决定”做什么 / 怎么做 / 在哪里做”分别是 Loop / Runtime / Sandbox。</strong></li>
+<li>Agent Loop 是六步而非五步：<strong>感知 → 推理 → 规划 → 执行 → 观察 → 评估</strong>（比 ch03/ch13 的五步多了”评估”，把”是否完成”显式化）。</li>
+<li>Runtime 是<strong>五层架构</strong>：LLM 管理层 / 工具注册层 / 记忆管理层 / 执行调度层 / 可观测层。它的职责<strong>不包括执行 LLM 推理</strong>——推理在模型服务端。</li>
+<li>沙箱隔离有五个级别，<strong>没有免费的午餐</strong>：进程级（毫秒、隔离弱）→ 容器级（秒级、中）→ 微虚拟机（125ms~秒、强）→ WASM → 云沙箱。</li>
+<li>黄金法则：<strong>默认拒绝一切，按需开白</strong>。绝不能暴露：宿主机 Docker Socket、云元数据 API、内网服务发现端口、SSH 私钥目录。</li>
+<li>工业级沙箱是<strong>三层纵深防御</strong>，不是单点：应用级命令静态分析（23+ 验证器 + AST）→ 权限决策引擎（三步决策）→ OS 级隔离（Seatbelt / Bubblewrap+seccomp）。</li>
+<li>一个真实攻击向量值得记住：<strong>裸 Git 仓库的 <code>core.fsmonitor</code> 劫持</strong>——<code>git status</code> 会自动执行你指定的脚本，绕过命令检查。</li>
+</ol>
+<hr>
+<h2 id="-你的原文记录">📌 你的原文记录</h2>
+<blockquote>
+<p>来源：<code>0-记录区/ch09-Agent 运行时：Loop 引擎与沙箱.md</code>。<strong>保真收录，不改写。</strong></p>
+</blockquote>
+<p><strong>① 三层嵌套架构（原文）</strong></p>
+<blockquote>
+<p>🔄 <strong>Agent Loop</strong>：LLM 驱动的感知→推理→规划→执行→观察→评估的 6 步循环。决定 Agent <strong>做什么</strong>——如何决策、迭代和自我纠正。<br>
+⚙️ <strong>Runtime</strong>：为 Loop 提供工具调用、记忆管理、多 Agent 协作、可观测性等基础设施。决定 Agent <strong>怎么做</strong>——把逻辑语义转化为可执行计算。<br>
+🔒 <strong>Sandbox</strong>：在代码执行、工具调用等不可信行为发生前，提供进程/容器/虚拟机级别的隔离保护。决定 Agent <strong>在哪里做、在什么约束下做</strong>。<br>
+三者呈现严格的嵌套关系——Sandbox 在最外层，Runtime 在中间层，Agent Loop 在最内层。</p>
+</blockquote>
+<p><strong>② Agent Loop 六步（原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">步骤</th>
+<th align="left">职责</th>
+<th align="left">典型输入</th>
+<th align="left">典型输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Perceive 感知</strong></td>
+<td align="left">收集所有可用信息</td>
+<td align="left">用户消息、历史对话、环境状态</td>
+<td align="left">完整上下文</td>
+</tr>
+<tr>
+<td align="left"><strong>Reason 推理</strong></td>
+<td align="left">LLM 分析当前状态</td>
+<td align="left">完整上下文 + System Prompt</td>
+<td align="left">下一步行动决策</td>
+</tr>
+<tr>
+<td align="left"><strong>Plan 规划</strong></td>
+<td align="left">将任务分解为可执行步骤</td>
+<td align="left">行动决策</td>
+<td align="left">工具调用序列</td>
+</tr>
+<tr>
+<td align="left"><strong>Act 执行</strong></td>
+<td align="left">调用工具/API执行操作</td>
+<td align="left">工具名称 + 参数</td>
+<td align="left">工具返回结果</td>
+</tr>
+<tr>
+<td align="left"><strong>Observe 观察</strong></td>
+<td align="left">收集执行结果，更新上下文</td>
+<td align="left">工具返回结果</td>
+<td align="left">更新的对话历史</td>
+</tr>
+<tr>
+<td align="left"><strong>Evaluate 评估</strong></td>
+<td align="left">判断是否完成或继续</td>
+<td align="left">更新后的上下文</td>
+<td align="left">Final Answer 或继续循环</td>
+</tr>
+</tbody>
+</table>
+<p><strong>③ Loop 模式对比（原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">模式</th>
+<th align="left">核心思路</th>
+<th align="left">优势</th>
+<th align="left">劣势</th>
+<th align="left">典型框架</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>ReAct</strong></td>
+<td align="left">推理+行动交替循环</td>
+<td align="left">灵活、可解释</td>
+<td align="left">每轮都调LLM，Token消耗大</td>
+<td align="left">LangChain ReAct</td>
+</tr>
+<tr>
+<td align="left"><strong>ReWOO</strong></td>
+<td align="left">规划→执行→求解三阶段</td>
+<td align="left">减少LLM调用次数</td>
+<td align="left">规划不可动态调整</td>
+<td align="left">ReWOO 论文</td>
+</tr>
+<tr>
+<td align="left"><strong>LLM Compiler</strong></td>
+<td align="left">并行执行多个工具</td>
+<td align="left">效率高、延迟低</td>
+<td align="left">依赖之间不可并行</td>
+<td align="left">LangGraph</td>
+</tr>
+<tr>
+<td align="left"><strong>Reflexion</strong></td>
+<td align="left">执行后反思，自我纠正</td>
+<td align="left">自我进化、持续改进</td>
+<td align="left">反思轮次可能过多</td>
+<td align="left">Reflexion 论文</td>
+</tr>
+</tbody>
+</table>
+<p><strong>④ Runtime 五层架构（原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">层级</th>
+<th align="left">职责</th>
+<th align="left">关键组件</th>
+<th align="left">对应概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>LLM 管理层</strong></td>
+<td align="left">模型路由、Token 管理、重试与降级</td>
+<td align="left">Model Router、Token Counter、Retry Policy</td>
+<td align="left">Agent 的”大脑供给”</td>
+</tr>
+<tr>
+<td align="left"><strong>工具注册层</strong></td>
+<td align="left">工具定义、参数校验、权限控制、调用日志</td>
+<td align="left">Tool Registry、Validator、Permission Guard</td>
+<td align="left">Agent 的”手脚管控”</td>
+</tr>
+<tr>
+<td align="left"><strong>记忆管理层</strong></td>
+<td align="left">短期记忆（上下文窗口）、长期记忆（向量数据库）、工作记忆（跨会话存储）</td>
+<td align="left">Context Window、Vector DB、Session Store</td>
+<td align="left">Agent 的”记忆系统”</td>
+</tr>
+<tr>
+<td align="left"><strong>执行调度层</strong></td>
+<td align="left">Loop 引擎、并发控制、超时与熔断</td>
+<td align="left">Loop Engine、Concurrency Pool、Circuit Breaker</td>
+<td align="left">Agent 的”运动神经”</td>
+</tr>
+<tr>
+<td align="left"><strong>可观测层</strong></td>
+<td align="left">Tracing、Metrics、Logging、Debug</td>
+<td align="left">OpenTelemetry、Dashboard、Debug UI</td>
+<td align="left">Agent 的”体检报告”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑤ 沙箱隔离技术全景（原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">隔离级别</th>
+<th align="left">技术方案</th>
+<th align="left">隔离强度</th>
+<th align="left">启动速度</th>
+<th align="left">适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>进程级</strong></td>
+<td align="left">subprocess + 资源限制（ulimit/cgroups）</td>
+<td align="left">🟡 低</td>
+<td align="left">⚡ 毫秒</td>
+<td align="left">简单代码执行、快速验证</td>
+</tr>
+<tr>
+<td align="left"><strong>容器级</strong></td>
+<td align="left">Docker / gVisor / Podman</td>
+<td align="left">🟢 中</td>
+<td align="left">⚡ 秒级</td>
+<td align="left">Web 应用、API 服务、多租户</td>
+</tr>
+<tr>
+<td align="left"><strong>微虚拟机</strong></td>
+<td align="left">Firecracker / Kata Containers</td>
+<td align="left">🔴 高</td>
+<td align="left">⏱ 125ms~秒级</td>
+<td align="left">金融/医疗等高安全场景</td>
+</tr>
+<tr>
+<td align="left"><strong>WebAssembly</strong></td>
+<td align="left">WASM Runtime（Wasmtime/Wasmer）</td>
+<td align="left">🟢 中</td>
+<td align="left">⚡ 毫秒</td>
+<td align="left">浏览器端执行、轻量计算</td>
+</tr>
+<tr>
+<td align="left"><strong>云沙箱</strong></td>
+<td align="left">E2B / Modal / Daytona / CubeSandbox</td>
+<td align="left">🟢 中高</td>
+<td align="left">⚡ 秒级（托管）</td>
+<td align="left">不想自建沙箱的开发者</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑥ 最小权限原则（原文）</strong></p>
+<blockquote>
+<p>Agent Sandbox 应遵循<strong>默认拒绝一切，按需开白</strong>原则。<br>
+绝对不能暴露给 Sandbox 的资源：宿主机 Docker Socket、云厂商元数据 API、内网服务发现端口、SSH 私钥目录。</p>
+</blockquote>
+<p><strong>⑦ 保障机制表（原文）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">保障机制</th>
+<th align="left">解决问题</th>
+<th align="left">关键参数</th>
+<th align="left">章节参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>上下文溢出熔断</strong></td>
+<td align="left">Context 无限增长导致 API 报错</td>
+<td align="left">max_context_tokens = 120K</td>
+<td align="left">ch05 5.12 + 本节</td>
+</tr>
+<tr>
+<td align="left"><strong>死循环检测</strong></td>
+<td align="left">工具反复失败导致 Loop 卡死</td>
+<td align="left">max_turns = 20, max_tool_errors = 3</td>
+<td align="left">ch21 7.2.4</td>
+</tr>
+<tr>
+<td align="left"><strong>压缩降级链</strong></td>
+<td align="left">压缩失败导致历史丢失</td>
+<td align="left">AI→规则→硬截断</td>
+<td align="left">第7章 6.12.7</td>
+</tr>
+<tr>
+<td align="left"><strong>Checkpoint 恢复</strong></td>
+<td align="left">中断后无法继续任务</td>
+<td align="left">状态序列化 + 反序列化</td>
+<td align="left">本节</td>
+</tr>
+<tr>
+<td align="left"><strong>心跳检测</strong></td>
+<td align="left">用户离开后 Agent 继续烧钱</td>
+<td align="left">idle_timeout = 10min</td>
+<td align="left">本节 8.6.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑧ 八股 Q5：三者的职责边界（原文）</strong></p>
+<blockquote>
+<p>① Agent 该做什么决策？→ <strong>Agent Loop</strong>（LLM 推理决定下一步行动）<br>
+② 工具参数是否合法？→ <strong>Runtime 工具注册层</strong>（校验类型、值域、必填项）<br>
+③ 调用是否有权限？→ <strong>Runtime 权限控制层</strong>（角色权限矩阵 + 审批机制）<br>
+④ 代码在哪里执行？→ <strong>Sandbox</strong>（创建隔离环境、限制资源）<br>
+⑤ 历史对话太长怎么办？→ <strong>Runtime 记忆管理层</strong>（滑动窗口压缩 + 摘要替代）</p>
+</blockquote>
+<hr>
+<h2 id="一三层嵌套一张表记住谁决定什么">一、三层嵌套：一张表记住”谁决定什么”</h2>
+<table>
+<thead>
+<tr>
+<th align="left">层</th>
+<th align="left">决定什么</th>
+<th align="left">一句话</th>
+<th align="left">典型问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Agent Loop</strong>（最内）</td>
+<td align="left"><strong>做什么</strong></td>
+<td align="left">LLM 驱动的决策循环</td>
+<td align="left">“下一步该调工具还是该回答？”</td>
+</tr>
+<tr>
+<td align="left"><strong>Runtime</strong>（中间）</td>
+<td align="left"><strong>怎么做</strong></td>
+<td align="left">把逻辑语义转成可执行计算的基础设施</td>
+<td align="left">“工具参数合法吗？有权限吗？历史太长怎么办？”</td>
+</tr>
+<tr>
+<td align="left"><strong>Sandbox</strong>（最外）</td>
+<td align="left"><strong>在哪里做、在什么约束下做</strong></td>
+<td align="left">不可信执行前的隔离保护</td>
+<td align="left">“这段代码能在什么范围内动我的系统？”</td>
+</tr>
+</tbody>
+</table>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌───────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│ 🔒 Sandbox（进程/容器/微虚拟机级别的隔离）                    │</span></span>
+<span class="line"><span>│  ┌─────────────────────────────────────────────────────┐  │</span></span>
+<span class="line"><span>│  │ ⚙️ Runtime（工具调用·记忆·协作·可观测）                │  │</span></span>
+<span class="line"><span>│  │  ┌───────────────────────────────────────────────┐  │  │</span></span>
+<span class="line"><span>│  │  │ 🔄 Agent Loop（感知·推理·规划·执行·观察·评估）  │  │  │</span></span>
+<span class="line"><span>│  │  └───────────────────────────────────────────────┘  │  │</span></span>
+<span class="line"><span>│  └─────────────────────────────────────────────────────┘  │</span></span>
+<span class="line"><span>└───────────────────────────────────────────────────────────┘</span></span></code></pre>
+<blockquote>
+<p><strong>嵌套不是”包含关系”的口头比喻</strong>——它对应真实的执行栈：Loop 的一次 Act，最终必然落到 Runtime 的某个工具 handler，再落到 Sandbox 的某个隔离环境里。<strong>Sandbox 的边界就是这次 Act 能造成影响的最大范围。</strong></p>
+</blockquote>
+<p><strong>Runtime 类比编程语言的运行时</strong>：JVM 为 Java 提供、V8 为 Node.js 提供——<strong>这门语言「能写出来的东西」和「实际能跑起来的东西」之间的那层</strong>，就是 Runtime。</p>
+<hr>
+<h2 id="二agent-loop-六步多出来的evaluate为什么重要">二、Agent Loop 六步：多出来的”Evaluate”为什么重要</h2>
+<table>
+<thead>
+<tr>
+<th align="left">步</th>
+<th align="left">与 ch03/ch13 五步的对应</th>
+<th align="left">新增/强化点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Perceive 感知</td>
+<td align="left">感知用户消息 + 历史</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">Reason 推理</td>
+<td align="left">决策（调工具 or 回答）</td>
+<td align="left">输入明确为”完整上下文 + System Prompt”</td>
+</tr>
+<tr>
+<td align="left">Plan 规划</td>
+<td align="left">（隐含在决策里）</td>
+<td align="left"><strong>显式化</strong>：把决策展开成工具调用序列</td>
+</tr>
+<tr>
+<td align="left">Act 执行</td>
+<td align="left">行动</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left">Observe 观察</td>
+<td align="left">观察（回填历史）</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><strong>Evaluate 评估</strong></td>
+<td align="left"><strong>无对应</strong></td>
+<td align="left"><strong>新增</strong>：显式判断”完成 or 继续”</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>为什么”评估”值得单列</strong>：五步版里”是否结束”是靠 <code>tool_calls</code> 是否为空<strong>隐式判断</strong>的；六步版把它变成一个<strong>显式的评估步骤</strong>。工程含义很直接——<strong>有了评估步，才挂得上”质量检查”</strong>：输出是否满足需求？是否需要 Reflexion 那一轮反思（见 <a href="/AiAgentGuide/astro/book/kb/19/">19</a>）？是否需要回退重做？<br>
+<strong>没这一步的 Agent，只有”停止”，没有”判断”。</strong></p>
+</blockquote>
+<hr>
+<h2 id="三runtime-五层职责边界速查">三、Runtime 五层：职责边界速查</h2>
+<table>
+<thead>
+<tr>
+<th align="left">层</th>
+<th align="left">职责</th>
+<th align="left">关键组件</th>
+<th align="left">面试常问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>LLM 管理层</strong></td>
+<td align="left">模型路由、Token 管理、重试与降级</td>
+<td align="left">Model Router / Token Counter / Retry Policy</td>
+<td align="left">多模型怎么路由？降级链是什么？</td>
+</tr>
+<tr>
+<td align="left"><strong>工具注册层</strong></td>
+<td align="left">工具定义、参数校验、权限控制、调用日志</td>
+<td align="left">Tool Registry / Validator / Permission Guard</td>
+<td align="left"><code>description</code> 怎么影响选中率？参数校验谁做？</td>
+</tr>
+<tr>
+<td align="left"><strong>记忆管理层</strong></td>
+<td align="left">短期（窗口）/ 长期（向量库）/ 工作记忆</td>
+<td align="left">Context Window / Vector DB / Session Store</td>
+<td align="left">三层记忆怎么协同？</td>
+</tr>
+<tr>
+<td align="left"><strong>执行调度层</strong></td>
+<td align="left">Loop 引擎、并发控制、超时与熔断</td>
+<td align="left">Loop Engine / Concurrency Pool / Circuit Breaker</td>
+<td align="left">怎么防死循环？</td>
+</tr>
+<tr>
+<td align="left"><strong>可观测层</strong></td>
+<td align="left">Tracing、Metrics、Logging、Debug</td>
+<td align="left">OpenTelemetry / Dashboard / Debug UI</td>
+<td align="left">多步调用怎么定位是哪一步坏了？</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>最常考的一个”不包括”</strong>：Runtime <strong>不执行 LLM 推理计算（前向传播）</strong>。推理由模型服务端（OpenAI API / 本地 vLLM）完成，<strong>Runtime 只负责调用 API 并处理响应</strong>。</p>
+</blockquote>
+<p><strong>主流框架对比（了解即可，选型时用）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">框架</th>
+<th align="left">核心思路</th>
+<th align="left">Loop 模式</th>
+<th align="left">记忆管理</th>
+<th align="left">工具生态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>LangChain</strong></td>
+<td align="left">链式组合、模块化</td>
+<td align="left">ReAct + 自定义</td>
+<td align="left">短期/长期/工作记忆</td>
+<td align="left">200+ 内置工具 + MCP</td>
+</tr>
+<tr>
+<td align="left"><strong>AutoGen</strong></td>
+<td align="left">多 Agent 对话协作</td>
+<td align="left">对话式循环</td>
+<td align="left">对话历史压缩</td>
+<td align="left">自定义 + 代码执行</td>
+</tr>
+<tr>
+<td align="left"><strong>CrewAI</strong></td>
+<td align="left">角色扮演、流程编排</td>
+<td align="left">顺序/并行/层级</td>
+<td align="left">短期记忆</td>
+<td align="left">工具定义装饰器</td>
+</tr>
+<tr>
+<td align="left"><strong>OpenAI Agents SDK</strong></td>
+<td align="left">轻量级、Handoff 交接</td>
+<td align="left">单 Agent 循环</td>
+<td align="left">对话历史</td>
+<td align="left">Function Calling</td>
+</tr>
+<tr>
+<td align="left"><strong>Google ADK</strong></td>
+<td align="left">端到端、多模态</td>
+<td align="left">ReAct + 反思</td>
+<td align="left">内置记忆模块</td>
+<td align="left">Google 工具生态</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>原文选型建议：企业级 / 多智能体协作推荐 <strong>Google ADK</strong>（原生多智能体编排 + 内置 Google 工具生态 + 清晰异步工作流）；多 Agent 协作也可考虑 AutoGen / CrewAI；追求轻量选 OpenAI Agents SDK；常规场景 LangChain 生态也能覆盖。</p>
+</blockquote>
+<hr>
+<h2 id="四沙箱隔离技术五级方案怎么选">四、沙箱隔离技术：五级方案怎么选</h2>
+<table>
+<thead>
+<tr>
+<th align="left">级别</th>
+<th align="left">技术</th>
+<th align="left">隔离强度</th>
+<th align="left">启动</th>
+<th align="left">隔离边界</th>
+<th align="left">选它当</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>进程级</strong></td>
+<td align="left"><code>subprocess</code> + <code>ulimit</code>/<code>cgroups</code></td>
+<td align="left">🟡 低</td>
+<td align="left">⚡ 毫秒</td>
+<td align="left">同一内核、同一文件系统</td>
+<td align="left">简单代码执行、快速验证</td>
+</tr>
+<tr>
+<td align="left"><strong>容器级</strong></td>
+<td align="left">Docker / gVisor / Podman</td>
+<td align="left">🟢 中</td>
+<td align="left">⚡ 秒级</td>
+<td align="left"><strong>共享宿主机内核</strong>，隔离在进程/文件系统层</td>
+<td align="left">Web 应用、API 服务、多租户</td>
+</tr>
+<tr>
+<td align="left"><strong>微虚拟机</strong></td>
+<td align="left">Firecracker / Kata Containers</td>
+<td align="left">🔴 高</td>
+<td align="left">⏱ 125ms~秒</td>
+<td align="left"><strong>每个沙箱独立内核</strong></td>
+<td align="left">金融/医疗等高安全场景</td>
+</tr>
+<tr>
+<td align="left"><strong>WebAssembly</strong></td>
+<td align="left">Wasmtime / Wasmer</td>
+<td align="left">🟢 中</td>
+<td align="left">⚡ 毫秒</td>
+<td align="left">字节码级，无系统调用</td>
+<td align="left">浏览器端执行、轻量计算</td>
+</tr>
+<tr>
+<td align="left"><strong>云沙箱</strong></td>
+<td align="left">E2B / Modal / Daytona / CubeSandbox</td>
+<td align="left">🟢 中高</td>
+<td align="left">⚡ 秒级（托管）</td>
+<td align="left">由服务方维护</td>
+<td align="left">不想自建沙箱的开发者</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Docker vs Firecracker（八股 Q3，高频）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">Docker（容器级）</th>
+<th align="left">Firecracker（微虚拟机）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>隔离原理</strong></td>
+<td align="left"><strong>共享宿主机内核</strong>，隔离在进程/文件系统层面</td>
+<td align="left"><strong>每个沙箱运行独立内核</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>逃逸难度</strong></td>
+<td align="left">内核漏洞可逃逸</td>
+<td align="left"><strong>内核级隔离，逃逸难度极高</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>启动速度</strong></td>
+<td align="left">秒级</td>
+<td align="left">约 <strong>125ms</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>资源开销</strong></td>
+<td align="left">小</td>
+<td align="left"><strong>更大</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>选型原则（可直接背）</strong>：金融/医疗等高安全场景选 <strong>Firecracker</strong>；一般 Web 场景 <strong>Docker 够用</strong>；不想自建选 <strong>E2B / Modal 等云沙箱</strong>。</p>
+</blockquote>
+<p><strong>黄金法则：最小权限原则</strong></p>
+<blockquote>
+<p><strong>默认拒绝一切，按需开白。</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th align="left">绝对不能暴露给 Sandbox 的资源</th>
+<th align="left">一旦暴露的后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>宿主机 Docker Socket</strong>（<code>/var/run/docker.sock</code>）</td>
+<td align="left">容器内一条命令就能起特权容器 → <strong>彻底逃逸</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>云厂商元数据 API</strong>（169.254.169.254）</td>
+<td align="left">可读取实例的临时凭证 → 拿到云账号权限</td>
+</tr>
+<tr>
+<td align="left"><strong>内网服务发现端口</strong></td>
+<td align="left">从沙箱横向移动到内网其他服务</td>
+</tr>
+<tr>
+<td align="left"><strong>SSH 私钥目录</strong>（<code>~/.ssh</code>）</td>
+<td align="left">直接拿到其他机器的登录权</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="五工业级沙箱claude-code-的三层纵深防御">五、工业级沙箱：Claude Code 的三层纵深防御</h2>
+<p><strong>为什么必须三层</strong>：单层都有各自绕过路径——静态分析绕不过混淆、权限引擎绕不过 OS 漏洞、OS 隔离挡不住”合法命令的恶意效果”（如 <code>core.fsmonitor</code>）。<strong>纵深 = 每层补另一层的漏。</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>                         ┌──────────────────────┐</span></span>
+<span class="line"><span>                         │   LLM 生成 Bash 命令  │</span></span>
+<span class="line"><span>                         └──────────┬───────────┘</span></span>
+<span class="line"><span>                                    │</span></span>
+<span class="line"><span>                                    ▼</span></span>
+<span class="line"><span>                  ┌─────────────────────────────────┐</span></span>
+<span class="line"><span>                  │      第一层：命令安全检查       │</span></span>
+<span class="line"><span>                  │      23+ 验证器 + AST 解析      │</span></span>
+<span class="line"><span>                  │   检测注入、混淆、危险路径      │</span></span>
+<span class="line"><span>                  └──────────────┬──────────────────┘</span></span>
+<span class="line"><span>                                 │</span></span>
+<span class="line"><span>                    ┌────────────┴────────────┐</span></span>
+<span class="line"><span>                    │                         │</span></span>
+<span class="line"><span>                   通过                    检测到威胁</span></span>
+<span class="line"><span>                    │                         │</span></span>
+<span class="line"><span>                    ▼                         ▼</span></span>
+<span class="line"><span>        ┌───────────────────────────┐    ┌────────────────────┐</span></span>
+<span class="line"><span>        │    第二层：权限决策       │    │ 阻断：返回安全告警 │</span></span>
+<span class="line"><span>        │  shouldUseSandbox()       │    └────────────────────┘</span></span>
+<span class="line"><span>        │  三步决策                 │</span></span>
+<span class="line"><span>        │  auto-allow / regular /   │</span></span>
+<span class="line"><span>        │  disabled                 │</span></span>
+<span class="line"><span>        └─────────────┬─────────────┘</span></span>
+<span class="line"><span>                      │</span></span>
+<span class="line"><span>              ┌───────┴───────────────┐</span></span>
+<span class="line"><span>              │                       │</span></span>
+<span class="line"><span>           进入沙箱                需用户确认</span></span>
+<span class="line"><span>              │                       │</span></span>
+<span class="line"><span>              ▼                       ▼</span></span>
+<span class="line"><span>┌───────────────────────────────┐   ┌──────────────────────┐</span></span>
+<span class="line"><span>│      第三层：OS 沙箱执行      │   │ 降级：要求用户确认   │</span></span>
+<span class="line"><span>│ Seatbelt / Bubblewrap         │   └──────────────────────┘</span></span>
+<span class="line"><span>│ + seccomp                     │</span></span>
+<span class="line"><span>│ 文件系统隔离 + 网络代理       │</span></span>
+<span class="line"><span>└──────────────┬────────────────┘</span></span>
+<span class="line"><span>               │</span></span>
+<span class="line"><span>       ┌───────┴───────────────┐</span></span>
+<span class="line"><span>       │                       │</span></span>
+<span class="line"><span>    执行成功                 违规操作</span></span>
+<span class="line"><span>       │                       │</span></span>
+<span class="line"><span>       ▼                       ▼</span></span>
+<span class="line"><span>┌─────────────────────────┐   ┌──────────────────────────┐</span></span>
+<span class="line"><span>│ 命令在隔离环境中执行    │   │ 拒绝：违规记录到        │</span></span>
+<span class="line"><span>│ 资源受限、网络过滤、    │   │ ViolationStore          │</span></span>
+<span class="line"><span>│ 路径隔离                │   └──────────────────────────┘</span></span>
+<span class="line"><span>└─────────────────────────┘</span></span></code></pre>
+<p><strong>① 第一层：命令安全检查（应用级静态分析）</strong></p>
+<blockquote>
+<p>相当于在门口过安检，<strong>完全在 JS/TS 代码中完成</strong>——23+ 验证器 + AST 解析，检测注入、混淆、危险路径。</p>
+</blockquote>
+<p><strong>② 第二层：权限决策引擎（沙箱入口）</strong></p>
+<p>核心是 <code>shouldUseSandbox()</code> 的三步决策：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Step 1：沙箱是否启用？</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>├─ 否</span></span>
+<span class="line"><span>│   └─→ 降级为 ask 模式（要求用户手动确认）</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>└─ 是</span></span>
+<span class="line"><span>    ↓</span></span>
+<span class="line"><span>Step 2：是否显式禁用沙箱？</span></span>
+<span class="line"><span>│   - dangerouslyDisableSandbox</span></span>
+<span class="line"><span>│   - 受 allowUnsandboxedCommands 限制</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>├─ 是（且允许禁用） └─→ 进入后续执行流程</span></span>
+<span class="line"><span>│</span></span>
+<span class="line"><span>└─ 否</span></span>
+<span class="line"><span>    ↓</span></span>
+<span class="line"><span>Step 3：是否在排除列表？</span></span>
+<span class="line"><span>    - 匹配 excludedCommands</span></span>
+<span class="line"><span>    - 用户便利功能，非安全边界</span></span>
+<span class="line"><span>    - 支持复合命令拆分匹配</span></span>
+<span class="line"><span>    ↓</span></span>
+<span class="line"><span>进入沙箱执行</span></span>
+<span class="line"><span>├─ auto-allow：自动执行</span></span>
+<span class="line"><span>└─ regular：需用户确认</span></span></code></pre>
+<p><strong>三种沙箱模式</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">模式</th>
+<th align="left">行为</th>
+<th align="left">适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>auto-allow</strong></td>
+<td align="left">沙箱内命令自动执行，无需确认</td>
+<td align="left">可信项目、日常开发</td>
+</tr>
+<tr>
+<td align="left"><strong>regular</strong></td>
+<td align="left">每条命令需用户确认后执行</td>
+<td align="left">新项目、敏感环境</td>
+</tr>
+<tr>
+<td align="left"><strong>disabled</strong></td>
+<td align="left">不使用沙箱，所有命令需确认</td>
+<td align="left">沙箱不可用或用户显式关闭</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意 Step 3 那句话：<strong>excludedCommands 是”用户便利功能，非安全边界”</strong>——这句话本身是设计文档里的一句诚实说明。<strong>把便利开关当成安全边界，是很多系统出事的根因。</strong></p>
+</blockquote>
+<p><strong>③ 第三层：OS 沙箱执行（系统级隔离）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">平台</th>
+<th align="left">沙箱技术</th>
+<th align="left">原理</th>
+<th align="left">依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>macOS</strong></td>
+<td align="left">Seatbelt（<code>sandbox-exec</code>）</td>
+<td align="left">内核级沙箱配置文件，限制文件系统访问、网络、系统调用</td>
+<td align="left">系统内置，零安装</td>
+</tr>
+<tr>
+<td align="left"><strong>Linux/WSL2</strong></td>
+<td align="left">Bubblewrap + seccomp</td>
+<td align="left"><code>bwrap</code> 创建挂载命名空间（文件系统隔离），<code>seccomp</code> 过滤系统调用</td>
+<td align="left">需 <code>apt install bubblewrap socat</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Windows</strong></td>
+<td align="left">PowerShell 沙箱包装</td>
+<td align="left"><code>pwsh -NoProfile -NonInteractive -EncodedCommand</code> 预包装</td>
+<td align="left">系统内置</td>
+</tr>
+</tbody>
+</table>
+<p><strong>文件系统三级控制（Bubblewrap 挂载命名空间）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">级别</th>
+<th align="left">参数</th>
+<th align="left">范围</th>
+<th align="left">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>可写</strong></td>
+<td align="left"><code>--bind</code></td>
+<td align="left">Agent 可读写</td>
+<td align="left">项目目录、<code>/tmp</code></td>
+</tr>
+<tr>
+<td align="left"><strong>只读</strong></td>
+<td align="left"><code>--ro-bind</code></td>
+<td align="left">Agent 可读不可写</td>
+<td align="left">系统库、<code>/usr/bin</code></td>
+</tr>
+<tr>
+<td align="left"><strong>屏蔽</strong></td>
+<td align="left"><code>--dev-null</code></td>
+<td align="left">Agent <strong>完全不可见</strong></td>
+<td align="left">敏感路径</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>特别地，Claude Code <strong>禁止写入 <code>settings.json</code> 和 <code>.claude/skills/</code></strong>——<strong>防止 Agent 修改自身配置实现沙箱逃逸</strong>。<br>
+这条和 <a href="/AiAgentGuide/astro/book/kb/17/">17</a> 的模板化正好接上：<strong>模板/Skill 是 Agent 的”行为定义”，允许它改，等于允许它重写自己的约束。</strong></p>
+</blockquote>
+<p><strong>网络隔离：白名单代理，而不是断网</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">通道</th>
+<th align="left">机制</th>
+<th align="left">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>HTTP 代理</strong>（<code>httpProxyPort</code>）</td>
+<td align="left">MITM 代理拦截 HTTP 请求，<strong>只允许 <code>allowedDomains</code></strong></td>
+<td align="left">精确控制 HTTP 出站</td>
+</tr>
+<tr>
+<td align="left"><strong>SOCKS 代理</strong>（<code>socksProxyPort</code>）</td>
+<td align="left">拦截 TCP 连接，<strong>非白名单域名直接拒绝</strong></td>
+<td align="left">覆盖非 HTTP 的 TCP 流量</td>
+</tr>
+<tr>
+<td align="left"><strong>Unix Domain Sockets</strong></td>
+<td align="left">通过 <strong>seccomp 阻断</strong></td>
+<td align="left">防 <code>/var/run/docker.sock</code> 逃逸</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>效果：Agent 可以 <code>npm install</code>（npm registry 在白名单里），但<strong>不能 <code>curl http://evil.com</code></strong>。<br>
+<strong>设计取舍</strong>：断网最安全但会废掉 Agent 的大部分能力；<strong>白名单代理是”可用性 vs 安全”的折中</strong>。</p>
+</blockquote>
+<p><strong>🚨 裸 Git 仓库攻击防护（真实攻击向量，值得单独记）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">环节</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>攻击手法</strong></td>
+<td align="left">攻击者创建一个<strong>裸 Git 仓库</strong>，设置 <code>core.fsmonitor</code> 指向恶意脚本。当 Agent 在该仓库中执行 <code>git status</code> 时，<strong>Git 会自动执行 <code>core.fsmonitor</code> 指定的脚本</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>为什么危险</strong></td>
+<td align="left">它<strong>绕过了沙箱的命令检查</strong>——被检查的是 <code>git status</code>（一个完全无害的命令），恶意行为发生在 Git 内部</td>
+</tr>
+<tr>
+<td align="left"><strong>防御</strong></td>
+<td align="left"><code>scrubBareGitRepoFiles()</code> 在<strong>进入沙箱前</strong>扫描并清除裸 Git 仓库的危险配置文件</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>这一类攻击的通用教训</strong>：<strong>“命令文本安全”不等于”命令行为安全”。</strong> 可信工具（git、npm、make）本身会读配置、跑脚本——所以静态分析必须区分”我能检查的字面”和”工具会执行的副作用”。</p>
+</blockquote>
+<hr>
+<h2 id="六loop-稳定性心跳checkpoint-与熔断">六、Loop 稳定性：心跳、Checkpoint 与熔断</h2>
+<p><strong>心跳检测与空闲超时</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// 空闲超时配置</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> IDLE_TIMEOUT_MS</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 10</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 60</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1000</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#6A737D;--shiki-dark:#6A737D">// 10 分钟</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// Loop 中心跳检测</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> lastActivityTime </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Date.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">now</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> checkHeartbeat</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> idle</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Date.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">now</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> lastActivityTime;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (idle </span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#005CC5;--shiki-dark:#79B8FF"> IDLE_TIMEOUT_MS</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      action: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pause'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      reason: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">`空闲超过 ${</span><span style="color:#005CC5;--shiki-dark:#79B8FF">IDLE_TIMEOUT_MS</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 60000</span><span style="color:#032F62;--shiki-dark:#9ECBFF">} 分钟,自动暂停`</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      canResume: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    };</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { action: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'continue'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> };</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// 用户交互时重置计时器</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> onUserActivity</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  lastActivityTime </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Date.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">now</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<blockquote>
+<p><strong>关键设计：<code>canResume: true</code>。</strong> 停不是”终止”而是”暂停”——否则用户回来发现任务没了，体验比烧点钱更糟。</p>
+</blockquote>
+<p><strong>五种保障机制（与 <a href="/AiAgentGuide/astro/book/kb/19/">19 §四</a> 六件套互补）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">保障机制</th>
+<th align="left">解决的问题</th>
+<th align="left">关键参数</th>
+<th align="left">触发后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>上下文溢出熔断</strong></td>
+<td align="left">Context 无限增长导致 API 报错</td>
+<td align="left"><code>max_context_tokens = 120K</code></td>
+<td align="left">熔断并压缩（呼应 <a href="/AiAgentGuide/astro/book/kb/18/">18</a>）</td>
+</tr>
+<tr>
+<td align="left"><strong>死循环检测</strong></td>
+<td align="left">工具反复失败导致 Loop 卡死</td>
+<td align="left"><code>max_turns = 20</code>，<code>max_tool_errors = 3</code></td>
+<td align="left">终止并返回中间结果</td>
+</tr>
+<tr>
+<td align="left"><strong>压缩降级链</strong></td>
+<td align="left">压缩失败导致历史丢失</td>
+<td align="left">AI → 规则 → 硬截断</td>
+<td align="left">降级到下一档</td>
+</tr>
+<tr>
+<td align="left"><strong>Checkpoint 恢复</strong></td>
+<td align="left">中断后无法继续任务</td>
+<td align="left">状态序列化 + 反序列化</td>
+<td align="left">从断点续跑</td>
+</tr>
+<tr>
+<td align="left"><strong>心跳检测</strong></td>
+<td align="left">用户离开后 Agent 继续烧钱</td>
+<td align="left"><code>idle_timeout = 10min</code></td>
+<td align="left">暂停（可恢复）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Checkpoint 是”长时间任务”的门槛能力</strong>：没有序列化，Agent 只要中断一次，之前所有步都白跑——这是”能演示”和”能交付”的分界线之一。</p>
+</blockquote>
+<p><strong>三者协同（原文的集成代码骨架）</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> SecureAgent</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">    """完整集成：AgentLoop + Runtime（ToolRegistry + Memory） + SandboxExecutor"""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    def</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> __init__</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(self, llm, sandbox: SandboxExecutor):</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.loop </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> AgentLoop(llm, </span><span style="color:#E36209;--shiki-dark:#FFAB70">tools</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[], </span><span style="color:#E36209;--shiki-dark:#FFAB70">memory</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">InMemoryMemory(), </span><span style="color:#E36209;--shiki-dark:#FFAB70">max_turns</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.registry </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ToolRegistry()</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.sandbox </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> sandbox</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">        # 注册工具：代码生成（在 Sandbox 中执行）</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.registry.register(</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            name</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"execute_code"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            description</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"在安全沙箱中执行Python代码"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            parameters</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"code"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: {</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"type"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"string"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"required"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">True</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"description"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Python代码"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}},</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            handler</span><span style="color:#D73A49;--shiki-dark:#F97583">=lambda</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> args: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.sandbox.execute_in_sandbox(</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">                "code_execution"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"execute_code"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, args[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"code"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]),</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            allowed_roles</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"assistant"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        )</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">        # 注册工具：搜索</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.registry.register(</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            name</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"web_search"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            description</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"搜索网页内容"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            parameters</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"query"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: {</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"type"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"string"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"required"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">True</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}},</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            handler</span><span style="color:#D73A49;--shiki-dark:#F97583">=lambda</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> args: search_web(args[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"query"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]),</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            allowed_roles</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"*"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        )</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.loop.tools </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.registry.tools</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(self, user_input: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">str</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) -> </span><span style="color:#005CC5;--shiki-dark:#79B8FF">str</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">        """运行完整的 Agent 系统"""</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.loop.run(user_input)</span></span></code></pre>
+<blockquote>
+<p><strong>这段代码的看点是 <code>handler</code> 和 <code>allowed_roles</code></strong>：</p>
+<ul>
+<li><code>handler=lambda args: self.sandbox.execute_in_sandbox(...)</code> —— <strong>危险工具的执行被强制绑到沙箱</strong>，不是”记得调沙箱”，而是<strong>工具定义里就写了沙箱</strong>。</li>
+<li><code>allowed_roles=["assistant"]</code> vs <code>["*"]</code> —— <strong>同一次注册里就区分了权限粒度</strong>：执行代码只给 assistant，搜索谁都能用。</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="️-易错点">⚠️ 易错点</h2>
+<table>
+<thead>
+<tr>
+<th align="left">常见错误说法</th>
+<th align="left">正解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Runtime 层负责执行 LLM 推理计算</td>
+<td align="left"><strong>不包括</strong>。推理由模型服务端完成，Runtime 只调 API 并处理响应</td>
+</tr>
+<tr>
+<td align="left">Loop / Runtime / Sandbox 是并列的三层</td>
+<td align="left">严格<strong>嵌套</strong>：Sandbox 最外 → Runtime 中间 → Loop 最内</td>
+</tr>
+<tr>
+<td align="left">Agent Loop 就是五步</td>
+<td align="left">六步——多了 <strong>Evaluate 评估</strong>；五步版把”是否结束”隐含在 <code>tool_calls</code> 里，六步把它显式化</td>
+</tr>
+<tr>
+<td align="left">Docker 和 Firecracker 差不多，都是”容器”</td>
+<td align="left">Docker <strong>共享宿主机内核</strong>（可逃逸）；Firecracker <strong>每个沙箱独立内核</strong>（逃逸极难），代价是资源开销更大</td>
+</tr>
+<tr>
+<td align="left">沙箱就是要”断网”</td>
+<td align="left">断网会废掉大部分能力；工业做法是<strong>代理 + 域名白名单</strong>（能 <code>npm install</code>，不能 <code>curl evil.com</code>）</td>
+</tr>
+<tr>
+<td align="left">命令文本安全 = 命令行为安全</td>
+<td align="left"><strong>不等价</strong>。<code>git status</code> 会执行 <code>core.fsmonitor</code> 指向的脚本——这是绕过命令检查的真实路径</td>
+</tr>
+<tr>
+<td align="left"><code>excludedCommands</code> 是安全边界</td>
+<td align="left">原文自己写明：<strong>“用户便利功能，非安全边界”</strong>——把它当安全边界是出事根因</td>
+</tr>
+<tr>
+<td align="left">隔离强度越高越好</td>
+<td align="left">强度与启动速度/资源开销成反比（微虚拟机 125ms~秒级、开销更大）；<strong>按场景选</strong></td>
+</tr>
+<tr>
+<td align="left">记忆分页 / Checkpoint 是可选项</td>
+<td align="left">长时间任务里 Checkpoint 是<strong>门槛能力</strong>——中断即全部白跑</td>
+</tr>
+<tr>
+<td align="left">心跳超时就直接终止任务</td>
+<td align="left">应该是<strong>暂停且可恢复</strong>（<code>canResume: true</code>），否则用户体验比多花点钱更糟</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-面试怎么答口述模板">🎤 面试怎么答（口述模板）</h2>
+<blockquote>
+<p><strong>问：Agent 的 Runtime 是什么？和 Agent Loop 什么关系？</strong><br>
+“我会用三层嵌套来回答：<strong>Sandbox 在最外层，Runtime 在中间，Agent Loop 在最内层</strong>，它们是严格的嵌套关系而不是并列。<br>
+分工是：<strong>Agent Loop 决定”做什么”</strong>——LLM 驱动的感知、推理、规划、执行、观察、评估六步循环；<strong>Runtime 决定”怎么做”</strong>——把逻辑语义转成可执行计算的基础设施；<strong>Sandbox 决定”在哪里做、在什么约束下做”</strong>。<br>
+Runtime 本身是五层架构：LLM 管理层（模型路由、token 管理、重试降级）、工具注册层（定义、参数校验、权限、日志）、记忆管理层（短期/长期/工作）、执行调度层（Loop 引擎、并发、超时熔断）、可观测层（Tracing、Metrics）。<br>
+有一点容易答错：<strong>Runtime 不执行 LLM 推理的前向传播</strong>——推理在模型服务端，Runtime 只负责调 API 和处理响应。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：沙箱方案怎么选？</strong><br>
+“看隔离强度和启动开销的权衡。<strong>进程级</strong>（subprocess + ulimit）毫秒级但隔离弱，只适合简单验证；<strong>容器级</strong>（Docker/gVisor）秒级、隔离中等、开销小，适合 Web 应用和多租户；<strong>微虚拟机</strong>（Firecracker/Kata）每个沙箱跑独立内核，逃逸难度极高，代价是启动 125ms 到秒级、资源开销更大，适合金融医疗这类高安全场景；还有 <strong>WASM</strong>（毫秒级、适合轻量计算）和<strong>云沙箱</strong>（E2B/Modal，不想自建就用托管）。<br>
+核心区别是 <strong>Docker 共享宿主机内核，内核漏洞可以逃逸；Firecracker 每个沙箱独立内核</strong>。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：只用一个沙箱够吗？</strong><br>
+“不够，单层都有绕过路径，工业级是<strong>三层纵深</strong>。第一层是<strong>应用级的命令静态分析</strong>——23 个以上验证器加 AST 解析，查注入、混淆、危险路径。第二层是<strong>权限决策引擎</strong> <code>shouldUseSandbox()</code> 的三步决策：沙箱启没启用、有没有显式禁用、在不在排除列表，最后落到 auto-allow / regular / disabled 三种模式。第三层是 <strong>OS 级隔离</strong>——macOS 用 Seatbelt，Linux 用 Bubblewrap 建挂载命名空间加 seccomp 过滤系统调用，文件系统分三级：<code>--bind</code> 可写、<code>--ro-bind</code> 只读、<code>--dev-null</code> 完全屏蔽。<br>
+还有个必须提的点：<strong>命令文本安全不等于命令行为安全</strong>。有个真实攻击向量是在裸 Git 仓库里设置 <code>core.fsmonitor</code> 指向恶意脚本——Agent 跑 <code>git status</code> 时 Git 会自动执行那个脚本，完全绕过命令检查。防御是在进沙箱前扫描清除裸仓库的危险配置。<br>
+另外网络隔离不是断网，而是 <strong>HTTP/SOCKS 代理加域名白名单</strong>，这样 Agent 能 <code>npm install</code>，但不能 <code>curl evil.com</code>。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：长时间运行的 Agent 要注意什么稳定性问题？</strong><br>
+“五个机制：<strong>上下文溢出熔断</strong>（<code>max_context_tokens</code> 到 120K 就熔断压缩）、<strong>死循环检测</strong>（<code>max_turns=20</code>、连续工具错误 3 次终止）、<strong>压缩降级链</strong>（AI → 规则 → 硬截断）、<strong>Checkpoint 恢复</strong>（状态序列化，中断后从断点续跑）、<strong>心跳检测</strong>（空闲 10 分钟自动暂停）。<br>
+我觉得 <strong>Checkpoint 是”能演示”和”能交付”的分界线</strong>——没有序列化，Agent 中断一次前面全白跑。还有心跳要设计成<strong>暂停且可恢复</strong>，不是直接终止，否则用户回来发现任务没了，体验比多花点钱更糟。”</p>
+</blockquote>
+<hr>
+<h2 id="-关联">🔗 关联</h2>
+<ul>
+<li><strong>前置条目</strong>：<a href="/AiAgentGuide/astro/book/kb/13/">13-Agent-Loop与多轮对话</a>（五步循环，本篇的六步是其加强版）、<a href="/AiAgentGuide/astro/book/kb/19/">19-ReAct循环与推理范式家族</a>（Loop 六件套与稳定性互补）、<a href="/AiAgentGuide/astro/book/kb/12/">12-权限与可逆性分级</a>（权限判定的”可逆性”判据）</li>
+<li><strong>强关联</strong>：<a href="/AiAgentGuide/astro/book/kb/18/">18-上下文工程与消息裁剪</a>（上下文溢出熔断与压缩降级链）、<a href="/AiAgentGuide/astro/book/kb/21/">21-任务分类与多Agent选型</a>（Runtime 工具注册层与 Tool RAG）、<a href="/AiAgentGuide/astro/book/kb/17/">17-Prompt模板化与PromptOps</a>（为什么禁止 Agent 写自己的配置/模板）</li>
+<li><strong>开放题</strong>：<code>O-41</code>（三层嵌套与职责边界）、<code>O-42</code>（Docker vs Firecracker）</li>
+<li><strong>延伸章节</strong>：第 10 章 沙箱与安全、第 21 章 生产级主循环、第 24 章 可观测性</li>
+</ul></article><nav class="pager" aria-label="条目导航"><a href="/AiAgentGuide/astro/book/kb/21/"><span class="dir">← 上一条</span><span class="ttl">21 · 任务分类与多 Agent 选型</span></a><a class="next" href="/AiAgentGuide/astro/book/kb/23/"><span class="dir">下一条 →</span><span class="ttl">23 · Harness 工程：模型之外的整套基础设施</span></a></nav></div></main></div><div class="read-toolbar" role="toolbar" aria-label="阅读工具"><div class="inner"><button class="tool-btn" type="button" data-toc-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>本条目录</button><button class="tool-btn" type="button" data-mark-read data-read-key=""><span class="dot"></span><span data-read-label>标记已读</span></button><button class="tool-btn" type="button" data-font-toggle title="调整正文字号"><span style="font-family: var(--font-serif); font-size: 15px;">Aa</span><span class="badge" data-font-size>16</span></button><button class="tool-btn" type="button" data-focus-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span data-focus-label>专注阅读</span></button></div></div><div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="搜索全书"><div class="search-box"><div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input id="search-input" type="search" placeholder="搜索知识点、题号或关键词…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-hint">输入关键词，搜索 41 个知识点与 90 道开放题</div></div></div></div><script type="application/json" id="book-search-data">{"base":"/AiAgentGuide/astro/book","kb":[{"num":"01","title":"Agent 全景与能力框架","summary":"Agent 与 ChatBot 的差异不在模型，在架构——外挂了工具层 + 记忆层 + 循环控制层。","tags":["Agent基础","面试必问"]},{"num":"02","title":"Token 与上下文经济学","summary":"Token 是计费与容量的最小单位，成本与窗口的几乎所有工程决策都从它推导出来。","tags":["LLM基础","成本优化","面试高频"]},{"num":"03","title":"Transformer 架构与位置编码","summary":"Transformer 抛弃 RNN/CNN 只用 Attention，一次解决\"长距离依赖丢失\"与\"无法并行\"两个致命缺陷。","tags":["底层原理","八股硬骨头"]},{"num":"04","title":"模型训练三阶段","summary":"预训练学知识（占 99%+ 算力）→ SFT 学格式 → RLHF/DPO 学偏好，三段不可互相替代。","tags":["训练流程","SFT","RLHF","DPO"]},{"num":"05","title":"Prompt 工程","summary":"Prompt 三层：System 定\"怎么做\"、User 定\"做什么\"、Context 给背景；System 是安全与一致性的锚。","tags":["Prompt","工程实践"]},{"num":"06","title":"Embedding 与向量检索","summary":"Embedding 把文本映射成高维稠密向量（768~3072 维），是 Agent 外部记忆与知识检索的地基。","tags":["Embedding","RAG","相似度"]},{"num":"07","title":"Function Calling","summary":"LLM 只负责\"决定\"，不负责\"执行\"——它输出结构化调用，真正的执行由你的代码完成，结果再注入回模型。","tags":["工具调用","Agent基石"]},{"num":"08","title":"LLM 选型与 API 范式","summary":"开源 vs 闭源不是能力差距，是成本 / 隐私 / 可控性的权衡；没有最好的模型，只有最适合场景的模型。","tags":["模型选型","API设计"]},{"num":"09","title":"思维框架：从 CoT 到 Reflection","summary":"CoT → ReAct → Plan&Execute → Reflection 是递进叠加，不是互斥选项；框架越匹配越好，不是越复杂越好。","tags":["思维框架","CoT","ReAct","顶层设计"]},{"num":"10","title":"Agent 定义、四模块与三形态光谱","summary":"ChatBot 回答问题，Agent 解决问题——差别在闭环完不完整、自主性在谁手里。","tags":["Agent定义","四模块","闭环","Copilot"]},{"num":"11","title":"运行时链路与意图调度","summary":"一条请求走完 8 步链路，且 Step 5 → Step 2 有回边——所以 Agent 不是直线，是可循环迭代的。","tags":["8步链路","意图识别","任务分类","调度器"]},{"num":"12","title":"操作可逆性与授权范围","summary":"授权的判据不是\"危险等级\"，而是可不可逆——可逆性比安全性更实用。","tags":["权限","安全","工程实践","面试加分"]},{"num":"13","title":"Agent Loop 与多轮对话","summary":"Agent 的核心就是一个 while True 循环：感知 → 决策 → 行动 → 观察 → 循环（ReAct 的简化版）。","tags":["AgentLoop","ReAct","工程实现"]},{"num":"14","title":"工具 Schema 设计与异常处理","summary":"Schema 里最重要的是 description——AI 靠它判断\"要不要调这个工具\"，name 只是标识。","tags":["Schema设计","异常处理","重试","工程健壮性"]},{"num":"15","title":"多工具协作与调用链成本","summary":"调用顺序由 LLM 自行推理、不需要硬编码，代价是出错率 / 延迟 / 成本三升，外加 token 递增。","tags":["多工具","成本","可观测性","token递增"]},{"num":"16","title":"Agent 的边界与混合架构","summary":"理解 Agent 的边界，比理解它的能力更重要——确定性任务不需要决策，而决策才是 Agent 的核心价值。","tags":["架构选型","成本陷阱","面试必问"]},{"num":"17","title":"Prompt 模板化与 PromptOps","summary":"Prompt 从\"一段文字\"变成\"工程产物\"：结构可拆、模板可渲染、版本可管、缓存可算。","tags":["Prompt","工程化","缓存","面试必问"]},{"num":"18","title":"上下文工程与消息裁剪","summary":"提示词工程管单轮\"怎么说\"，上下文工程管每次\"带什么\"；跑到 30 轮以后，后者比前者更重要。","tags":["上下文工程","成本","面试必问"]},{"num":"19","title":"ReAct 循环与推理范式家族","summary":"ReAct 的全部内核就 5 步、50 行代码能跑通；但它有四个结构性局限，后续范式正是逐条打这四个局限。","tags":["ReAct","推理范式","生产化","面试必问"]},{"num":"20","title":"Agent 记忆系统","summary":"记忆的物理载体是向量数据库，但工程难点不在\"存\"，在\"召回什么\"。","tags":["记忆系统","向量数据库","召回治理","面试必问"]},{"num":"21","title":"任务分类与多 Agent 选型","summary":"决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。","tags":["决策中枢","多Agent","任务分类","面试必问"]},{"num":"22","title":"Agent 运行时与安全沙箱","summary":"三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定\"在哪里做 / 怎么做 / 做什么\"。","tags":["运行时","沙箱","安全","面试必问"]},{"num":"23","title":"Harness 工程：模型之外的整套基础设施","summary":"三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。","tags":["Harness","工程化","Hooks","面试必问"]},{"num":"24","title":"RAG：检索增强生成","summary":"RAG 把\"知识\"从参数里搬到上下文里——知识更新不用重训、答案可溯源、幻觉可抑制。","tags":["RAG","检索","GraphRAG","HNSW"]},{"num":"25","title":"LLM-Wiki：知识编译与持久化","summary":"LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。","tags":["LLM-Wiki","知识管理","AGENTS.md","知识图谱"]},{"num":"26","title":"Function Calling 与工具设计","summary":"Function Calling 把「LLM 决定调什么」和「框架负责执行」分开；工程重点是让意图路由到对的工具，并用 JSON Schema + 校验 + 重试把输出约束住。","tags":["FunctionCalling","工具设计","意图分类","StructuredOutput"]},{"num":"27","title":"MCP：工具的标准化接口","summary":"MCP 是 Agent 与工具/数据之间的标准协议（JSON-RPC 2.0，独立 Server 进程），把「工具与框架」从耦合变成解耦——写一次，到处用。","tags":["MCP","JSON-RPC","StreamableHTTP","Gateway"]},{"num":"28","title":"Skills：工具的组合与复用","summary":"Skill 是把工具调用、流程步骤和领域知识打包成一个可复用能力包——Agent 按需加载，用完即卸。","tags":["Skills","原子操作","工作流编排","能力复用"]},{"num":"29","title":"CLI 能力：Agent 操作本地工具","summary":"CLI 能力 = Agent 用自然语言生成 Shell 命令并安全执行（意图理解层 → 命令生成层 → 安全执行层），核心是三件事：NL2Shell 生成、错误自愈、安全沙箱。","tags":["CLI","NL2Shell","错误自愈","SSH"]},{"num":"30","title":"多 Agent 系统架构","summary":"多 Agent 架构的选型本质是在任务确定性与所需灵活性之间权衡——中心化越高越可预测但越死板，去中心化越灵活但越难调试。","tags":["多Agent","Orchestrator","A2A","Handoffs"]},{"num":"31","title":"LangGraph 与状态机","summary":"LangGraph = State（全局状态）+ Node（执行函数）+ Edge（边）+ Conditional Edge（动态路由）+ Checkpoint（自动快照）——用图结构表达 ReAct 循环，换来可控、可观测、可恢复。","tags":["LangGraph","状态机","Checkpoint","HITL"]},{"num":"32","title":"主流 Agent 框架对比","summary":"选框架看的不是\"谁最强\"，而是语言栈 + 部署环境 + 需要什么抽象（图 / 对话 / 角色 / 编排 / 安全护栏）。","tags":["框架选型","AutoGen","CrewAI","GoogleADK"]},{"num":"33","title":"Dify、Coze 与可视化编排","summary":"Dify / Coze 把「Prompt + RAG + 工具 + 工作流 + 发布」做成可视化产品——适合快速原型、非技术团队、内置 LLMOps，不适合深度定制与复杂控制。","tags":["Dify","Coze","n8n","LLMOps"]},{"num":"34","title":"CLI Agent：命令行智能助手","summary":"CLI Agent = 自然语言与 Shell 之间的智能桥梁——用户说人话，Agent 生成并执行命令、格式化返回结果。","tags":["CLIAgent","NL2Shell","命令注入","终端"]},{"num":"35","title":"GUI Agent：浏览器自动化","summary":"GUI Agent 的循环是 截屏 → 视觉理解 → 决策 → 执行 → 结果验证，用 Vision 模型 + 自动化工具去操作没有 API 的界面。","tags":["GUIAgent","ComputerUse","浏览器自动化","CodingAgent"]},{"num":"36","title":"Agent 评估与可观测性","summary":"Agent 评估 = 先定指标与数据集，再开发（EDD）；没有量化评估的\"优化\"都是凭感觉。","tags":["Agent评估","EDD","Ragas","DeepEval"]},{"num":"37","title":"Agent 安全与防护","summary":"Agent 安全的核心命题是「数据永远不能成为指令」+「权限最小化、不可逆操作要人确认」——不是靠模型自律，而是靠结构强制。","tags":["Prompt注入","红队测试","权限控制","数据安全"]},{"num":"38","title":"Agent 部署与运维","summary":"生产级 Agent = API Gateway + 多实例 Agent Service（无状态）+ LLM Proxy + 数据层 + 监控层——再补齐并发/韧性/发布/成本/合规。","tags":["生产部署","可观测性","灰度发布","成本优化"]},{"num":"39","title":"推理框架与模型服务化","summary":"推理框架管五层——模型加载 / Token 处理 / 计算调度（KV Cache、PagedAttention、连续批处理、分布式） / API 服务 / 辅助能力。","tags":["vLLM","PagedAttention","量化","MoE"]},{"num":"40","title":"Jev 决策模型：Agent 的反射神经","summary":"Jev 是 TypeSafe 定义的 System One 决策模型——输入 state + 预定义问题，一次前向（单 Token logits 直判）直接输出带概率的结构化判定（choice / score / noul），不生成文本。","tags":["Jev","SystemOne","RLCD","校准"]},{"num":"41","title":"Agent 技术展望","summary":"Agent 正在从\"独立 App\"变成操作系统的一部分、从单 Agent 走向多 Agent + MCP + Skills 的标准化协作，同时安全治理与评估体系成为硬门槛。","tags":["技术趋势","LoopEngineering","LoRA","QLoRA"]}],"qa":[{"num":"01","id":"O-01","title":"从架构角度说明 Agent 比 ChatBot 多了什么","level":"L3","topic":"Agent 全景与能力框架"},{"num":"01","id":"O-13","title":"一个需求该不该上 Agent？怎么判断？（L4）","level":"L4","topic":"Agent 全景与能力框架"},{"num":"02","id":"O-02","title":"为什么同样一段中文比英文贵？工程上怎么应对？","level":"L3","topic":"Token 与上下文经济学"},{"num":"02","id":"O-03","title":"上下文窗口怎么分配？怎么最大化缓存命中？（★高频 L4）","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-04","title":"上下文窗口满了怎么处理？五种策略怎么选？","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-22","title":"128K 窗口该怎么分配？哪些内容能命中缓存？","level":"L4","topic":"Token 与上下文经济学"},{"num":"03","id":"O-05","title":"为什么要用 Attention 而不是 RNN？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-06","title":"RoPE 怎么工作？为什么长上下文都靠它？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-18","title":"Attention 用 O(n²) 换来了什么？什么时候它反而不如 RNN？","level":"L4","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-19","title":"为什么长上下文模型都选 RoPE？外推到底怎么做？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-21","title":"位置编码到底解决了什么问题？去掉会怎样？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"04","id":"O-07","title":"预训练 / SFT / RLHF 的区别？能互相替代吗？","level":"L3","topic":"模型训练三阶段"},{"num":"04","id":"O-08","title":"DPO 和 PPO 的区别？为什么趋势是 DPO？","level":"L3","topic":"模型训练三阶段"},{"num":"05","id":"O-09","title":"System 和 User Prompt 的区别？怎么防绕过？","level":"L3","topic":"Prompt 工程"},{"num":"05","id":"O-10","title":"CoT 为什么有效？什么时候反而有害？","level":"L3","topic":"Prompt 工程"},{"num":"06","id":"O-11","title":"Embedding 是什么？RAG 为什么不直接塞全文？","level":"L3","topic":"Embedding 与向量检索"},{"num":"06","id":"O-12","title":"余弦 / 欧氏 / 点积怎么选？为什么要先归一化？","level":"L2","topic":"Embedding 与向量检索"},{"num":"07","id":"O-14","title":"\"只决定不执行\"意味着什么？工程后果是什么？","level":"L3","topic":"Function Calling"},{"num":"08","id":"O-15","title":"开源还是闭源？你的选型决策框架是什么？（L4）","level":"L4","topic":"LLM 选型与 API 范式"},{"num":"09","id":"O-16","title":"四种思维框架怎么递进？实际怎么选？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-17","title":"反思模块什么时候触发？不触发会怎样？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-20","title":"给你一个业务场景，你怎么在 CoT / ReAct / ToT / Plan&Execute 之间选？","level":"L4","topic":"思维框架：从 CoT 到 Reflection"},{"num":"11","id":"O-24","title":"意图识别要不要单独拆一个 LLM 子任务？","level":"L4","topic":"运行时链路与意图调度"},{"num":"12","id":"O-25","title":"Agent 怎么安全地执行操作？","level":"L4","topic":"操作可逆性与授权范围"},{"num":"13","id":"O-27","title":"Agent 循环什么时候停？怎么防止死循环？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"13","id":"O-30","title":"为什么用户追问时 Agent 可以不调工具？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"14","id":"O-29","title":"工具调用失败了怎么处理？两个工具一个成功一个超时怎么重试？","level":"L4","topic":"工具 Schema 设计与异常处理"},{"num":"15","id":"O-23","title":"多工具协作说\"不用硬编码\"，到底不用到什么程度？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"15","id":"O-28","title":"什么是 token 递增？Agent 成本该怎么估？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"16","id":"O-26","title":"一个需求该用 Agent 还是传统程序？怎么判断？","level":"L4","topic":"Agent 的边界与混合架构"},{"num":"17","id":"O-31","title":"Prompt 工程分哪三层？各自解决什么问题？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-32","title":"为什么 Agent 系统要用模板引擎写 Prompt，而不是字符串拼接？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-33","title":"工业级 Agent 的 System Prompt 怎么做分区缓存？静态区和动态区怎么划分？","level":"L4","topic":"Prompt 模板化与 PromptOps"},{"num":"18","id":"O-34","title":"上下文工程和提示词工程有什么区别？为什么说前者更重要？","level":"L3","topic":"上下文工程与消息裁剪"},{"num":"18","id":"O-35","title":"Claude Code 的三级压缩链是怎么设计的？为什么要渐进式？","level":"L4","topic":"上下文工程与消息裁剪"},{"num":"19","id":"O-36","title":"ReAct 有哪些局限？后续的范式各自补了什么？","level":"L3","topic":"ReAct 循环与推理范式家族"},{"num":"19","id":"O-37","title":"生产级 Agent 主循环要加哪些稳定性保障？","level":"L4","topic":"ReAct 循环与推理范式家族"},{"num":"20","id":"O-38","title":"Agent 的记忆怎么分类？召回太多会有什么问题？","level":"L4","topic":"Agent 记忆系统"},{"num":"21","id":"O-39","title":"Tool RAG 是什么？它到底解决什么问题？","level":"L3","topic":"任务分类与多 Agent 选型"},{"num":"21","id":"O-40","title":"什么时候该用多 Agent 而不是单 Agent？","level":"L4","topic":"任务分类与多 Agent 选型"},{"num":"22","id":"O-41","title":"Loop / Runtime / Sandbox 三者的关系和职责边界是什么？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"22","id":"O-42","title":"Docker 和 Firecracker 做沙箱有什么区别？你怎么选？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"23","id":"O-43","title":"什么是 Harness Engineering？和 Prompt / Context Engineering 什么关系？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-44","title":"Harness 的六大组件分别解决什么问题？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-45","title":"Hooks 有哪几类？为什么说它是 Harness 的安全网？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-46","title":"让你从零设计一个 Agent 系统，安全与稳定性上你怎么落？","level":"L4","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"24","id":"O-47","title":"向量检索为什么必须配 BM25？混合检索怎么做？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-48","title":"HyDE 是什么？什么时候有效、什么时候会翻车？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-49","title":"线上 RAG 检索不到相关文档，你怎么排查？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-50","title":"RAG 系统怎么评估？指标怎么选？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-51","title":"检索出的内容互相冲突，Agent 该怎么取舍？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-52","title":"新闻、股价这类实时更新的知识，RAG 怎么适配？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-53","title":"GraphRAG 和向量 RAG 有什么区别？什么时候该上 GraphRAG？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-54","title":"HNSW 的原理是什么？为什么不直接线性扫描？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-55","title":"Agentic RAG 和 Deep Research 有什么区别？","level":"L3","topic":"RAG：检索增强生成"},{"num":"25","id":"O-56","title":"LLM-Wiki 是什么？和 RAG 怎么配合？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-57","title":"LLM-Wiki 有哪两种实现形态？AGENTS.md 和 SOUL.md 分别管什么？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-58","title":"两步 CoT Ingest 为什么要拆成两步？知识库怎么保证不腐烂？","level":"L4","topic":"LLM-Wiki：知识编译与持久化"},{"num":"26","id":"O-59","title":"工具调用不稳定、参数老是报错，你怎么系统性保证可靠性？","level":"L4","topic":"Function Calling 与工具设计"},{"num":"26","id":"O-60","title":"工具有上百个，模型怎么选？结构化输出有哪五种约束技巧？","level":"L3","topic":"Function Calling 与工具设计"},{"num":"27","id":"O-61","title":"MCP 和 Function Calling 是什么关系？Streamable HTTP 为什么取代了 SSE？","level":"L4","topic":"MCP：工具的标准化接口"},{"num":"27","id":"O-62","title":"MCP 的协议栈怎么分层？Gateway 解决什么？安全三原则是什么？","level":"L3","topic":"MCP：工具的标准化接口"},{"num":"28","id":"O-63","title":"三层 Skill 体系中，L1 组合层的职责是什么？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"28","id":"O-64","title":"Tools、MCP、Skills 三者怎么分工？为什么说 Agent 是决策者、Skills 是执行者、MCP 是连接者？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"29","id":"O-65","title":"Agent 怎么把自然语言变成一条安全可执行的 Shell 命令？NL2Shell 的准确率怎么提？错误怎么自愈？","level":"L4","topic":"CLI 能力：Agent 操作本地工具"},{"num":"29","id":"O-66","title":"CLI 和 MCP 是什么关系？SSH Agent 远程运维要注意哪五点安全？","level":"L3","topic":"CLI 能力：Agent 操作本地工具"},{"num":"30","id":"O-67","title":"多 Agent 有哪些协作模式和通信机制？工程上要解决哪些挑战？","level":"L4","topic":"多 Agent 系统架构"},{"num":"30","id":"O-68","title":"A2A 和 MCP 什么关系？Handoffs 和编排者模式怎么选？Fork 和 Fresh 子代理呢？","level":"L4","topic":"多 Agent 系统架构"},{"num":"31","id":"O-69","title":"LangGraph 的五个核心概念是什么？它怎么实现 ReAct 循环？Checkpoint 支持什么、不支持什么？","level":"L3","topic":"LangGraph 与状态机"},{"num":"31","id":"O-70","title":"LangGraph 和 LangChain Agent 怎么选？子图有什么用？HITL 三种模式怎么落地？","level":"L4","topic":"LangGraph 与状态机"},{"num":"32","id":"O-71","title":"主流 Agent 框架怎么对比选型？没有\"最强\"的话，选型决策树是什么？","level":"L4","topic":"主流 Agent 框架对比"},{"num":"32","id":"O-72","title":"AutoGen 和 CrewAI 的核心抽象差在哪？ADK 上下文三层是什么？从 AutoGen/CrewAI 迁移到 LangGraph 要做什么？","level":"L3","topic":"主流 Agent 框架对比"},{"num":"33","id":"O-73","title":"什么场景适合用 Dify 而不是代码框架？Dify 的 RAG 管道是怎么搭的？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"33","id":"O-74","title":"Dify、Coze、n8n 三者怎么选？各是什么定位？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"34","id":"O-75","title":"CLI Agent 的四层架构是什么？NL2Shell 的准确率怎么提升？它适合哪些场景？","level":"L3","topic":"CLI Agent：命令行智能助手"},{"num":"34","id":"O-76","title":"命令注入攻击的原理是什么？怎么防？CLI Agent 未来有哪些趋势？","level":"L4","topic":"CLI Agent：命令行智能助手"},{"num":"35","id":"O-77","title":"GUI Agent 的工作流程是什么？有哪些挑战？生产上怎么做错误恢复与成本控制？","level":"L3","topic":"GUI Agent：浏览器自动化"},{"num":"35","id":"O-78","title":"Coding Agent 怎么做代码检索和权限设计？从\"脚本驱动\"到\"模型原生\"的范式跃迁是什么？","level":"L4","topic":"GUI Agent：浏览器自动化"},{"num":"36","id":"O-79","title":"Agent 评估的六个维度、四种方法和核心指标是什么？什么是 EDD？","level":"L4","topic":"Agent 评估与可观测性"},{"num":"36","id":"O-80","title":"Ragas 和 DeepEval 怎么选？评测 Coding Agent 该用什么？生产监控看哪些指标？","level":"L3","topic":"Agent 评估与可观测性"},{"num":"37","id":"O-81","title":"什么是 Prompt 注入？有哪几类？怎么防？","level":"L4","topic":"Agent 安全与防护"},{"num":"37","id":"O-82","title":"企业 RAG 的权限隔离怎么做？红队测试怎么做？资源怎么限制？","level":"L4","topic":"Agent 安全与防护"},{"num":"38","id":"O-83","title":"Demo 能跑 ≠ 生产能用：从 Demo 到生产要补哪六块短板？发布流程怎么设计？","level":"L4","topic":"Agent 部署与运维"},{"num":"38","id":"O-84","title":"生产环境 Agent 要监控哪些层面？灰度有哪些策略？成本怎么压？K8s 配置和普通 Web 有什么不同？","level":"L3","topic":"Agent 部署与运维"},{"num":"39","id":"O-85","title":"PagedAttention 解决了什么问题？vLLM 有哪些核心技术？量化怎么选？多卡怎么分？","level":"L4","topic":"推理框架与模型服务化"},{"num":"39","id":"O-86","title":"MoE 为什么参数大但成本低？投机解码的加速比取决于什么？推理服务监控哪 6 个指标？","level":"L4","topic":"推理框架与模型服务化"},{"num":"40","id":"O-87","title":"Jev 是什么？三种输出类型各用在哪？它为什么快？","level":"L3","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"40","id":"O-88","title":"RLCD 和 RLHF 什么区别？Jev 在 Agent 体系里怎么分工？它的边界在哪？","level":"L4","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"41","id":"O-89","title":"Agent 的五大趋势是什么？Harness 测试有哪三个维度？Loop Engineering 五大要素和 ReAct 什么关系？","level":"L3","topic":"Agent 技术展望"},{"num":"41","id":"O-90","title":"LoRA / QLoRA 怎么选？Agent + Skills + MCP 三大架构是什么？个人怎么建立竞争力？","level":"L4","topic":"Agent 技术展望"}]}</script><script type="module" src="/AiAgentGuide/astro/_astro/BookLayout.astro_astro_type_script_index_0_lang.BeQD2yZY.js"></script></body></html>

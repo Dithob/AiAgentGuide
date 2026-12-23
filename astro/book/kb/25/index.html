@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LLM-Wiki：知识编译与持久化 · AiAgentGuide</title><meta name="description" content="LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。"><meta name="generator" content="Astro v7.5.3"><link rel="icon" type="image/svg+xml" href="/AiAgentGuide/astro/favicon.svg"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aag-book-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+          var f = localStorage.getItem('aag-book-font');
+          if (f) document.documentElement.style.setProperty('--reading-size', f + 'px');
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/AiAgentGuide/astro/_astro/BookLayout.EeF2_OEs.css"></head><body class="has-toolbar" data-base="/AiAgentGuide/astro" data-read-key="kb-25"><div class="progress-bar" id="progress-bar" aria-hidden="true"></div><header class="site-header"><a class="brand" href="/AiAgentGuide/astro/" aria-label="AiAgentGuide 首页"><span class="brand-mark">A<i>i</i></span><span class="brand-text"><b>AiAgentGuide</b><span>AI Agent 知识沉淀</span></span></a><nav class="site-nav" aria-label="主导航"><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/#contents" class="is-active">全书目录</a><a href="/AiAgentGuide/astro/book/qa/">面试题库</a><a href="/AiAgentGuide/3-测验/index.html">测验</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a></nav><div class="header-tools"><button class="search-trigger" type="button" data-search-open aria-label="搜索全书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><span>搜索知识点 / 题号</span><kbd>/</kbd></button><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮/暗主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg></button><button class="icon-btn menu-btn" type="button" data-rail-toggle aria-label="展开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav class="mobile-nav" aria-label="移动端导航"><a href="/AiAgentGuide/astro/">首页 / 全书目录</a><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题</a><a href="/AiAgentGuide/3-测验/index.html">测验工具</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub 仓库 ↗</a></nav></header><div class="shell"><aside class="rail" id="book-rail" aria-label="全书目录"><a class="rail-back" href="/AiAgentGuide/astro/#contents">← 返回目录</a><div class="rail-cap">目录</div><a href="/AiAgentGuide/astro/book/introduction/" data-read-key="intro" class="rail-item"><span class="n">序</span><span class="t">前言 · 怎么读这本书<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第一卷 · 模型与 Agent 基础</div><a href="/AiAgentGuide/astro/book/kb/01/" data-read-key="kb-01" class="rail-item"><span class="n">01</span><span class="t">Agent 全景与能力框架<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/02/" data-read-key="kb-02" class="rail-item"><span class="n">02</span><span class="t">Token 与上下文经济学<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/03/" data-read-key="kb-03" class="rail-item"><span class="n">03</span><span class="t">Transformer 架构与位置编码<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/04/" data-read-key="kb-04" class="rail-item"><span class="n">04</span><span class="t">模型训练三阶段<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/05/" data-read-key="kb-05" class="rail-item"><span class="n">05</span><span class="t">Prompt 工程<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/06/" data-read-key="kb-06" class="rail-item"><span class="n">06</span><span class="t">Embedding 与向量检索<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/07/" data-read-key="kb-07" class="rail-item"><span class="n">07</span><span class="t">Function Calling<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/08/" data-read-key="kb-08" class="rail-item"><span class="n">08</span><span class="t">LLM 选型与 API 范式<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/09/" data-read-key="kb-09" class="rail-item"><span class="n">09</span><span class="t">思维框架：从 CoT 到 Reflection<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第二卷 · Agent 的骨架与工程基石</div><a href="/AiAgentGuide/astro/book/kb/10/" data-read-key="kb-10" class="rail-item"><span class="n">10</span><span class="t">Agent 定义、四模块与三形态光谱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/11/" data-read-key="kb-11" class="rail-item"><span class="n">11</span><span class="t">运行时链路与意图调度<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/12/" data-read-key="kb-12" class="rail-item"><span class="n">12</span><span class="t">操作可逆性与授权范围<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/13/" data-read-key="kb-13" class="rail-item"><span class="n">13</span><span class="t">Agent Loop 与多轮对话<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/14/" data-read-key="kb-14" class="rail-item"><span class="n">14</span><span class="t">工具 Schema 设计与异常处理<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/15/" data-read-key="kb-15" class="rail-item"><span class="n">15</span><span class="t">多工具协作与调用链成本<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/16/" data-read-key="kb-16" class="rail-item"><span class="n">16</span><span class="t">Agent 的边界与混合架构<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第三卷 · 工程化实践</div><a href="/AiAgentGuide/astro/book/kb/17/" data-read-key="kb-17" class="rail-item"><span class="n">17</span><span class="t">Prompt 模板化与 PromptOps<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/18/" data-read-key="kb-18" class="rail-item"><span class="n">18</span><span class="t">上下文工程与消息裁剪<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/19/" data-read-key="kb-19" class="rail-item"><span class="n">19</span><span class="t">ReAct 循环与推理范式家族<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/20/" data-read-key="kb-20" class="rail-item"><span class="n">20</span><span class="t">Agent 记忆系统<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/21/" data-read-key="kb-21" class="rail-item"><span class="n">21</span><span class="t">任务分类与多 Agent 选型<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/22/" data-read-key="kb-22" class="rail-item"><span class="n">22</span><span class="t">Agent 运行时与安全沙箱<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/23/" data-read-key="kb-23" class="rail-item"><span class="n">23</span><span class="t">Harness 工程：模型之外的整套基础设施<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/24/" data-read-key="kb-24" class="rail-item"><span class="n">24</span><span class="t">RAG：检索增强生成<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/25/" data-read-key="kb-25" aria-current="page" class="rail-item is-current"><span class="n">25</span><span class="t">LLM-Wiki：知识编译与持久化<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-part">第四卷 · 生产、评测与前沿</div><a href="/AiAgentGuide/astro/book/kb/26/" data-read-key="kb-26" class="rail-item"><span class="n">26</span><span class="t">Function Calling 与工具设计<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/27/" data-read-key="kb-27" class="rail-item"><span class="n">27</span><span class="t">MCP：工具的标准化接口<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/28/" data-read-key="kb-28" class="rail-item"><span class="n">28</span><span class="t">Skills：工具的组合与复用<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/29/" data-read-key="kb-29" class="rail-item"><span class="n">29</span><span class="t">CLI 能力：Agent 操作本地工具<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/30/" data-read-key="kb-30" class="rail-item"><span class="n">30</span><span class="t">多 Agent 系统架构<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/31/" data-read-key="kb-31" class="rail-item"><span class="n">31</span><span class="t">LangGraph 与状态机<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/32/" data-read-key="kb-32" class="rail-item"><span class="n">32</span><span class="t">主流 Agent 框架对比<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/33/" data-read-key="kb-33" class="rail-item"><span class="n">33</span><span class="t">Dify、Coze 与可视化编排<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/34/" data-read-key="kb-34" class="rail-item"><span class="n">34</span><span class="t">CLI Agent：命令行智能助手<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/35/" data-read-key="kb-35" class="rail-item"><span class="n">35</span><span class="t">GUI Agent：浏览器自动化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/36/" data-read-key="kb-36" class="rail-item"><span class="n">36</span><span class="t">Agent 评估与可观测性<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/37/" data-read-key="kb-37" class="rail-item"><span class="n">37</span><span class="t">Agent 安全与防护<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/38/" data-read-key="kb-38" class="rail-item"><span class="n">38</span><span class="t">Agent 部署与运维<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/39/" data-read-key="kb-39" class="rail-item"><span class="n">39</span><span class="t">推理框架与模型服务化<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/40/" data-read-key="kb-40" class="rail-item"><span class="n">40</span><span class="t">Jev 决策模型：Agent 的反射神经<span class="tick" aria-hidden="true">✓</span></span></a><a href="/AiAgentGuide/astro/book/kb/41/" data-read-key="kb-41" class="rail-item"><span class="n">41</span><span class="t">Agent 技术展望<span class="tick" aria-hidden="true">✓</span></span></a><div class="rail-extra"><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题 <span>90 题</span></a><a href="/AiAgentGuide/astro/#contents">全书目录 <span>41 条</span></a></div></aside><div class="rail-scrim" data-rail-close></div><main class="stage"><div class="page"><div class="crumbs"><div><a href="/AiAgentGuide/astro/#contents">全书目录</a><span class="sep">/</span><span>第 25 条 · 第三卷</span></div><div class="right">约 33 分钟阅读</div></div><div class="kicker"><span class="num">25</span><span class="label">第三卷 · 知识点</span></div><h1 class="page-title">LLM-Wiki：知识编译与持久化</h1><p class="page-sub">LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。</p><div class="page-meta"><span class="chip accent">LLM-Wiki</span><span class="chip accent">知识管理</span><span class="chip accent">AGENTS.md</span><span class="chip accent">知识图谱</span><span class="chip">来源 ch12 §12.1~12.9</span><a class="chip" href="/AiAgentGuide/astro/book/qa/25/" style="text-decoration: none;">配套开放题 →</a></div><div class="toc-box"><button class="toc-head" type="button" aria-label="折叠本条目录"><span>本条内容</span><span class="sign">−</span></button><ol><li><a href="#-30-秒结论">🎯 30 秒结论</a></li><li><a href="#-你的原文记录">📌 你的原文记录</a></li><li><a href="#一为什么需要-llm-wikirag-补不上的那块">一、为什么需要 LLM-Wiki：RAG 补不上的那块</a></li><li><a href="#二三层架构与三个操作">二、三层架构与三个操作</a></li><li><a href="#三两种实现形态怎么选">三、两种实现形态：怎么选</a></li><li><a href="#四agentsmd-与-soulmd一个管规则一个管人格">四、AGENTS.md 与 SOUL.md：一个管规则，一个管人格</a></li><li><a href="#五四信号关联度--多阶段检索管线">五、四信号关联度 + 多阶段检索管线</a></li><li class="d3"><a href="#四信号关联度模型">四信号关联度模型</a></li><li class="d3"><a href="#多阶段检索管线">多阶段检索管线</a></li><li class="d3"><a href="#两步-cot-ingest为什么要拆">两步 CoT Ingest：为什么要拆</a></li><li><a href="#六lint-与隐私边界">六、Lint 与隐私边界</a></li><li><a href="#️-易错点">⚠️ 易错点</a></li><li><a href="#-面试怎么答口述模板">🎤 面试怎么答（口述模板）</a></li><li><a href="#-关联">🔗 关联</a></li></ol></div><article class="prose"><blockquote>
+<p><strong>来源</strong>：ch12 §12.1~12.9　|　<strong>整理</strong>：2026-09-18　|　<strong>最后核对</strong>：2026-09-18<br>
+<strong>标签</strong>：#LLM-Wiki #知识管理 #AGENTS.md #知识图谱 #面试加分　|　<strong>关联</strong>：24（RAG）、23（Harness 组件③）、17（PromptOps）、20（记忆系统）<br>
+<strong>定位</strong>：<a href="/AiAgentGuide/astro/book/kb/24/">24</a> 解决”<strong>量大但需要筛选</strong>”的知识，本篇解决”<strong>规则少但重要</strong>”的知识——<strong>知识只编译一次、持续维护，而不是每次查询重新推导</strong>。</p>
+</blockquote>
+<div class="tldr">
+<div class="tldr-kicker">⚡ TL;DR · 先看这三行，下面正文是参考资料</div>
+<ul>
+<li><strong>一句话</strong>：LLM-Wiki 用<strong>文件系统代替向量检索</strong>、用<strong>自然语言代替微调</strong>——知识编译一次并持续维护，而不是每次查询重新推导。</li>
+<li><strong>三要点</strong>：①三层架构 <code>Raw Sources</code>（不可变）→ <code>Wiki</code>（互相链接的知识页）→ <code>Schema</code>（元知识），三个操作 <strong>Ingest / Query / Lint</strong>；②<strong>和 RAG 互补不互斥</strong>：LLM-Wiki 管”规则少但重要”，RAG 管”量大但需要筛选”；③<strong>AGENTS.md 是项目的宪法</strong>（身份/规则/红线/环境/流程），<strong>SOUL.md 是人格</strong>（语气与风格）。</li>
+<li><strong>追问</strong>：两步 CoT Ingest 为什么要拆成两步？知识库怎么保证不腐烂？（→ <a href="/AiAgentGuide/astro/book/qa/25/">O-58</a>）</li>
+</ul>
+</div>
+<hr>
+<h2 id="-30-秒结论">🎯 30 秒结论</h2>
+<ol>
+<li><strong>LLM-Wiki 的一句话定义</strong>：用<strong>文件系统代替向量检索</strong>，用<strong>自然语言代替微调</strong>——知识被编译一次并持续维护，而不是每次查询重新推导。</li>
+<li><strong>三层架构</strong>：<code>Raw Sources</code>（原始资料，不可变）→ <code>Wiki</code>（LLM 提取整理、互相链接的知识页）→ <code>Schema</code>（结构规则，元知识）。</li>
+<li><strong>三个操作</strong>驱动整个系统：<strong>Ingest（消化）/ Query（查询）/ Lint（检查）</strong>。</li>
+<li><strong>和 RAG 的关系是互补不是互斥</strong>：<strong>LLM-Wiki 适合”规则少但重要”，RAG 适合”量大但需要筛选”</strong>。工程上通常组合：AGENTS.md 放核心规则 + RAG 放海量文档 + LLM-Wiki 放整理过的知识体系。</li>
+<li><strong>两种实现形态</strong>：<strong>Agent 内嵌式</strong>（Markdown/Skill，轻量、人机共读、易迁移）vs <strong>独立知识系统</strong>（UI + 索引 + API/MCP，多数据源、可视化、多 Agent 共享）。区别不在”Skill 还是桌面应用”，而在<strong>知识是 Agent 的一部分还是独立基础设施</strong>。</li>
+<li><strong>AGENTS.md 是项目的”宪法”</strong>（身份/规则/红线/工具偏好/环境/流程），<strong>SOUL.md 是人格</strong>（语气与风格，通常 System Prompt 第一段，可被 prompt cache 缓存）。</li>
+<li><strong>四信号关联度</strong>：直接链接 ×3.0、来源重叠 ×4.0、Adamic-Adar ×1.5、类型亲和 ×1.0。</li>
+<li><strong>多阶段检索管线</strong>：分词 → 向量语义（可选）→ 图谱扩展（2 跳衰减）→ <strong>预算控制</strong>（Wiki 60% / 历史 20% / 索引 5% / 系统提示 15%）→ 上下文组装（编号引用 [1][2]）。</li>
+<li><strong>两步 CoT Ingest</strong>：先分析出结构化 JSON，再生成 Wiki 文件——<strong>分析与生成是不同认知任务，分开后各自质量更高</strong>。</li>
+<li><strong>Lint 是知识库的体检</strong>：孤立页面、断链、索引一致性、AI 级矛盾检测、置信度标注（EXTRACTED/INFERRED/AMBIGUOUS/UNVERIFIED）。</li>
+</ol>
+<hr>
+<h2 id="-你的原文记录">📌 你的原文记录</h2>
+<blockquote>
+<p>来源：<code>0-记录区/ch12-LLM-Wiki：知识编译与持久化.md</code>。<strong>保真收录，不改写。</strong></p>
+</blockquote>
+<p><strong>① 起源与一句话定义（原文）</strong></p>
+<blockquote>
+<p>LLM-Wiki 最初由 Andrej Karpathy 在其 <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">llm-wiki gist</a> 中提出，核心理念是：<strong>用文件系统代替向量检索，用自然语言代替微调，让知识被编译一次、持续维护</strong>。传统 RAG 每次查询都从头检索和回答，而 LLM-Wiki 让 LLM 增量构建并维护一个持久化的知识库——知识只编译一次并持续更新，而非每次查询都重新推导。</p>
+<p><strong>一句话定义</strong>：LLM-Wiki = 存放在项目目录中的 Markdown 文件体系，Agent 启动时自动读取并注入 System Prompt，让 Agent 无需微调就能”知道”项目的一切。延伸到广义实现，LLM-Wiki 也是一种让 AI 持续构建和维护个人知识库的方法论。</p>
+</blockquote>
+<p><strong>② 三层架构（原文）</strong></p>
+<blockquote>
+<p><strong>Raw Sources（原始资料层）</strong>：用户提供的文档、链接、笔记，存放在 <code>raw/</code> 目录，不可变。这是知识的”源头”。<br>
+<strong>Wiki（知识页面层）</strong>：LLM 从原始资料中提取、整理、互相链接的知识页面。包含实体页、主题页、资料摘要页。每次有新素材加入，Wiki 增量更新而非重建。<br>
+<strong>Schema（规则层）</strong>：定义 Wiki 的结构规则、页面类型、分类方式。Schema 是”元知识”——关于知识本身的知识。</p>
+<p>三个核心操作：**Ingest（消化）**新素材进入，LLM 分析并生成 Wiki 页面；**Query（查询）**基于已有 Wiki 内容回答问题，而非重新阅读原始文件；**Lint（检查）**定期检查 Wiki 健康度——孤立页面、断链、矛盾信息。</p>
+</blockquote>
+<p><strong>③ 与 RAG 的边界（原文）</strong></p>
+<blockquote>
+<p><strong>LLM-Wiki 适合”规则少但重要”的知识，RAG 适合”量大但需要筛选”的知识</strong>。两者互补，不互斥。在实际工程中，Agent 项目通常组合使用：AGENTS.md 放核心规则，RAG 放海量文档，LLM-Wiki 知识库管理系统放整理过的知识体系。</p>
+</blockquote>
+<p><strong>④ 两种形态对比（原文）</strong></p>
+<blockquote>
+<p>形态一 <strong>Agent 内嵌式</strong>：轻量（只要 Markdown 和目录结构）、Agent 原生（与代码同处一个工作空间）、易于迁移（与模型解耦）、人机共读（可用 Obsidian 管理）。知识库是 <strong>Agent 工作环境的一部分</strong>。<br>
+形态二 <strong>独立知识系统</strong>：知识服务独立化（自建解析/索引/检索）、多数据源（PDF/DOCX/PPTX/网页）、可视化管理（知识树、全文搜索、关系图谱）、Agent 解耦（多 Agent 通过 API/MCP 共享同一套知识库）。<br>
+真正的区别：<strong>Knowledge = Agent 的一部分</strong> vs <strong>Knowledge = 独立基础设施</strong>。前者强调<strong>让 Agent 自己拥有知识</strong>，后者强调<strong>把知识能力建设成 Agent 可以调用的服务</strong>。</p>
+</blockquote>
+<p><strong>⑤ AGENTS.md 核心内容（原文）</strong></p>
+<blockquote>
+<p><strong>项目身份</strong>：这是什么项目、用什么语言/框架<br>
+<strong>行为规则</strong>：代码风格、提交规范、测试要求<br>
+<strong>安全红线</strong>：不能删除的数据、不能修改的配置<br>
+<strong>工具偏好</strong>：用 <code>pnpm</code> 不用 <code>npm</code>，用 <code>trash</code> 不用 <code>rm</code><br>
+<strong>环境信息</strong>：Node 版本、Python 版本、数据库类型<br>
+<strong>工作流程</strong>：先跑测试再提交、先建分支再开发</p>
+</blockquote>
+<p><strong>⑥ SOUL.md 示例（原文）</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold"># SOUL.md</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">你是一个务实、高效的工程助手。</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## 语气</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 直接给方案，不废话</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 用代码说话，不用文字描述代码</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 犯了错就认，不找借口</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## 风格</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 先问"要解决什么问题"，再给方案</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 涉及破坏性操作必须确认</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> 不确定的事情说"不确定"，不编造</span></span></code></pre>
+<blockquote>
+<p>SOUL.md 在 Agent 框架中通常作为 System Prompt 的第一段注入，影响 Agent 的所有后续交互。Claude Code 的 System Prompt 分区设计中，SOUL.md 对应静态全局段——内容固定，可被 prompt cache 缓存。</p>
+</blockquote>
+<p><strong>⑦ 标准目录结构（原文）</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>my-wiki/</span></span>
+<span class="line"><span>├── purpose.md        # 研究方向：目标、关键问题、研究范围</span></span>
+<span class="line"><span>├── schema.md         # Wiki 结构规则：页面类型、分类方式</span></span>
+<span class="line"><span>├── index.md          # 内容目录（LLM 导航入口）</span></span>
+<span class="line"><span>├── log.md            # 操作历史（可解析的时序记录）</span></span>
+<span class="line"><span>├── overview.md       # 全局概要（每次 ingest 后自动更新）</span></span>
+<span class="line"><span>├── raw/              # 原始素材（不可变）</span></span>
+<span class="line"><span>│   ├── articles/ ├── tweets/ ├── wechat/ ├── pdfs/ ├── notes/ └── assets/</span></span>
+<span class="line"><span>├── wiki/             # AI 生成的知识库</span></span>
+<span class="line"><span>│   ├── entities/  ├── topics/  ├── sources/</span></span>
+<span class="line"><span>│   ├── comparisons/ ├── synthesis/ └── queries/</span></span>
+<span class="line"><span>├── .wiki-schema.md   # 配置文件</span></span>
+<span class="line"><span>└── .wiki-cache.json  # SHA256 去重缓存</span></span></code></pre>
+<p><strong>⑧ 四信号关联度模型（原文表）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">信号</th>
+<th align="left">权重</th>
+<th align="left">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>直接链接</strong></td>
+<td align="left">×3.0</td>
+<td align="left">通过 <code>[[wikilinks]]</code> 链接的页面</td>
+</tr>
+<tr>
+<td align="left"><strong>来源重叠</strong></td>
+<td align="left">×4.0</td>
+<td align="left">共享同一原始资料的页面（通过 frontmatter <code>sources[]</code>）</td>
+</tr>
+<tr>
+<td align="left"><strong>Adamic-Adar</strong></td>
+<td align="left">×1.5</td>
+<td align="left">共享共同邻居的页面（按邻居度数加权）</td>
+</tr>
+<tr>
+<td align="left"><strong>类型亲和</strong></td>
+<td align="left">×1.0</td>
+<td align="left">相同页面类型的加分（实体↔实体，概念↔概念）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑨ 多阶段检索管线（原文）</strong></p>
+<blockquote>
+<p><strong>阶段 1 分词搜索</strong>：英文分词 + 停用词过滤；中文 <strong>CJK 二元组</strong>分词；标题匹配加分（+10）；同时搜索 <code>wiki/</code> 和 <code>raw/sources/</code><br>
+<strong>阶段 1.5 向量语义搜索（可选）</strong>：任意 OpenAI 兼容 <code>/v1/embeddings</code> 端点；存 <strong>LanceDB</strong> 做 ANN；余弦相似度发现无关键词重叠的语义相关页<br>
+<strong>阶段 2 图谱扩展</strong>：搜索结果作种子；四信号关联度发现相关页；<strong>2 跳遍历带衰减</strong><br>
+<strong>阶段 3 预算控制</strong>：上下文窗口 4K→1M 可配；比例 <strong>60% Wiki / 20% 聊天历史 / 5% 索引 / 15% 系统提示</strong>；按”搜索分 + 图谱关联度”综合排序<br>
+<strong>阶段 4 上下文组装</strong>：编号页面附<strong>完整内容</strong>（非仅摘要）；系统提示含 purpose.md、语言规则、引用格式、index.md；LLM 按编号引用 [1][2]</p>
+</blockquote>
+<p><strong>⑩ Lint 与隐私边界（原文）</strong></p>
+<blockquote>
+<p><strong>Lint</strong>：孤立页面（无双向链接）· 断链（指向不存在页面的 <code>[[wikilink]]</code>）· 索引一致性（index.md 与实际文件是否匹配）· <strong>AI 级矛盾检测</strong>（不同页面间的事实矛盾）· 置信度标注（EXTRACTED / INFERRED / AMBIGUOUS / UNVERIFIED）<br>
+<strong>隐私边界</strong>：知识库文件和离线图谱输出<strong>始终留在本地机器</strong>；请求 Agent 回答/摄入时，prompts、选中引用、检索片段、工具输出和生成产物<strong>可能发送到模型提供商</strong>；<strong>API 密钥不存储在 llm-wiki 自身配置中</strong>；本地工作台访问需同时通过来源检查和启动凭据检查。</p>
+</blockquote>
+<p><strong>⑪ 八股 Q4（原文）</strong></p>
+<blockquote>
+<p><strong>两步思维链摄入</strong>：Karpathy 原始设计是单步摄入——LLM 同时阅读和写入。工业级实现拆两步：Step 1（分析）LLM 阅读素材输出结构化分析 JSON（关键实体、核心论点、与现有 Wiki 的关联、矛盾、结构建议）；Step 2（生成）LLM 基于分析结果生成 Wiki 文件。好处：① 分析和生成是不同认知任务，分离后各自质量更高；② 分析结果可被缓存和审查；③ 支持长内容的链式思考。工程上还配合 <strong>SHA256 增量缓存和持久化队列</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="一为什么需要-llm-wikirag-补不上的那块">一、为什么需要 LLM-Wiki：RAG 补不上的那块</h2>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">RAG</th>
+<th align="left">LLM-Wiki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>适配知识</strong></td>
+<td align="left"><strong>量大但需要筛选</strong></td>
+<td align="left"><strong>规则少但重要</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>知识形态</strong></td>
+<td align="left">海量文档 → 切块 → 向量</td>
+<td align="left">少量高价值知识 → 编译成结构化页面</td>
+</tr>
+<tr>
+<td align="left"><strong>每次查询</strong></td>
+<td align="left">重新检索 + 重新推导</td>
+<td align="left">读已编译好的页面（<strong>编译一次，持续维护</strong>）</td>
+</tr>
+<tr>
+<td align="left"><strong>强项</strong></td>
+<td align="left">覆盖广、能处理海量资料</td>
+<td align="left"><strong>稳定、可审计、人机共读、可增量维护</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>弱项</strong></td>
+<td align="left">检索不准就全错；同一问题答案可能漂移</td>
+<td align="left">规模受限，不适合海量原始资料</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>关键差别的一句话</strong>：RAG 是”<strong>每次都从原料现场加工</strong>”，LLM-Wiki 是”<strong>加工一次存进仓库，之后取用并持续盘点</strong>”。<br>
+<strong>为什么”规则少但重要”的那部分不能靠 RAG</strong>：项目约定、安全红线、工具偏好这类内容，<strong>每次检索都可能漏、或召回顺序一变答案就变</strong>。它们需要的是<strong>稳定注入</strong>，不是相似度排序——所以它们进 AGENTS.md / Wiki 页，不进向量库。</p>
+</blockquote>
+<hr>
+<h2 id="二三层架构与三个操作">二、三层架构与三个操作</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>raw/  （原始资料 · 不可变 —— 知识的源头）</span></span>
+<span class="line"><span>   │  Ingest：LLM 分析 + 生成</span></span>
+<span class="line"><span>   ▼</span></span>
+<span class="line"><span>wiki/ （实体页 · 主题页 · 资料摘要页 · 对比页 · 综合分析页）</span></span>
+<span class="line"><span>   │  Query：基于已有页面回答，不重读原始文件</span></span>
+<span class="line"><span>   ▼</span></span>
+<span class="line"><span> 答案（带 [[wikilink]] 与来源引用）</span></span>
+<span class="line"><span>   ▲</span></span>
+<span class="line"><span>   └── Lint：孤立页 / 断链 / 索引一致性 / 矛盾检测 / 置信度标注</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>schema.md + purpose.md 贯穿全程：前者定结构，后者定方向</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th align="left">层 / 操作</th>
+<th align="left">关键点</th>
+<th align="left">容易忽略的设计理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Raw Sources</strong></td>
+<td align="left"><code>raw/</code> <strong>不可变</strong></td>
+<td align="left">保留可追溯的证据链——Wiki 错了能回到源头重编</td>
+</tr>
+<tr>
+<td align="left"><strong>Wiki</strong></td>
+<td align="left"><strong>增量更新而非重建</strong></td>
+<td align="left">重建会丢失人工修订，也会让成本随资料量线性爆炸</td>
+</tr>
+<tr>
+<td align="left"><strong>Schema</strong></td>
+<td align="left">页面类型与分类方式</td>
+<td align="left">“元知识”——<strong>没有它，LLM 每次生成的页面结构都不一样，无法互相链接</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Ingest</strong></td>
+<td align="left">新素材 → 分析 → 生成页面</td>
+<td align="left">两步法（见 §五）</td>
+</tr>
+<tr>
+<td align="left"><strong>Query</strong></td>
+<td align="left">基于 Wiki 回答，<strong>不重读原始文件</strong></td>
+<td align="left">这正是”编译”的收益：查询成本与资料总量解耦</td>
+</tr>
+<tr>
+<td align="left"><strong>Lint</strong></td>
+<td align="left">五项健康检查</td>
+<td align="left"><strong>知识库不体检就会腐烂</strong>——和代码不 lint 一样</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="三两种实现形态怎么选">三、两种实现形态：怎么选</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>                LLM-Wiki</span></span>
+<span class="line"><span>                    │</span></span>
+<span class="line"><span>          ┌─────────┴─────────┐</span></span>
+<span class="line"><span>          ▼                   ▼</span></span>
+<span class="line"><span>     Agent 内嵌式          独立知识系统</span></span>
+<span class="line"><span>          │                   │</span></span>
+<span class="line"><span>   Knowledge =            Knowledge =</span></span>
+<span class="line"><span>   Agent 的一部分          独立基础设施</span></span>
+<span class="line"><span>          │                   │</span></span>
+<span class="line"><span>   Markdown / Skill       UI + Index + API/MCP</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">Agent 内嵌式</th>
+<th align="left">独立知识系统</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>形态</strong></td>
+<td align="left">项目里的 Markdown / Skill / 规则文件</td>
+<td align="left">独立应用（解析 + 索引 + 检索 + UI + API）</td>
+</tr>
+<tr>
+<td align="left"><strong>轻量性</strong></td>
+<td align="left">✅ 只要文件和目录，无后端</td>
+<td align="left">❌ 要装应用、要维护索引</td>
+</tr>
+<tr>
+<td align="left"><strong>数据源</strong></td>
+<td align="left">主要是 Markdown</td>
+<td align="left">✅ PDF / DOCX / PPTX / 网页等多源</td>
+</tr>
+<tr>
+<td align="left"><strong>人机共读</strong></td>
+<td align="left">✅ Obsidian 直接打开</td>
+<td align="left">✅ 知识树 / 全文搜索 / 关系图谱 / 预览</td>
+</tr>
+<tr>
+<td align="left"><strong>多 Agent 共享</strong></td>
+<td align="left">靠文件复制或软链</td>
+<td align="left">✅ 多 Agent 经 API / MCP 共享同一套</td>
+</tr>
+<tr>
+<td align="left"><strong>迁移性</strong></td>
+<td align="left">✅ 与模型、平台解耦</td>
+<td align="left">取决于应用</td>
+</tr>
+<tr>
+<td align="left"><strong>适合</strong></td>
+<td align="left"><strong>个人 / 单项目的知识内嵌</strong></td>
+<td align="left"><strong>规模更大的个人知识库或团队知识系统</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>面试要点</strong>：别把区别说成”Skill 和桌面应用的区别”——<strong>本质是”知识是 Agent 的一部分”还是”知识是 Agent 可调用的服务”</strong>。前者让 Agent 自己拥有知识，后者把知识能力做成基础设施。</p>
+</blockquote>
+<hr>
+<h2 id="四agentsmd-与-soulmd一个管规则一个管人格">四、AGENTS.md 与 SOUL.md：一个管规则，一个管人格</h2>
+<table>
+<thead>
+<tr>
+<th align="left">文件</th>
+<th align="left">管什么</th>
+<th align="left">内容</th>
+<th align="left">工程细节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>AGENTS.md</strong></td>
+<td align="left"><strong>项目”宪法”</strong>（硬规则）</td>
+<td align="left">项目身份 · 行为规则 · <strong>安全红线</strong> · 工具偏好 · 环境信息 · 工作流程</td>
+<td align="left">通常放项目根目录，Agent 启动时读取注入</td>
+</tr>
+<tr>
+<td align="left"><strong>SOUL.md</strong></td>
+<td align="left"><strong>人格</strong>（软风格）</td>
+<td align="left">语气 · 风格 · 交互准则（如”涉及破坏性操作必须确认""不确定的事情说不确定”）</td>
+<td align="left">System Prompt <strong>第一段</strong>；对应 Claude Code 分区里的<strong>静态全局段</strong> → 内容固定 → <strong>可被 prompt cache 缓存</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>为什么 SOUL.md 要单独拆出来、并放在 System Prompt 最前面</strong>（呼应 <a href="/AiAgentGuide/astro/book/kb/17/">17</a>）：<strong>prompt cache 只对前缀生效</strong>，把最稳定的人格段放在最前，后面变化的部分才不会让整段缓存失效。<br>
+<strong>AGENTS.md 里的”安全红线”要单列</strong>：它和 <a href="/AiAgentGuide/astro/book/kb/23/">23</a> 的 approval-hook 是<strong>互补的两道</strong>——AGENTS.md 让 Agent <strong>不想</strong>做，Hooks 让它 <strong>做不了</strong>。</p>
+</blockquote>
+<p><strong>标准目录里几个容易被问到的文件</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">文件</th>
+<th align="left">作用</th>
+<th align="left">为什么需要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>purpose.md</strong></td>
+<td align="left">目标、关键问题、研究范围、演进中的论点</td>
+<td align="left">Karpathy 原始设计有 Schema 却没有”<strong>为什么存在</strong>”；purpose 是<strong>方向意图</strong>，schema 是<strong>结构规则</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>index.md</strong></td>
+<td align="left">内容目录 + <strong>LLM 导航入口</strong></td>
+<td align="left">LLM 先读 index 才知道有哪些页面、该读哪些——<strong>相当于知识库的”目录页缓存”</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>log.md</strong></td>
+<td align="left">时序操作记录（可解析）</td>
+<td align="left">审计与回溯：每次 ingest/query/lint 都有据可查</td>
+</tr>
+<tr>
+<td align="left"><strong>overview.md</strong></td>
+<td align="left">全局概要</td>
+<td align="left"><strong>每次 ingest 后自动重生成</strong>，反映最新状态</td>
+</tr>
+<tr>
+<td align="left"><code>.wiki-cache.json</code></td>
+<td align="left"><strong>SHA256 去重缓存</strong></td>
+<td align="left">同一素材不重复 ingest，省 Token</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="五四信号关联度--多阶段检索管线">五、四信号关联度 + 多阶段检索管线</h2>
+<h3 id="四信号关联度模型">四信号关联度模型</h3>
+<table>
+<thead>
+<tr>
+<th align="left">信号</th>
+<th align="left">权重</th>
+<th align="left">直觉解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>来源重叠</strong></td>
+<td align="left"><strong>×4.0</strong></td>
+<td align="left">出自同一篇原始资料 → 最强关联（同一份证据）</td>
+</tr>
+<tr>
+<td align="left"><strong>直接链接</strong></td>
+<td align="left">×3.0</td>
+<td align="left">作者/LLM 显式写的 <code>[[wikilink]]</code> → 显式关联</td>
+</tr>
+<tr>
+<td align="left"><strong>Adamic-Adar</strong></td>
+<td align="left">×1.5</td>
+<td align="left">共享共同邻居，<strong>按邻居度数加权</strong>（共同邻居越”稀有”越可信）</td>
+</tr>
+<tr>
+<td align="left"><strong>类型亲和</strong></td>
+<td align="left">×1.0</td>
+<td align="left">实体↔实体、概念↔概念加分（弱信号，只做微调）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>权重顺序值得记</strong>：<strong>来源重叠 > 直接链接 > 共同邻居 > 类型亲和</strong>。理由是”出自同一份资料”是<strong>客观证据</strong>，而链接是<strong>主观判断</strong>——客观证据权重更高。</p>
+</blockquote>
+<h3 id="多阶段检索管线">多阶段检索管线</h3>
+<table>
+<thead>
+<tr>
+<th align="left">阶段</th>
+<th align="left">做什么</th>
+<th align="left">关键设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>1 分词搜索</strong></td>
+<td align="left">英文分词 + 停用词；中文 <strong>CJK 二元组</strong>；标题匹配 <strong>+10</strong></td>
+<td align="left">中文不做二元组分词就会漏召回（中文无空格）</td>
+</tr>
+<tr>
+<td align="left"><strong>1.5 向量语义（可选）</strong></td>
+<td align="left">OpenAI 兼容 <code>/v1/embeddings</code> + <strong>LanceDB</strong> ANN</td>
+<td align="left">补”<strong>没有关键词重叠但语义相关</strong>”的页面</td>
+</tr>
+<tr>
+<td align="left"><strong>2 图谱扩展</strong></td>
+<td align="left">以搜索结果为种子，四信号关联度 + <strong>2 跳带衰减</strong></td>
+<td align="left">衰减是为了<strong>不让弱关联无限扩散</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>3 预算控制</strong></td>
+<td align="left">Wiki <strong>60%</strong> / 聊天历史 <strong>20%</strong> / 索引 <strong>5%</strong> / 系统提示 <strong>15%</strong></td>
+<td align="left">呼应 <a href="/AiAgentGuide/astro/book/kb/18/">18</a>——<strong>上下文是预算，不是容器</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>4 上下文组装</strong></td>
+<td align="left">编号页面附<strong>完整内容</strong>；要求按 [1][2] 引用</td>
+<td align="left">附全文而非摘要，是为了<strong>可溯源</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>与 RAG 管线的对照</strong>：RAG 是”检索 → 重排 → 组装”，LLM-Wiki 多了一层<strong>图谱扩展</strong>和一层<strong>预算分配</strong>——因为它的检索对象既有关键词/向量结果，还有<strong>结构化页面之间的关系</strong>。</p>
+</blockquote>
+<h3 id="两步-cot-ingest为什么要拆">两步 CoT Ingest：为什么要拆</h3>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Step 1 分析</th>
+<th align="left">Step 2 生成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>输入</strong></td>
+<td align="left">原始素材 + 现有 Wiki 上下文</td>
+<td align="left">Step 1 输出的结构化 JSON</td>
+</tr>
+<tr>
+<td align="left"><strong>输出</strong></td>
+<td align="left">关键实体 / 核心论点 / 与现有 Wiki 的关联 / 矛盾 / 结构建议</td>
+<td align="left">资料摘要页、实体页、概念页、索引更新</td>
+</tr>
+<tr>
+<td align="left"><strong>认知任务</strong></td>
+<td align="left"><strong>理解与判断</strong></td>
+<td align="left"><strong>写作与组织</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>拆分的三条好处</strong>：① 分析和生成是<strong>不同认知任务</strong>，分开后各自质量更高；② 分析结果<strong>可被缓存和审查</strong>（人能先检查 JSON 再决定要不要生成）；③ 支持<strong>长内容的链式思考</strong>。工程上再配 <strong>SHA256 增量缓存 + 持久化队列</strong>，就不会重复烧 Token、也不会中途丢任务。</p>
+</blockquote>
+<hr>
+<h2 id="六lint-与隐私边界">六、Lint 与隐私边界</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Lint 项</th>
+<th align="left">检查什么</th>
+<th align="left">类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>孤立页面</strong></td>
+<td align="left">没有任何双向链接的页面</td>
+<td align="left">代码里的”死代码”</td>
+</tr>
+<tr>
+<td align="left"><strong>断链</strong></td>
+<td align="left">指向不存在页面的 <code>[[wikilink]]</code></td>
+<td align="left">代码里的”空引用”</td>
+</tr>
+<tr>
+<td align="left"><strong>索引一致性</strong></td>
+<td align="left"><code>index.md</code> 与实际文件是否匹配</td>
+<td align="left">目录与文件对不上</td>
+</tr>
+<tr>
+<td align="left"><strong>AI 级矛盾检测</strong></td>
+<td align="left">不同页面间的<strong>事实矛盾</strong></td>
+<td align="left">只有 LLM 能做——传统 linter 查不出语义冲突</td>
+</tr>
+<tr>
+<td align="left"><strong>置信度标注</strong></td>
+<td align="left">EXTRACTED / INFERRED / AMBIGUOUS / UNVERIFIED</td>
+<td align="left">标注知识来源可信度，避免把”推断”当”事实”</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>置信度标注最容易被忽略，但最有价值</strong>：它把”这篇内容是从原文提取的”和”这是 LLM 推断的”区分开——<strong>没有它，Wiki 用久了就分不清哪些是真知识、哪些是模型编的</strong>。</p>
+</blockquote>
+<p><strong>隐私边界（三条，可直接背）</strong></p>
+<ol>
+<li><strong>知识库文件和离线图谱输出始终留在本地机器</strong>；</li>
+<li>但<strong>请求 Agent 回答/摄入/生成时</strong>，prompts、选中引用、检索片段、工具输出和生成产物<strong>可能发往模型提供商</strong>；</li>
+<li><strong>API 密钥不存储在应用自身配置中</strong>；本地工作台访问需同时通过<strong>来源检查 + 启动凭据检查</strong>，不受信任的网页读不到也改不了。</li>
+</ol>
+<hr>
+<h2 id="️-易错点">⚠️ 易错点</h2>
+<table>
+<thead>
+<tr>
+<th align="left">常见错误说法</th>
+<th align="left">正解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">LLM-Wiki 是 RAG 的替代品</td>
+<td align="left"><strong>互补</strong>：规则少但重要 → LLM-Wiki；量大需筛选 → RAG；工程上组合使用</td>
+</tr>
+<tr>
+<td align="left">两种形态的区别是”Skill vs 桌面应用”</td>
+<td align="left">区别是 <strong>Knowledge = Agent 的一部分</strong> vs <strong>Knowledge = 独立基础设施</strong></td>
+</tr>
+<tr>
+<td align="left"><code>raw/</code> 可以随手改</td>
+<td align="left"><strong>不可变</strong>——它是证据链源头，Wiki 错了要能回溯</td>
+</tr>
+<tr>
+<td align="left">Schema 和 purpose 是一回事</td>
+<td align="left">Schema 是<strong>结构规则</strong>，purpose 是<strong>方向意图</strong>（Karpathy 原设计只有前者）</td>
+</tr>
+<tr>
+<td align="left">SOUL.md 和 AGENTS.md 差不多</td>
+<td align="left">AGENTS.md 是<strong>项目宪法</strong>（硬规则），SOUL.md 是<strong>人格</strong>（软风格，System Prompt 首段、可缓存）</td>
+</tr>
+<tr>
+<td align="left">新知识进来就重建 Wiki</td>
+<td align="left"><strong>增量更新</strong>，重建会丢人工修订且成本随资料量爆炸</td>
+</tr>
+<tr>
+<td align="left">单步摄入就够了</td>
+<td align="left">工业级拆<strong>两步</strong>：分析和生成是不同认知任务；且分析结果可缓存、可审查</td>
+</tr>
+<tr>
+<td align="left">图谱扩展跳数越多越好</td>
+<td align="left"><strong>2 跳带衰减</strong>——不衰减会让弱关联无限扩散，污染上下文</td>
+</tr>
+<tr>
+<td align="left">上下文按比例随便分</td>
+<td align="left">有明确预算：<strong>Wiki 60% / 历史 20% / 索引 5% / 系统提示 15%</strong></td>
+</tr>
+<tr>
+<td align="left">检索到页面就塞摘要</td>
+<td align="left">阶段 4 附<strong>完整内容</strong>并编号，因为要<strong>可溯源</strong></td>
+</tr>
+<tr>
+<td align="left">知识库建完就不用管了</td>
+<td align="left">要<strong>定期 Lint</strong>：孤立页 / 断链 / 索引一致性 / 矛盾 / 置信度</td>
+</tr>
+<tr>
+<td align="left">用了本地知识库就不会有数据出网</td>
+<td align="left"><strong>问答/摄入时</strong>的 prompts、引用、检索片段仍可能发往模型提供商</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-面试怎么答口述模板">🎤 面试怎么答（口述模板）</h2>
+<blockquote>
+<p><strong>问：什么是 LLM-Wiki？和 RAG 有什么区别？</strong><br>
+“LLM-Wiki 是 Karpathy 提出的一种知识组织方式：<strong>用文件系统代替向量检索，用自然语言代替微调</strong>，让知识<strong>编译一次、持续维护</strong>，而不是每次查询重新推导。它有三层：<strong>Raw Sources</strong>（原始资料，不可变）、<strong>Wiki</strong>（LLM 提取整理、互相链接的知识页）、<strong>Schema</strong>（结构规则，属于元知识），靠 <strong>Ingest / Query / Lint</strong> 三个操作运转。<br>
+和 RAG 的区别我记一句话：<strong>LLM-Wiki 适合’规则少但重要’的知识，RAG 适合’量大但需要筛选’的知识</strong>，两者互补不互斥。像项目约定、安全红线这类内容，交给 RAG 检索每次都可能漏、答案还会漂移，它们需要的是<strong>稳定注入</strong>而不是相似度排序。工程上一般组合用：AGENTS.md 放核心规则，RAG 放海量文档，LLM-Wiki 放整理过的知识体系。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：实现上有哪两种形态？怎么选？</strong><br>
+“<strong>Agent 内嵌式</strong>和<strong>独立知识系统</strong>。内嵌式就是把知识库作为 Markdown / Skill 放进 Agent 的工作环境，轻量、Agent 原生、易迁移、人机共读（Obsidian 能直接打开）；独立系统是把知识能力拆出来做成服务，自建解析索引检索，支持 PDF/DOCX/网页等多源，有知识树和关系图谱，多个 Agent 可以通过 API 或 MCP 共享同一套。<br>
+选型的本质不是’用 Skill 还是用桌面应用’，而是——<strong>知识是 Agent 的一部分，还是独立基础设施</strong>。前者强调让 Agent 自己拥有知识，后者强调把知识能力做成可调用的服务。个人、单项目用内嵌式就够；规模更大或者要团队共享，就上独立系统。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：AGENTS.md 和 SOUL.md 分别是什么？</strong><br>
+“<strong>AGENTS.md 是项目的宪法</strong>——项目身份、行为规则、安全红线、工具偏好、环境信息、工作流程；<strong>SOUL.md 是人格</strong>——语气和交互风格，比如’直接给方案不废话”涉及破坏性操作必须确认’。<br>
+工程上有个细节：SOUL.md 通常作为 <strong>System Prompt 的第一段</strong>注入，对应 Claude Code 分区里的<strong>静态全局段</strong>，内容固定所以<strong>能被 prompt cache 缓存</strong>——因为缓存只对前缀生效，最稳定的内容放最前，后面变化时才不会让整段缓存失效。”</p>
+</blockquote>
+<blockquote>
+<p><strong>追问：知识库怎么保证质量不腐烂？</strong><br>
+“靠 <strong>Lint</strong> 定期体检：孤立页面（没有双向链接的）、断链（指向不存在页面的 wikilink）、索引一致性（index.md 和实际文件对不对得上）、<strong>AI 级矛盾检测</strong>（不同页面之间的事实冲突，这个只有 LLM 能做），还有<strong>置信度标注</strong>——EXTRACTED / INFERRED / AMBIGUOUS / UNVERIFIED。<br>
+我觉得置信度标注最容易被忽略但最有价值：它区分了’从原文提取的’和’模型推断的’，不标的话 Wiki 用久了就分不清哪些是真知识、哪些是模型编的。<br>
+摄入侧还有个关键设计：<strong>两步 CoT Ingest</strong>——先让 LLM 输出结构化分析 JSON（实体、论点、与现有 Wiki 的关联、矛盾），再基于 JSON 生成页面。拆开是因为分析和生成是不同的认知任务，分开质量更高，而且分析结果可缓存、可人工审查，工程上再配 SHA256 增量缓存和持久化队列。”</p>
+</blockquote>
+<hr>
+<h2 id="-关联">🔗 关联</h2>
+<ul>
+<li><strong>前置条目</strong>：<a href="/AiAgentGuide/astro/book/kb/24/">24-RAG检索增强生成</a>（互补边界：规则少但重要 vs 量大需筛选）、<a href="/AiAgentGuide/astro/book/kb/23/">23-Harness工程与六大组件</a>（组件③ AGENTS.md 知识注入）、<a href="/AiAgentGuide/astro/book/kb/17/">17-Prompt模板化与PromptOps</a>（SOUL.md 作为静态段与缓存边界）</li>
+<li><strong>强关联</strong>：<a href="/AiAgentGuide/astro/book/kb/18/">18-上下文工程与消息裁剪</a>（60/20/5/15 的上下文预算分配）、<a href="/AiAgentGuide/astro/book/kb/20/">20-Agent记忆系统</a>（静态记忆直注 System，与”规则少但重要”同一思路）、<a href="/AiAgentGuide/astro/book/kb/21/">21-任务分类与多Agent选型</a>（多 Agent 记忆的作用域隔离，与独立知识系统的共享模型互补）</li>
+<li><strong>开放题</strong>：<code>O-55</code>（LLM-Wiki vs RAG）、<code>O-56</code>（两种形态怎么选 + AGENTS.md/SOUL.md）、<code>O-57</code>（两步 CoT Ingest）、<code>O-58</code>（四信号关联度 + 多阶段检索管线）</li>
+<li><strong>延伸章节</strong>：第 14 章 MCP（知识系统对外暴露服务）、第 15 章 Skills（Agent 内嵌式的落地形态）、第 23 章 Agent 评估与可观测性（知识库健康度指标）</li>
+</ul></article><nav class="pager" aria-label="条目导航"><a href="/AiAgentGuide/astro/book/kb/24/"><span class="dir">← 上一条</span><span class="ttl">24 · RAG：检索增强生成</span></a><a class="next" href="/AiAgentGuide/astro/book/kb/26/"><span class="dir">下一条 →</span><span class="ttl">26 · Function Calling 与工具设计</span></a></nav></div></main></div><div class="read-toolbar" role="toolbar" aria-label="阅读工具"><div class="inner"><button class="tool-btn" type="button" data-toc-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"></path></svg>本条目录</button><button class="tool-btn" type="button" data-mark-read data-read-key=""><span class="dot"></span><span data-read-label>标记已读</span></button><button class="tool-btn" type="button" data-font-toggle title="调整正文字号"><span style="font-family: var(--font-serif); font-size: 15px;">Aa</span><span class="badge" data-font-size>16</span></button><button class="tool-btn" type="button" data-focus-toggle><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg><span data-focus-label>专注阅读</span></button></div></div><div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="搜索全书"><div class="search-box"><div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input id="search-input" type="search" placeholder="搜索知识点、题号或关键词…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-hint">输入关键词，搜索 41 个知识点与 90 道开放题</div></div></div></div><script type="application/json" id="book-search-data">{"base":"/AiAgentGuide/astro/book","kb":[{"num":"01","title":"Agent 全景与能力框架","summary":"Agent 与 ChatBot 的差异不在模型，在架构——外挂了工具层 + 记忆层 + 循环控制层。","tags":["Agent基础","面试必问"]},{"num":"02","title":"Token 与上下文经济学","summary":"Token 是计费与容量的最小单位，成本与窗口的几乎所有工程决策都从它推导出来。","tags":["LLM基础","成本优化","面试高频"]},{"num":"03","title":"Transformer 架构与位置编码","summary":"Transformer 抛弃 RNN/CNN 只用 Attention，一次解决\"长距离依赖丢失\"与\"无法并行\"两个致命缺陷。","tags":["底层原理","八股硬骨头"]},{"num":"04","title":"模型训练三阶段","summary":"预训练学知识（占 99%+ 算力）→ SFT 学格式 → RLHF/DPO 学偏好，三段不可互相替代。","tags":["训练流程","SFT","RLHF","DPO"]},{"num":"05","title":"Prompt 工程","summary":"Prompt 三层：System 定\"怎么做\"、User 定\"做什么\"、Context 给背景；System 是安全与一致性的锚。","tags":["Prompt","工程实践"]},{"num":"06","title":"Embedding 与向量检索","summary":"Embedding 把文本映射成高维稠密向量（768~3072 维），是 Agent 外部记忆与知识检索的地基。","tags":["Embedding","RAG","相似度"]},{"num":"07","title":"Function Calling","summary":"LLM 只负责\"决定\"，不负责\"执行\"——它输出结构化调用，真正的执行由你的代码完成，结果再注入回模型。","tags":["工具调用","Agent基石"]},{"num":"08","title":"LLM 选型与 API 范式","summary":"开源 vs 闭源不是能力差距，是成本 / 隐私 / 可控性的权衡；没有最好的模型，只有最适合场景的模型。","tags":["模型选型","API设计"]},{"num":"09","title":"思维框架：从 CoT 到 Reflection","summary":"CoT → ReAct → Plan&Execute → Reflection 是递进叠加，不是互斥选项；框架越匹配越好，不是越复杂越好。","tags":["思维框架","CoT","ReAct","顶层设计"]},{"num":"10","title":"Agent 定义、四模块与三形态光谱","summary":"ChatBot 回答问题，Agent 解决问题——差别在闭环完不完整、自主性在谁手里。","tags":["Agent定义","四模块","闭环","Copilot"]},{"num":"11","title":"运行时链路与意图调度","summary":"一条请求走完 8 步链路，且 Step 5 → Step 2 有回边——所以 Agent 不是直线，是可循环迭代的。","tags":["8步链路","意图识别","任务分类","调度器"]},{"num":"12","title":"操作可逆性与授权范围","summary":"授权的判据不是\"危险等级\"，而是可不可逆——可逆性比安全性更实用。","tags":["权限","安全","工程实践","面试加分"]},{"num":"13","title":"Agent Loop 与多轮对话","summary":"Agent 的核心就是一个 while True 循环：感知 → 决策 → 行动 → 观察 → 循环（ReAct 的简化版）。","tags":["AgentLoop","ReAct","工程实现"]},{"num":"14","title":"工具 Schema 设计与异常处理","summary":"Schema 里最重要的是 description——AI 靠它判断\"要不要调这个工具\"，name 只是标识。","tags":["Schema设计","异常处理","重试","工程健壮性"]},{"num":"15","title":"多工具协作与调用链成本","summary":"调用顺序由 LLM 自行推理、不需要硬编码，代价是出错率 / 延迟 / 成本三升，外加 token 递增。","tags":["多工具","成本","可观测性","token递增"]},{"num":"16","title":"Agent 的边界与混合架构","summary":"理解 Agent 的边界，比理解它的能力更重要——确定性任务不需要决策，而决策才是 Agent 的核心价值。","tags":["架构选型","成本陷阱","面试必问"]},{"num":"17","title":"Prompt 模板化与 PromptOps","summary":"Prompt 从\"一段文字\"变成\"工程产物\"：结构可拆、模板可渲染、版本可管、缓存可算。","tags":["Prompt","工程化","缓存","面试必问"]},{"num":"18","title":"上下文工程与消息裁剪","summary":"提示词工程管单轮\"怎么说\"，上下文工程管每次\"带什么\"；跑到 30 轮以后，后者比前者更重要。","tags":["上下文工程","成本","面试必问"]},{"num":"19","title":"ReAct 循环与推理范式家族","summary":"ReAct 的全部内核就 5 步、50 行代码能跑通；但它有四个结构性局限，后续范式正是逐条打这四个局限。","tags":["ReAct","推理范式","生产化","面试必问"]},{"num":"20","title":"Agent 记忆系统","summary":"记忆的物理载体是向量数据库，但工程难点不在\"存\"，在\"召回什么\"。","tags":["记忆系统","向量数据库","召回治理","面试必问"]},{"num":"21","title":"任务分类与多 Agent 选型","summary":"决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。","tags":["决策中枢","多Agent","任务分类","面试必问"]},{"num":"22","title":"Agent 运行时与安全沙箱","summary":"三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定\"在哪里做 / 怎么做 / 做什么\"。","tags":["运行时","沙箱","安全","面试必问"]},{"num":"23","title":"Harness 工程：模型之外的整套基础设施","summary":"三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。","tags":["Harness","工程化","Hooks","面试必问"]},{"num":"24","title":"RAG：检索增强生成","summary":"RAG 把\"知识\"从参数里搬到上下文里——知识更新不用重训、答案可溯源、幻觉可抑制。","tags":["RAG","检索","GraphRAG","HNSW"]},{"num":"25","title":"LLM-Wiki：知识编译与持久化","summary":"LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。","tags":["LLM-Wiki","知识管理","AGENTS.md","知识图谱"]},{"num":"26","title":"Function Calling 与工具设计","summary":"Function Calling 把「LLM 决定调什么」和「框架负责执行」分开；工程重点是让意图路由到对的工具，并用 JSON Schema + 校验 + 重试把输出约束住。","tags":["FunctionCalling","工具设计","意图分类","StructuredOutput"]},{"num":"27","title":"MCP：工具的标准化接口","summary":"MCP 是 Agent 与工具/数据之间的标准协议（JSON-RPC 2.0，独立 Server 进程），把「工具与框架」从耦合变成解耦——写一次，到处用。","tags":["MCP","JSON-RPC","StreamableHTTP","Gateway"]},{"num":"28","title":"Skills：工具的组合与复用","summary":"Skill 是把工具调用、流程步骤和领域知识打包成一个可复用能力包——Agent 按需加载，用完即卸。","tags":["Skills","原子操作","工作流编排","能力复用"]},{"num":"29","title":"CLI 能力：Agent 操作本地工具","summary":"CLI 能力 = Agent 用自然语言生成 Shell 命令并安全执行（意图理解层 → 命令生成层 → 安全执行层），核心是三件事：NL2Shell 生成、错误自愈、安全沙箱。","tags":["CLI","NL2Shell","错误自愈","SSH"]},{"num":"30","title":"多 Agent 系统架构","summary":"多 Agent 架构的选型本质是在任务确定性与所需灵活性之间权衡——中心化越高越可预测但越死板，去中心化越灵活但越难调试。","tags":["多Agent","Orchestrator","A2A","Handoffs"]},{"num":"31","title":"LangGraph 与状态机","summary":"LangGraph = State（全局状态）+ Node（执行函数）+ Edge（边）+ Conditional Edge（动态路由）+ Checkpoint（自动快照）——用图结构表达 ReAct 循环，换来可控、可观测、可恢复。","tags":["LangGraph","状态机","Checkpoint","HITL"]},{"num":"32","title":"主流 Agent 框架对比","summary":"选框架看的不是\"谁最强\"，而是语言栈 + 部署环境 + 需要什么抽象（图 / 对话 / 角色 / 编排 / 安全护栏）。","tags":["框架选型","AutoGen","CrewAI","GoogleADK"]},{"num":"33","title":"Dify、Coze 与可视化编排","summary":"Dify / Coze 把「Prompt + RAG + 工具 + 工作流 + 发布」做成可视化产品——适合快速原型、非技术团队、内置 LLMOps，不适合深度定制与复杂控制。","tags":["Dify","Coze","n8n","LLMOps"]},{"num":"34","title":"CLI Agent：命令行智能助手","summary":"CLI Agent = 自然语言与 Shell 之间的智能桥梁——用户说人话，Agent 生成并执行命令、格式化返回结果。","tags":["CLIAgent","NL2Shell","命令注入","终端"]},{"num":"35","title":"GUI Agent：浏览器自动化","summary":"GUI Agent 的循环是 截屏 → 视觉理解 → 决策 → 执行 → 结果验证，用 Vision 模型 + 自动化工具去操作没有 API 的界面。","tags":["GUIAgent","ComputerUse","浏览器自动化","CodingAgent"]},{"num":"36","title":"Agent 评估与可观测性","summary":"Agent 评估 = 先定指标与数据集，再开发（EDD）；没有量化评估的\"优化\"都是凭感觉。","tags":["Agent评估","EDD","Ragas","DeepEval"]},{"num":"37","title":"Agent 安全与防护","summary":"Agent 安全的核心命题是「数据永远不能成为指令」+「权限最小化、不可逆操作要人确认」——不是靠模型自律，而是靠结构强制。","tags":["Prompt注入","红队测试","权限控制","数据安全"]},{"num":"38","title":"Agent 部署与运维","summary":"生产级 Agent = API Gateway + 多实例 Agent Service（无状态）+ LLM Proxy + 数据层 + 监控层——再补齐并发/韧性/发布/成本/合规。","tags":["生产部署","可观测性","灰度发布","成本优化"]},{"num":"39","title":"推理框架与模型服务化","summary":"推理框架管五层——模型加载 / Token 处理 / 计算调度（KV Cache、PagedAttention、连续批处理、分布式） / API 服务 / 辅助能力。","tags":["vLLM","PagedAttention","量化","MoE"]},{"num":"40","title":"Jev 决策模型：Agent 的反射神经","summary":"Jev 是 TypeSafe 定义的 System One 决策模型——输入 state + 预定义问题，一次前向（单 Token logits 直判）直接输出带概率的结构化判定（choice / score / noul），不生成文本。","tags":["Jev","SystemOne","RLCD","校准"]},{"num":"41","title":"Agent 技术展望","summary":"Agent 正在从\"独立 App\"变成操作系统的一部分、从单 Agent 走向多 Agent + MCP + Skills 的标准化协作，同时安全治理与评估体系成为硬门槛。","tags":["技术趋势","LoopEngineering","LoRA","QLoRA"]}],"qa":[{"num":"01","id":"O-01","title":"从架构角度说明 Agent 比 ChatBot 多了什么","level":"L3","topic":"Agent 全景与能力框架"},{"num":"01","id":"O-13","title":"一个需求该不该上 Agent？怎么判断？（L4）","level":"L4","topic":"Agent 全景与能力框架"},{"num":"02","id":"O-02","title":"为什么同样一段中文比英文贵？工程上怎么应对？","level":"L3","topic":"Token 与上下文经济学"},{"num":"02","id":"O-03","title":"上下文窗口怎么分配？怎么最大化缓存命中？（★高频 L4）","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-04","title":"上下文窗口满了怎么处理？五种策略怎么选？","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-22","title":"128K 窗口该怎么分配？哪些内容能命中缓存？","level":"L4","topic":"Token 与上下文经济学"},{"num":"03","id":"O-05","title":"为什么要用 Attention 而不是 RNN？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-06","title":"RoPE 怎么工作？为什么长上下文都靠它？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-18","title":"Attention 用 O(n²) 换来了什么？什么时候它反而不如 RNN？","level":"L4","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-19","title":"为什么长上下文模型都选 RoPE？外推到底怎么做？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-21","title":"位置编码到底解决了什么问题？去掉会怎样？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"04","id":"O-07","title":"预训练 / SFT / RLHF 的区别？能互相替代吗？","level":"L3","topic":"模型训练三阶段"},{"num":"04","id":"O-08","title":"DPO 和 PPO 的区别？为什么趋势是 DPO？","level":"L3","topic":"模型训练三阶段"},{"num":"05","id":"O-09","title":"System 和 User Prompt 的区别？怎么防绕过？","level":"L3","topic":"Prompt 工程"},{"num":"05","id":"O-10","title":"CoT 为什么有效？什么时候反而有害？","level":"L3","topic":"Prompt 工程"},{"num":"06","id":"O-11","title":"Embedding 是什么？RAG 为什么不直接塞全文？","level":"L3","topic":"Embedding 与向量检索"},{"num":"06","id":"O-12","title":"余弦 / 欧氏 / 点积怎么选？为什么要先归一化？","level":"L2","topic":"Embedding 与向量检索"},{"num":"07","id":"O-14","title":"\"只决定不执行\"意味着什么？工程后果是什么？","level":"L3","topic":"Function Calling"},{"num":"08","id":"O-15","title":"开源还是闭源？你的选型决策框架是什么？（L4）","level":"L4","topic":"LLM 选型与 API 范式"},{"num":"09","id":"O-16","title":"四种思维框架怎么递进？实际怎么选？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-17","title":"反思模块什么时候触发？不触发会怎样？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-20","title":"给你一个业务场景，你怎么在 CoT / ReAct / ToT / Plan&Execute 之间选？","level":"L4","topic":"思维框架：从 CoT 到 Reflection"},{"num":"11","id":"O-24","title":"意图识别要不要单独拆一个 LLM 子任务？","level":"L4","topic":"运行时链路与意图调度"},{"num":"12","id":"O-25","title":"Agent 怎么安全地执行操作？","level":"L4","topic":"操作可逆性与授权范围"},{"num":"13","id":"O-27","title":"Agent 循环什么时候停？怎么防止死循环？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"13","id":"O-30","title":"为什么用户追问时 Agent 可以不调工具？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"14","id":"O-29","title":"工具调用失败了怎么处理？两个工具一个成功一个超时怎么重试？","level":"L4","topic":"工具 Schema 设计与异常处理"},{"num":"15","id":"O-23","title":"多工具协作说\"不用硬编码\"，到底不用到什么程度？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"15","id":"O-28","title":"什么是 token 递增？Agent 成本该怎么估？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"16","id":"O-26","title":"一个需求该用 Agent 还是传统程序？怎么判断？","level":"L4","topic":"Agent 的边界与混合架构"},{"num":"17","id":"O-31","title":"Prompt 工程分哪三层？各自解决什么问题？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-32","title":"为什么 Agent 系统要用模板引擎写 Prompt，而不是字符串拼接？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-33","title":"工业级 Agent 的 System Prompt 怎么做分区缓存？静态区和动态区怎么划分？","level":"L4","topic":"Prompt 模板化与 PromptOps"},{"num":"18","id":"O-34","title":"上下文工程和提示词工程有什么区别？为什么说前者更重要？","level":"L3","topic":"上下文工程与消息裁剪"},{"num":"18","id":"O-35","title":"Claude Code 的三级压缩链是怎么设计的？为什么要渐进式？","level":"L4","topic":"上下文工程与消息裁剪"},{"num":"19","id":"O-36","title":"ReAct 有哪些局限？后续的范式各自补了什么？","level":"L3","topic":"ReAct 循环与推理范式家族"},{"num":"19","id":"O-37","title":"生产级 Agent 主循环要加哪些稳定性保障？","level":"L4","topic":"ReAct 循环与推理范式家族"},{"num":"20","id":"O-38","title":"Agent 的记忆怎么分类？召回太多会有什么问题？","level":"L4","topic":"Agent 记忆系统"},{"num":"21","id":"O-39","title":"Tool RAG 是什么？它到底解决什么问题？","level":"L3","topic":"任务分类与多 Agent 选型"},{"num":"21","id":"O-40","title":"什么时候该用多 Agent 而不是单 Agent？","level":"L4","topic":"任务分类与多 Agent 选型"},{"num":"22","id":"O-41","title":"Loop / Runtime / Sandbox 三者的关系和职责边界是什么？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"22","id":"O-42","title":"Docker 和 Firecracker 做沙箱有什么区别？你怎么选？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"23","id":"O-43","title":"什么是 Harness Engineering？和 Prompt / Context Engineering 什么关系？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-44","title":"Harness 的六大组件分别解决什么问题？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-45","title":"Hooks 有哪几类？为什么说它是 Harness 的安全网？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-46","title":"让你从零设计一个 Agent 系统，安全与稳定性上你怎么落？","level":"L4","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"24","id":"O-47","title":"向量检索为什么必须配 BM25？混合检索怎么做？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-48","title":"HyDE 是什么？什么时候有效、什么时候会翻车？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-49","title":"线上 RAG 检索不到相关文档，你怎么排查？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-50","title":"RAG 系统怎么评估？指标怎么选？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-51","title":"检索出的内容互相冲突，Agent 该怎么取舍？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-52","title":"新闻、股价这类实时更新的知识，RAG 怎么适配？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-53","title":"GraphRAG 和向量 RAG 有什么区别？什么时候该上 GraphRAG？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-54","title":"HNSW 的原理是什么？为什么不直接线性扫描？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-55","title":"Agentic RAG 和 Deep Research 有什么区别？","level":"L3","topic":"RAG：检索增强生成"},{"num":"25","id":"O-56","title":"LLM-Wiki 是什么？和 RAG 怎么配合？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-57","title":"LLM-Wiki 有哪两种实现形态？AGENTS.md 和 SOUL.md 分别管什么？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-58","title":"两步 CoT Ingest 为什么要拆成两步？知识库怎么保证不腐烂？","level":"L4","topic":"LLM-Wiki：知识编译与持久化"},{"num":"26","id":"O-59","title":"工具调用不稳定、参数老是报错，你怎么系统性保证可靠性？","level":"L4","topic":"Function Calling 与工具设计"},{"num":"26","id":"O-60","title":"工具有上百个，模型怎么选？结构化输出有哪五种约束技巧？","level":"L3","topic":"Function Calling 与工具设计"},{"num":"27","id":"O-61","title":"MCP 和 Function Calling 是什么关系？Streamable HTTP 为什么取代了 SSE？","level":"L4","topic":"MCP：工具的标准化接口"},{"num":"27","id":"O-62","title":"MCP 的协议栈怎么分层？Gateway 解决什么？安全三原则是什么？","level":"L3","topic":"MCP：工具的标准化接口"},{"num":"28","id":"O-63","title":"三层 Skill 体系中，L1 组合层的职责是什么？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"28","id":"O-64","title":"Tools、MCP、Skills 三者怎么分工？为什么说 Agent 是决策者、Skills 是执行者、MCP 是连接者？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"29","id":"O-65","title":"Agent 怎么把自然语言变成一条安全可执行的 Shell 命令？NL2Shell 的准确率怎么提？错误怎么自愈？","level":"L4","topic":"CLI 能力：Agent 操作本地工具"},{"num":"29","id":"O-66","title":"CLI 和 MCP 是什么关系？SSH Agent 远程运维要注意哪五点安全？","level":"L3","topic":"CLI 能力：Agent 操作本地工具"},{"num":"30","id":"O-67","title":"多 Agent 有哪些协作模式和通信机制？工程上要解决哪些挑战？","level":"L4","topic":"多 Agent 系统架构"},{"num":"30","id":"O-68","title":"A2A 和 MCP 什么关系？Handoffs 和编排者模式怎么选？Fork 和 Fresh 子代理呢？","level":"L4","topic":"多 Agent 系统架构"},{"num":"31","id":"O-69","title":"LangGraph 的五个核心概念是什么？它怎么实现 ReAct 循环？Checkpoint 支持什么、不支持什么？","level":"L3","topic":"LangGraph 与状态机"},{"num":"31","id":"O-70","title":"LangGraph 和 LangChain Agent 怎么选？子图有什么用？HITL 三种模式怎么落地？","level":"L4","topic":"LangGraph 与状态机"},{"num":"32","id":"O-71","title":"主流 Agent 框架怎么对比选型？没有\"最强\"的话，选型决策树是什么？","level":"L4","topic":"主流 Agent 框架对比"},{"num":"32","id":"O-72","title":"AutoGen 和 CrewAI 的核心抽象差在哪？ADK 上下文三层是什么？从 AutoGen/CrewAI 迁移到 LangGraph 要做什么？","level":"L3","topic":"主流 Agent 框架对比"},{"num":"33","id":"O-73","title":"什么场景适合用 Dify 而不是代码框架？Dify 的 RAG 管道是怎么搭的？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"33","id":"O-74","title":"Dify、Coze、n8n 三者怎么选？各是什么定位？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"34","id":"O-75","title":"CLI Agent 的四层架构是什么？NL2Shell 的准确率怎么提升？它适合哪些场景？","level":"L3","topic":"CLI Agent：命令行智能助手"},{"num":"34","id":"O-76","title":"命令注入攻击的原理是什么？怎么防？CLI Agent 未来有哪些趋势？","level":"L4","topic":"CLI Agent：命令行智能助手"},{"num":"35","id":"O-77","title":"GUI Agent 的工作流程是什么？有哪些挑战？生产上怎么做错误恢复与成本控制？","level":"L3","topic":"GUI Agent：浏览器自动化"},{"num":"35","id":"O-78","title":"Coding Agent 怎么做代码检索和权限设计？从\"脚本驱动\"到\"模型原生\"的范式跃迁是什么？","level":"L4","topic":"GUI Agent：浏览器自动化"},{"num":"36","id":"O-79","title":"Agent 评估的六个维度、四种方法和核心指标是什么？什么是 EDD？","level":"L4","topic":"Agent 评估与可观测性"},{"num":"36","id":"O-80","title":"Ragas 和 DeepEval 怎么选？评测 Coding Agent 该用什么？生产监控看哪些指标？","level":"L3","topic":"Agent 评估与可观测性"},{"num":"37","id":"O-81","title":"什么是 Prompt 注入？有哪几类？怎么防？","level":"L4","topic":"Agent 安全与防护"},{"num":"37","id":"O-82","title":"企业 RAG 的权限隔离怎么做？红队测试怎么做？资源怎么限制？","level":"L4","topic":"Agent 安全与防护"},{"num":"38","id":"O-83","title":"Demo 能跑 ≠ 生产能用：从 Demo 到生产要补哪六块短板？发布流程怎么设计？","level":"L4","topic":"Agent 部署与运维"},{"num":"38","id":"O-84","title":"生产环境 Agent 要监控哪些层面？灰度有哪些策略？成本怎么压？K8s 配置和普通 Web 有什么不同？","level":"L3","topic":"Agent 部署与运维"},{"num":"39","id":"O-85","title":"PagedAttention 解决了什么问题？vLLM 有哪些核心技术？量化怎么选？多卡怎么分？","level":"L4","topic":"推理框架与模型服务化"},{"num":"39","id":"O-86","title":"MoE 为什么参数大但成本低？投机解码的加速比取决于什么？推理服务监控哪 6 个指标？","level":"L4","topic":"推理框架与模型服务化"},{"num":"40","id":"O-87","title":"Jev 是什么？三种输出类型各用在哪？它为什么快？","level":"L3","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"40","id":"O-88","title":"RLCD 和 RLHF 什么区别？Jev 在 Agent 体系里怎么分工？它的边界在哪？","level":"L4","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"41","id":"O-89","title":"Agent 的五大趋势是什么？Harness 测试有哪三个维度？Loop Engineering 五大要素和 ReAct 什么关系？","level":"L3","topic":"Agent 技术展望"},{"num":"41","id":"O-90","title":"LoRA / QLoRA 怎么选？Agent + Skills + MCP 三大架构是什么？个人怎么建立竞争力？","level":"L4","topic":"Agent 技术展望"}]}</script><script type="module" src="/AiAgentGuide/astro/_astro/BookLayout.astro_astro_type_script_index_0_lang.BeQD2yZY.js"></script></body></html>

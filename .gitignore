@@ -25,5 +25,12 @@ tools/_layout.txt
 tools/_diag.*
 tools/_probe*
 
+# 依赖与构建缓存
+node_modules/
+web-book/.astro/
+
+# 电子书导出产物（可由 web-book 的 export 脚本重新生成；主稿 book-src/ 仍入库）
+book-export/
+
 # 改造前的一次性备份（build.js 用它提取旧错题池顺序快照，勿删）
 # 保留 .index.html.bak —— 迁移需要，见 tools/build.js
