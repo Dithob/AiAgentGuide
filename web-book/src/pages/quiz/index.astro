@@ -1,0 +1,39 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BookLayout from '../../layouts/BookLayout.astro';
+
+/* 书内测验路由：直接复用 3-测验/src 的同一份源（body.html / quiz.css / quiz.js），
+   不复制任何逻辑 —— 独立单文件 3-测验/index.html 由 tools/build.js 从同样的文件拼装。 */
+const cwd = process.cwd();
+const repoRoot = fs.existsSync(path.join(cwd, '3-测验', 'src')) ? cwd : path.resolve(cwd, '..');
+const SRC = path.join(repoRoot, '3-测验', 'src');
+const bodyHtml = fs.readFileSync(path.join(SRC, 'body.html'), 'utf8');
+const quizCss = fs.readFileSync(path.join(SRC, 'quiz.css'), 'utf8');
+const quizJs = fs.readFileSync(path.join(SRC, 'quiz.js'), 'utf8');
+
+const bank = JSON.parse(fs.readFileSync(path.join(repoRoot, '3-测验', 'bank.json'), 'utf8'));
+let kbMap: { byCh: Record<string, unknown>; byKb: Record<string, unknown> } = { byCh: {}, byKb: {} };
+try {
+  kbMap = JSON.parse(fs.readFileSync(path.join(repoRoot, '3-测验', 'kb-map.json'), 'utf8'));
+} catch (e) {
+  /* kb-map 缺失时页面仍可用，只是没有「回看知识卡」 */
+}
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const root = base.replace(/\/astro$/, '');
+const srcData = JSON.stringify({ embed: true, astroBase: base, root, bank, kbMap }).replace(/</g, '\\u003c');
+---
+
+<BookLayout
+  title="知识测验"
+  description="AiAgentGuide 知识测验：按章节随机抽题，交卷看解析，错题自动进错题池。"
+  active="quiz"
+>
+  <div class="qz quiz-embed">
+    <Fragment set:html={bodyHtml} />
+  </div>
+  <style is:inline set:html={quizCss}></style>
+  <script is:inline set:html={`window.__QUIZ_SRC = ${srcData};`}></script>
+  <script is:inline set:html={quizJs}></script>
+</BookLayout>

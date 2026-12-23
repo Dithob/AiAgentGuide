@@ -37,7 +37,8 @@
 | `/AiAgentGuide/astro/book/kb/01/` | 知识点阅读页（01~41） |
 | `/AiAgentGuide/astro/book/qa/` | 面试题库总览 |
 | `/AiAgentGuide/astro/book/qa/26/` | 开放题分组阅读页（40 组 / 90 题） |
-| `/AiAgentGuide/3-测验/index.html` | 知识测验（独立静态页，支持深链，见下） |
+| `/AiAgentGuide/astro/quiz/` | 知识测验（书内路由：直接内联 `3-测验/src/` 的 body / css / js，数据走 `__QUIZ_SRC`） |
+| `/AiAgentGuide/3-测验/index.html` | 知识测验独立页（单文件、可双击；与书内路由同源，支持深链，见下） |
 
 ## 书 ↔ 测验深链
 
@@ -46,12 +47,13 @@
 | 参数 | 值 | 含义 |
 | :--- | :--- | :--- |
 | `ch` | `ch00`~`ch28` / `star` / `all` | 章节筛选（`star` = 强化派生） |
-| `mode` | `all` / `star` / `wrong` | 全部 / 强化专项 / 错题重做 |
+| `mode` | `all` / `star` / `wrong` / `saved` | 全部 / 强化专项 / 错题重做 / 收藏夹 |
 | `n` | 正整数 | 每套题量（其它值会动态加进组卷下拉） |
 | `ps` | `5 / 10 / 20 / 9999` | 每页题数 |
 | `from` | `kbNN` | 页顶显示「← 返回知识卡 NN」 |
 
 - 测验页每次渲染把当前筛选写回 URL（`history.replaceState`），刷新 / 复制链接可复现。
+- 书内路由 `src/pages/quiz/index.astro` 在构建期读取 `3-测验/src/{body.html,quiz.css,quiz.js}` 内联（不复制逻辑），把 `bank.json` / `kb-map.json` 经 `window.__QUIZ_SRC` 传入；改了 `3-测验/src/*` 或题库后，独立页要 `node ../tools/build.js`，书页要重新 `astro build`。
 - 映射口径：知识卡 `来源` 里第一个 `chNN` 为主章（ch01/ch02/ch03/ch13/ch28 一章多卡；kb28 主章 ch15）；自测按**主章**筛题，不按知识卡精确筛题（题目 concept 与卡片标题不一致，无法可靠对齐）。
 - 修改笔记的 `来源` 或增删题后：`sync-content.mjs` → `node ../tools/build.js`（把 `kb-map.json` 内联进 `index.html` 的 `KB_MAP_INLINE`）→ `astro build`。
 

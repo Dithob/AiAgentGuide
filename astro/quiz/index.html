@@ -1,0 +1,2162 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知识测验 · AiAgentGuide</title><meta name="description" content="AiAgentGuide 知识测验：按章节随机抽题，交卷看解析，错题自动进错题池。"><meta name="generator" content="Astro v7.5.3"><link rel="icon" type="image/svg+xml" href="/AiAgentGuide/astro/favicon.svg"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aag-book-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+          var f = localStorage.getItem('aag-book-font');
+          if (f) document.documentElement.style.setProperty('--reading-size', f + 'px');
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/AiAgentGuide/astro/_astro/BookLayout.DFzwpicS.css"></head><body data-base="/AiAgentGuide/astro" data-read-key><div class="progress-bar" id="progress-bar" aria-hidden="true"></div><header class="site-header"><a class="brand" href="/AiAgentGuide/astro/" aria-label="AiAgentGuide 首页"><span class="brand-mark">A<i>i</i></span><span class="brand-text"><b>AiAgentGuide</b><span>AI Agent 知识沉淀</span></span></a><nav class="site-nav" aria-label="主导航"><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/#contents">全书目录</a><a href="/AiAgentGuide/astro/book/qa/">面试题库</a><a href="/AiAgentGuide/astro/quiz/" class="is-active">测验</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a></nav><div class="header-tools"><button class="search-trigger" type="button" data-search-open aria-label="搜索全书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><span>搜索知识点 / 题号</span><kbd>/</kbd></button><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮/暗主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path></svg></button><button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav class="mobile-nav" aria-label="移动端导航"><a href="/AiAgentGuide/astro/">首页 / 全书目录</a><a href="/AiAgentGuide/astro/book/introduction/">前言</a><a href="/AiAgentGuide/astro/book/qa/">面试题库 · 开放题</a><a href="/AiAgentGuide/astro/quiz/" class="is-active">知识测验</a><a href="https://github.com/Dithob/AiAgentGuide" target="_blank" rel="noopener">GitHub 仓库 ↗</a></nav></header><main><div class="qz quiz-embed"><div class="shell">
+<div class="app">
+
+  <nav class="topnav" aria-label="页面导航">
+    <a id="tnHome" href="../astro/index.html">← 返回网页书</a>
+    <span class="tn-sep">·</span>
+    <a id="tnQa" href="../astro/book/qa/index.html">面试开放题</a>
+    <span class="tn-note">AiAgentGuide · 知识测验</span>
+    <a id="tnStandalone" class="tn-standalone hide" href="#">独立页打开 ↗</a>
+    <button type="button" class="qz-theme" id="qzTheme" aria-label="切换亮/暗主题" title="切换亮/暗主题">◐</button>
+  </nav>
+
+  <header class="top">
+    <span class="kicker">QUIZ · 读完就测</span>
+    <h1>挑一章，交卷看解析</h1>
+    <p class="sub">题库共 <span id="bankTotal"></span> 题 = 教程原题 + 标了 <code>==</code> 的强化点派生题（🔆）。可以只做一章，也可以随机抽一套；<b>交卷后正确答案与解析会原地标回每一题</b>，解析下能点回书里对应的知识卡。</p>
+  </header>
+
+  <div class="srcbar hide" id="srcBar" aria-live="polite"></div>
+
+  <div class="toolbar modes" role="group" aria-label="练习模式与筛选">
+    <button class="pillbtn on" data-mode="all">全部练习</button>
+    <button class="pillbtn star" data-mode="star">🔆 强化专项</button>
+    <button class="pillbtn wrong" data-mode="wrong">❌ 错题重做</button>
+    <button class="pillbtn saved" data-mode="saved">☆ 收藏</button>
+    <span class="sep"></span>
+    <select class="pillbtn" id="chapterFilter" aria-label="章节筛选">
+      <option value="all">全部章节</option>
+      <option value="ch00">仅 ch00 序章</option>
+      <option value="ch01">仅 ch01 大模型基础</option>
+      <option value="ch02">仅 ch02 什么是 Agent</option>
+      <option value="ch03">仅 ch03 第一个 Agent</option>
+      <option value="ch04">仅 ch04 提示词工程（无原题，见 🔆）</option>
+      <option value="ch05">仅 ch05 上下文工程</option>
+      <option value="ch06">仅 ch06 ReAct</option>
+      <option value="ch07">仅 ch07 记忆系统</option>
+      <option value="ch08">仅 ch08 决策中枢</option>
+      <option value="ch09">仅 ch09 运行时与沙箱</option>
+      <option value="ch10">仅 ch10 Harness 工程</option>
+      <option value="ch11">仅 ch11 RAG 检索增强</option>
+      <option value="ch12">仅 ch12 LLM-Wiki</option>
+      <option value="ch13">仅 ch13 Function Calling</option>
+      <option value="ch14">仅 ch14 MCP</option>
+      <option value="ch15">仅 ch15 Skills</option>
+      <option value="ch16">仅 ch16 CLI 能力</option>
+      <option value="ch17">仅 ch17 多 Agent 架构</option>
+      <option value="ch18">仅 ch18 LangGraph</option>
+      <option value="ch19">仅 ch19 框架对比</option>
+      <option value="ch20">仅 ch20 Dify 与 Coze</option>
+      <option value="ch21">仅 ch21 CLI Agent</option>
+      <option value="ch22">仅 ch22 GUI Agent</option>
+      <option value="ch23">仅 ch23 评估与可观测性</option>
+      <option value="ch24">仅 ch24 安全与防护</option>
+      <option value="ch25">仅 ch25 部署与运维</option>
+      <option value="ch26">仅 ch26 推理框架</option>
+      <option value="ch27">仅 ch27 Jev 决策模型</option>
+      <option value="ch28">仅 ch28 技术展望</option>
+      <option value="star">仅强化派生题</option>
+    </select>
+    <select class="pillbtn" id="pageSize" aria-label="每页题数">
+      <option value="5">每页 5 题</option>
+      <option value="10" selected>每页 10 题</option>
+      <option value="20">每页 20 题</option>
+      <option value="9999">一页全部</option>
+    </select>
+    <button class="pillbtn" id="resetBtn" title="清空本次答题进度（错题模式下为清空错题池）">重置</button>
+  </div>
+
+  <details class="compose-fold" id="composeFold">
+    <summary>
+      <span class="cf-title">组卷设置</span>
+      <span class="cf-sum" id="composeSummary"></span>
+    </summary>
+    <div class="toolbar compose">
+      <span class="compose-label">组卷</span>
+      <select class="pillbtn" id="composeSize" aria-label="每套题量">
+        <option value="0">不限题量</option>
+        <option value="10">每套 10 题</option>
+        <option value="20">每套 20 题</option>
+        <option value="30">每套 30 题</option>
+      </select>
+      <select class="pillbtn" id="composeWeight" aria-label="抽题权重">
+        <option value="flat">等概率抽题</option>
+        <option value="weighted" selected>按重点权重抽题</option>
+        <option value="top">只取重点题（w≥4）</option>
+      </select>
+      <label class="pillbtn chk" id="dedupLabel" title="开启后，同一知识点的题在同一套里最多出现一次">
+        <input type="checkbox" id="composeDedup" checked><span>同知识点不重复</span>
+      </label>
+      <label class="pillbtn chk" id="seedLabel" title="种子随机：同一套题可复现，错题记录不会错位">
+        <input type="checkbox" id="composeSeed" checked><span>可复现随机</span>
+      </label>
+      <button class="pillbtn" id="reshuffle" title="换一套题（重新随机）">🎲 换一套</button>
+      <button class="pillbtn syncbtn" id="syncBtn" title="多端同步：把错题池、组卷参数与答题历史存到 GitHub Gist">
+        <span class="dotmark"></span>☁️ 同步
+      </button>
+    </div>
+  </details>
+
+  <!-- 云同步面板（默认收起） -->
+  <div class="syncpanel hide" id="syncPanel">
+    <div class="row">
+      <input type="password" id="csToken" placeholder="GitHub token（只需 gist 权限）" autocomplete="off" spellcheck="false">
+      <button class="pillbtn" id="csConnect">连接</button>
+      <button class="pillbtn" id="csDisconnect">断开</button>
+    </div>
+    <div class="row">
+      <span class="status" id="csStatus">未连接</span>
+    </div>
+    <div class="row">
+      <button class="pillbtn" id="csUpload">⬆ 上传到云端</button>
+      <button class="pillbtn" id="csDownload">⬇ 从云端下载</button>
+      <label class="pillbtn chk" id="csAutoLabel" title="答题后 8 秒自动上传（云端有更新时会自动暂停并提示）">
+        <input type="checkbox" id="csAuto" checked><span>自动上传</span>
+      </label>
+      <label class="pillbtn chk" id="csHistLabel" title="显示每次交卷的正确率趋势">
+        <input type="checkbox" id="csHist"><span>答题历史</span>
+      </label>
+    </div>
+    <div class="hint">
+      在 GitHub → Settings → Developer settings → Personal access tokens 生成 token，<b>只勾 <code>gist</code></b> 一项。
+      数据存在你自己的 <b>私密 Gist</b> 里；token 只保存在本机浏览器，不会写进页面文件。
+      手机 / 电脑各填一次同一个 token 即可互通。
+    </div>
+  </div>
+
+  <!-- 答题历史趋势（默认收起） -->
+  <div class="histwrap hide" id="histWrap">
+    <h3>答题历史（最近 <span id="histN">0</span> 次交卷）</h3>
+    <div class="histbar" id="histBar"></div>
+    <div class="histlegend" id="histLegend"></div>
+  </div>
+
+  <div class="statbar" id="statbar"></div>
+  <div class="bar"><i id="progress"></i></div>
+
+  <section id="sheet" aria-label="题目列表"></section>
+  <div class="pager" id="pager"></div>
+
+  <footer>
+    快捷键：<kbd>←</kbd> <kbd>→</kbd> 翻页　·　单选 / 多选都只是「选中」，点<b>「交卷判分」</b>后统一出答案与解析　·　右侧答题卡点题号可跳题
+    <br>「⚐ 标记」记下拿不准的题，「☆ 收藏」把题收进收藏夹（保存在本机浏览器）
+  </footer>
+</div>
+
+<aside class="navwrap" id="navwrap" aria-label="答题卡">
+  <div class="nhead" id="navHead" title="点击展开 / 收起答题卡">
+    <span class="ntitle">答题卡</span>
+    <span class="ncount" id="navCount">0 / 0</span>
+    <span class="ncaret">▾</span>
+  </div>
+  <div class="nbody" id="navBody">
+    <div class="nlabel" id="navLegend">
+      <span class="dot"><i style="background:#fff;border:1px solid #e3e7ec"></i>未答</span>
+      <span class="dot"><i style="background:#e7f6ef;border:1px solid #b7e2ce"></i>对</span>
+      <span class="dot"><i style="background:#fdecea;border:1px solid #f5c6c0"></i>错</span>
+    </div>
+    <div class="navgrid" id="navgrid"></div>
+  </div>
+</aside>
+</div>
+<div class="qz-toast" id="qzToast" aria-live="polite"></div>
+</div><style>/* ============================================================
+   AiAgentGuide · 知识测验（书风皮肤）
+   作用域：.qz（独立页在 <body class="qz">，书内路由在 <div class="qz quiz-embed">）
+   所有颜色走 --qz-* 变量，亮/暗主题随 html[data-theme] 切换
+   ============================================================ */
+
+:root{
+  --qz-bg:#fbfbf9; --qz-bg-soft:#f4f4ef; --qz-panel:#ffffff;
+  --qz-ink:#1c1f1a; --qz-ink-2:#3a4036; --qz-muted:#6b7164; --qz-faint:#8f9588;
+  --qz-line:#e4e4dd; --qz-line-strong:#d2d3c9;
+  --qz-accent:#c9e265; --qz-accent-strong:#8fa93c; --qz-accent-soft:#f0f5df; --qz-accent-tint:#eef4dc;
+  --qz-green:#2f7a34; --qz-green-soft:#eef6e4; --qz-green-line:#cfe3b4;
+  --qz-red:#b8452f; --qz-red-soft:#fbebe6; --qz-red-line:#f0c7bc;
+  --qz-amber:#9a6a00; --qz-amber-soft:#fbf3df; --qz-amber-line:#ead9ae;
+  --qz-purple:#6d4ee0; --qz-purple-soft:#f0ecfd;
+  --qz-radius:14px;
+  --qz-shadow:0 1px 2px rgba(20,24,15,.04), 0 8px 24px rgba(20,24,15,.05);
+  --qz-serif:"Georgia","Times New Roman","Songti SC","Noto Serif SC",serif;
+  --qz-sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --qz-mono:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+
+html[data-theme="dark"]{
+  --qz-bg:#12140f; --qz-bg-soft:#191c16; --qz-panel:#1a1d17;
+  --qz-ink:#eef1e8; --qz-ink-2:#cdd3c2; --qz-muted:#9aa18e; --qz-faint:#7b826f;
+  --qz-line:#2a2e25; --qz-line-strong:#3a3f34;
+  --qz-accent:#c9e265; --qz-accent-strong:#b7d255; --qz-accent-soft:#232a18; --qz-accent-tint:#222916;
+  --qz-green:#8fd07a; --qz-green-soft:#1c2716; --qz-green-line:#33492a;
+  --qz-red:#f08a75; --qz-red-soft:#2a1815; --qz-red-line:#4d2a22;
+  --qz-amber:#e2b25a; --qz-amber-soft:#2a2314; --qz-amber-line:#4a3c1e;
+  --qz-purple:#b7a4ff; --qz-purple-soft:#211c33;
+  --qz-shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.3);
+}
+
+.qz *,.qz *::before,.qz *::after{box-sizing:border-box}
+body.qz{margin:0;padding:0;background:var(--qz-bg);color:var(--qz-ink);
+  font-family:var(--qz-sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.qz{color:var(--qz-ink);font-family:var(--qz-sans);font-size:15px;line-height:1.7;
+  text-align:left;letter-spacing:normal}
+.qz code{font-family:var(--qz-mono);font-size:.88em;background:var(--qz-bg-soft);
+  border:1px solid var(--qz-line);border-radius:5px;padding:1px 5px;color:var(--qz-ink)}
+.qz kbd{background:var(--qz-bg-soft);border:1px solid var(--qz-line);border-bottom-width:2px;border-radius:5px;
+  padding:1px 5px;font-family:var(--qz-mono);font-size:11.5px;color:var(--qz-ink-2)}
+.qz ::selection{background:var(--qz-accent);color:#1b210f}
+
+/* ---------- 整体骨架（正文 + 右侧答题卡） ---------- */
+.qz .shell{display:flex;align-items:flex-start;justify-content:center;gap:14px;
+  max-width:1184px;margin:0 auto;padding:0 18px}
+.qz .app{max-width:900px;flex:1 1 900px;min-width:0;padding:24px 0 110px}
+
+/* 书内路由（/astro/quiz/）外层容器：宽度交给 .shell 自己算 */
+.qz.quiz-embed{max-width:1260px;margin:0 auto;padding:12px 0 40px}
+.qz .tn-standalone{color:var(--qz-muted);border-bottom-style:dotted}
+.qz .tn-standalone:hover{color:var(--qz-ink)}
+
+/* ---------- 顶部返回条 ---------- */
+.qz .topnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;
+  color:var(--qz-muted);margin-bottom:12px;padding:0 2px}
+.qz .topnav a{color:var(--qz-ink);text-decoration:none;border-bottom:1px solid var(--qz-accent);padding-bottom:1px;transition:border-color .15s}
+.qz .topnav a:hover{border-bottom-color:var(--qz-accent-strong)}
+.qz .topnav .tn-sep{color:var(--qz-line-strong)}
+.qz .topnav .tn-note{margin-left:auto;letter-spacing:.02em;color:var(--qz-faint)}
+.qz .qz-theme{width:28px;height:28px;border-radius:99px;border:1px solid var(--qz-line);
+  background:var(--qz-panel);color:var(--qz-ink-2);font-size:14px;line-height:1;cursor:pointer;transition:.15s;padding:0}
+.qz .qz-theme:hover{border-color:var(--qz-line-strong);color:var(--qz-ink)}
+.quiz-embed #qzTheme{display:none}
+
+/* ---------- 页头 ---------- */
+.qz header.top{position:relative;overflow:hidden;background:var(--qz-panel);
+  border:1px solid var(--qz-line);border-radius:18px;padding:24px 26px 22px;margin-bottom:14px;
+  box-shadow:var(--qz-shadow)}
+.qz header.top::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--qz-accent),var(--qz-accent-strong))}
+.qz .kicker{display:inline-block;font-size:11px;letter-spacing:.14em;color:var(--qz-accent-strong);
+  background:var(--qz-accent-soft);padding:3px 10px;border-radius:99px;font-weight:700;margin-bottom:10px}
+html[data-theme="dark"] .qz .kicker{color:var(--qz-accent)}
+.qz h1{font-family:var(--qz-serif);font-size:30px;line-height:1.25;margin:0 0 8px;
+  letter-spacing:-.02em;font-weight:700;color:var(--qz-ink)}
+.qz .sub{color:var(--qz-muted);margin:0;font-size:13.4px;line-height:1.75}
+.qz .sub b{color:var(--qz-ink-2)}
+
+/* ---------- 来源条（深链） ---------- */
+.qz .srcbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;background:var(--qz-accent-tint);
+  border:1px solid var(--qz-accent-soft);border-radius:12px;padding:9px 13px;margin-bottom:12px;
+  font-size:13px;color:var(--qz-ink-2);line-height:1.6}
+.qz .srcbar .sb-strong{font-weight:650;color:var(--qz-ink)}
+.qz .srcbar a{color:var(--qz-ink-2);text-decoration:none;border-bottom:1px solid var(--qz-accent-strong)}
+.qz .srcbar a:hover{color:var(--qz-ink)}
+.qz .srcbar button{margin-left:auto;font:inherit;font-size:12.5px;padding:4px 10px;border-radius:8px;
+  border:1px solid var(--qz-line-strong);background:var(--qz-panel);color:var(--qz-ink-2);cursor:pointer}
+.qz .srcbar button:hover{border-color:var(--qz-accent-strong);color:var(--qz-ink)}
+
+/* ---------- 工具条 ---------- */
+.qz .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.qz .pillbtn{font:inherit;font-size:13px;padding:7px 13px;border-radius:9px;border:1px solid var(--qz-line);
+  background:var(--qz-panel);color:var(--qz-ink-2);cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .15s;
+  font-weight:550;line-height:1.4}
+.qz .pillbtn:hover{border-color:var(--qz-line-strong);color:var(--qz-ink)}
+.qz .pillbtn:active{transform:translateY(1px)}
+.qz .pillbtn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.qz .pillbtn.on{background:var(--qz-ink);border-color:var(--qz-ink);color:var(--qz-bg);font-weight:650}
+.qz .pillbtn.on.star,.qz .pillbtn.on.wrong,.qz .pillbtn.on.saved{background:var(--qz-ink);border-color:var(--qz-ink);color:var(--qz-bg)}
+.qz .sep{flex:1}
+.qz select.pillbtn{font-family:inherit;appearance:none;-webkit-appearance:none;padding-right:28px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%238f9588' stroke-width='1.6' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 9px center}
+.qz .toolbar.modes .sep{margin:0 2px}
+.qz .toolbar.modes #chapterFilter{max-width:230px;min-width:120px}
+.qz .toolbar.modes #pageSize{max-width:136px}
+.qz input[type="checkbox"]{accent-color:var(--qz-accent-strong)}
+
+/* ---------- 组卷设置（折叠） ---------- */
+.qz .compose-fold{border:1px solid var(--qz-line);border-radius:12px;background:var(--qz-panel);
+  margin-bottom:12px;transition:border-color .15s}
+.qz .compose-fold[open]{border-color:var(--qz-line-strong)}
+.qz .compose-fold>summary{display:flex;align-items:center;gap:10px;padding:9px 13px;cursor:pointer;
+  user-select:none;list-style:none;font-size:12.8px;color:var(--qz-ink-2)}
+.qz .compose-fold>summary::-webkit-details-marker{display:none}
+.qz .compose-fold>summary::before{content:"▸";display:inline-block;font-size:10px;color:var(--qz-faint);
+  transition:transform .18s}
+.qz .compose-fold[open]>summary::before{transform:rotate(90deg)}
+.qz .compose-fold .cf-title{font-weight:700;letter-spacing:.02em;color:var(--qz-ink)}
+.qz .compose-fold .cf-sum{color:var(--qz-muted);font-size:12.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qz .toolbar.compose{background:transparent;border:0;border-top:1px solid var(--qz-line);border-radius:0;
+  padding:10px 13px 12px;margin-bottom:0;gap:7px}
+.qz .toolbar.compose .compose-label{font-size:11.5px;font-weight:700;color:var(--qz-muted);letter-spacing:.06em;margin-right:2px}
+.qz .pillbtn.chk{display:inline-flex;align-items:center;gap:6px;user-select:none;cursor:pointer}
+.qz .pillbtn.chk input{margin:0;cursor:pointer}
+.qz .pillbtn.chk:has(input:checked){background:var(--qz-accent-soft);border-color:var(--qz-accent-strong);color:var(--qz-ink)}
+
+/* ---------- 云同步 ---------- */
+.qz .syncbtn{position:relative}
+.qz .syncbtn .dotmark{display:inline-block;width:7px;height:7px;border-radius:99px;
+  background:var(--qz-line-strong);margin-right:6px;vertical-align:1px}
+.qz .syncbtn.on .dotmark{background:var(--qz-green)}
+.qz .syncpanel{background:var(--qz-panel);border:1px solid var(--qz-line);border-radius:12px;
+  padding:12px 14px;margin-bottom:12px;font-size:13px;color:var(--qz-ink-2)}
+.qz .syncpanel.hide{display:none}
+.qz .syncpanel .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qz .syncpanel .row:last-child{margin-bottom:0}
+.qz .syncpanel input[type=password],.qz .syncpanel input[type=text]{
+  flex:1 1 240px;min-width:180px;padding:6px 9px;border:1px solid var(--qz-line);
+  border-radius:7px;font-size:12.5px;font-family:var(--qz-mono);
+  color:var(--qz-ink);background:var(--qz-bg)}
+.qz .syncpanel input[type=password]:focus,.qz .syncpanel input[type=text]:focus{
+  outline:none;border-color:var(--qz-accent-strong);box-shadow:0 0 0 3px var(--qz-accent-soft)}
+.qz .syncpanel .hint{font-size:12px;color:var(--qz-muted);line-height:1.7}
+.qz .syncpanel .status{font-size:12.5px;color:var(--qz-ink-2)}
+.qz .syncpanel .status b{color:var(--qz-ink)}
+.qz .syncpanel .status.err{color:var(--qz-red)}
+.qz .syncpanel .status.ok{color:var(--qz-green)}
+.qz .syncpanel a{color:var(--qz-accent-strong)}
+
+/* ---------- 答题历史 ---------- */
+.qz .histwrap{background:var(--qz-panel);border:1px solid var(--qz-line);border-radius:12px;
+  padding:12px 14px;margin-bottom:12px}
+.qz .histwrap.hide{display:none}
+.qz .histwrap h3{font-size:13.5px;margin:0 0 10px;color:var(--qz-ink)}
+.qz .histbar{display:flex;align-items:flex-end;gap:4px;height:64px;margin-bottom:6px}
+.qz .histbar i{flex:1 1 0;min-width:3px;background:var(--qz-accent-strong);border-radius:3px 3px 0 0;
+  opacity:.85;transition:opacity .15s}
+.qz .histbar i:hover{opacity:1}
+.qz .histlegend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--qz-muted)}
+.qz .histempty{font-size:12.5px;color:var(--qz-muted)}
+
+/* ---------- 状态条 ---------- */
+.qz .statbar{display:flex;gap:6px 16px;flex-wrap:wrap;background:var(--qz-panel);border:1px solid var(--qz-line);
+  border-radius:12px;padding:10px 15px;font-size:13px;color:var(--qz-muted);margin-bottom:10px}
+.qz .statbar b{color:var(--qz-ink);font-variant-numeric:tabular-nums}
+.qz .statbar .qz-tick{font-variant-numeric:tabular-nums;color:var(--qz-ink)}
+.qz .bar{height:5px;background:var(--qz-bg-soft);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qz .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--qz-accent-strong),var(--qz-accent));width:0;transition:width .3s}
+.qz .composehint{flex-basis:100%;font-size:11.7px;color:var(--qz-faint);border-top:1px dashed var(--qz-line);
+  padding-top:7px;margin-top:1px}
+.qz .composehint b{color:var(--qz-ink-2)}
+
+/* ---------- 答题卡（贴着正文右侧的悬浮面板） ---------- */
+.qz .navwrap{
+  flex:0 0 234px; width:234px; align-self:flex-start;
+  position:sticky; top:calc(var(--header-h, 0px) + 16px); z-index:60;
+  max-height:calc(100vh - 32px);
+  display:flex; flex-direction:column;
+  background:var(--qz-panel);
+  border:1px solid var(--qz-line); border-radius:var(--qz-radius);
+  box-shadow:var(--qz-shadow);
+  padding:11px 12px 12px;
+}
+.qz .nhead{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.qz .nhead:hover .ntitle{color:var(--qz-accent-strong)}
+.qz .ntitle{font-size:12.8px;font-weight:700;color:var(--qz-ink);transition:.15s}
+.qz .ncount{font-size:11.8px;color:var(--qz-muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.qz .ncaret{font-size:10px;color:var(--qz-faint);transition:transform .18s;line-height:1}
+.qz .navwrap.collapsed .ncaret{transform:rotate(-90deg)}
+.qz .navwrap.collapsed{width:auto;padding:9px 12px}
+.qz .navwrap.collapsed .nbody{display:none}
+.qz .nbody{margin-top:9px;padding:4px 3px 2px;overflow:auto;min-height:0}
+.qz .nlabel{font-size:11px;color:var(--qz-muted);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap}
+.qz .dot{display:inline-flex;align-items:center;gap:4px}
+.qz .dot i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.qz .navgrid{display:flex;flex-wrap:wrap;gap:4px}
+.qz .navbtn{
+  position:relative;
+  width:29px;height:26px;border-radius:6px;border:1px solid var(--qz-line);background:var(--qz-panel);
+  color:var(--qz-ink-2);font:inherit;font-size:11.6px;font-weight:600;cursor:pointer;
+  font-variant-numeric:tabular-nums;transition:border-color .12s,background .12s,color .12s;padding:0;
+}
+.qz .navbtn:hover{border-color:var(--qz-line-strong);color:var(--qz-ink)}
+.qz .navbtn.done{background:var(--qz-accent-soft);border-color:var(--qz-accent-strong);color:var(--qz-ink)}
+.qz .navbtn.right{background:var(--qz-green-soft);border-color:var(--qz-green-line);color:var(--qz-green)}
+.qz .navbtn.wrong{background:var(--qz-red-soft);border-color:var(--qz-red-line);color:var(--qz-red)}
+.qz .navbtn.cur{box-shadow:inset 0 0 0 2px var(--qz-ink);border-color:var(--qz-ink);color:var(--qz-ink);font-weight:700}
+.qz .navbtn.marked::before{content:"";position:absolute;top:2px;right:2px;width:4px;height:4px;border-radius:50%;background:var(--qz-amber)}
+.qz .navbtn.saved::after{content:"";position:absolute;bottom:2px;right:2px;width:4px;height:4px;border-radius:50%;background:var(--qz-purple)}
+
+/* 窄屏放不下并排布局，退回右上角悬浮（此时脚本会默认收起） */
+@media (max-width:860px){
+  .qz .shell{display:block;max-width:900px}
+  .qz .app{max-width:none}
+  .qz .navwrap{position:fixed;top:12px;right:12px;width:234px;max-width:calc(100vw - 24px);
+    max-height:calc(100vh - 24px)}
+  .qz .hotkeys{display:none}
+}
+
+/* ---------- 题目卡 ---------- */
+.qz .qcard{background:var(--qz-panel);border:1px solid var(--qz-line);border-radius:var(--qz-radius);
+  padding:18px 20px 17px;margin-bottom:12px;scroll-margin-top:14px;
+  transition:border-color .18s,box-shadow .18s}
+.qz .qcard:hover{border-color:var(--qz-line-strong);box-shadow:var(--qz-shadow)}
+.qz .chead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:11px}
+.qz .qno{font-family:var(--qz-mono);font-size:12px;font-weight:700;color:var(--qz-accent-strong);
+  background:var(--qz-accent-soft);border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+html[data-theme="dark"] .qz .qno{color:var(--qz-accent)}
+.qz .pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;
+  background:var(--qz-bg-soft);color:var(--qz-ink-2);line-height:1.6}
+.qz .p-type{background:var(--qz-bg-soft);color:var(--qz-ink-2)}
+.qz .p-multi{background:var(--qz-amber-soft);color:var(--qz-amber)}
+.qz .p-tag{background:var(--qz-accent-soft);color:var(--qz-ink-2)}
+.qz .p-lv{background:var(--qz-bg-soft);color:var(--qz-muted)}
+.qz .p-star{background:var(--qz-purple-soft);color:var(--qz-purple)}
+.qz .p-w{background:var(--qz-amber-soft);color:var(--qz-amber)}
+.qz .grow{flex:1}
+.qz .state{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+.qz .s-right{background:var(--qz-green-soft);color:var(--qz-green)}
+.qz .s-wrong{background:var(--qz-red-soft);color:var(--qz-red)}
+.qz .s-none{background:var(--qz-bg-soft);color:var(--qz-faint)}
+.qz .s-done{background:var(--qz-accent-soft);color:var(--qz-ink-2)}
+.qz .hbtn{font:inherit;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;
+  border:1px solid var(--qz-line);background:transparent;color:var(--qz-muted);cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;line-height:1.6;white-space:nowrap}
+.qz .hbtn:hover{border-color:var(--qz-line-strong);color:var(--qz-ink)}
+.qz .hbtn.on{font-weight:650}
+.qz .markbtn.on{background:var(--qz-amber-soft);border-color:var(--qz-amber-line);color:var(--qz-amber)}
+.qz .savebtn.on{background:var(--qz-accent-soft);border-color:var(--qz-accent-strong);color:var(--qz-ink-2)}
+.qz .qtext{font-size:15.5px;font-weight:650;line-height:1.7;margin:0 0 13px;color:var(--qz-ink)}
+
+.qz .opts{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.qz .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--qz-line);border-radius:11px;
+  padding:10px 12px;cursor:pointer;transition:border-color .14s,background .14s,transform .14s,box-shadow .14s;
+  background:var(--qz-panel);text-align:left;font:inherit;font-size:14px;color:var(--qz-ink);line-height:1.6;width:100%}
+.qz .opt:hover{border-color:var(--qz-line-strong);background:var(--qz-bg-soft)}
+.qz .opt .key{flex:0 0 22px;height:22px;border-radius:6px;background:var(--qz-bg-soft);color:var(--qz-ink-2);
+  font-family:var(--qz-mono);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  transition:background .14s,color .14s}
+.qz .opt.sel{border-color:var(--qz-accent-strong);background:var(--qz-accent-soft);box-shadow:0 0 0 1px var(--qz-accent-strong) inset}
+.qz .opt.sel .key{background:var(--qz-accent-strong);color:#1b210f}
+.qz .opt.correct{border-color:var(--qz-green-line);background:var(--qz-green-soft)}
+.qz .opt.correct .key{background:var(--qz-green);color:var(--qz-panel)}
+.qz .opt.wrong{border-color:var(--qz-red-line);background:var(--qz-red-soft)}
+.qz .opt.wrong .key{background:var(--qz-red);color:var(--qz-panel)}
+.qz .opt[disabled]{cursor:default;pointer-events:none}
+
+.qz .cfoot{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.qz .btn{font:inherit;font-size:13.5px;font-weight:650;padding:8px 17px;border-radius:9px;
+  border:1px solid var(--qz-ink);background:var(--qz-ink);color:var(--qz-bg);cursor:pointer;
+  transition:transform .15s,filter .15s,background .15s}
+.qz .btn:hover{transform:translateY(-1px)}
+.qz .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.qz .ghost{background:transparent;color:var(--qz-ink-2);border-color:var(--qz-line)}
+.qz .ghost:hover{border-color:var(--qz-line-strong);color:var(--qz-ink);transform:none}
+.qz .tip{font-size:12.3px;color:var(--qz-muted)}
+
+/* 解析区 */
+.qz .fb{margin-top:13px;border-radius:12px;padding:13px 15px 12px;font-size:13.8px;border:1px solid}
+.qz .fb.ok{background:var(--qz-green-soft);border-color:var(--qz-green-line)}
+.qz .fb.no{background:var(--qz-red-soft);border-color:var(--qz-red-line)}
+.qz .fb .verdict{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;line-height:1.6}
+.qz .fb.ok .verdict{color:var(--qz-green)}
+.qz .fb.no .verdict{color:var(--qz-red)}
+.qz .fb .verdict .vsub{font-weight:500;font-size:12.8px;color:var(--qz-ink-2)}
+.qz .fb.ok .verdict .vsub,.qz .fb.no .verdict .vsub{color:var(--qz-ink-2)}
+.qz .fb .ex{color:var(--qz-ink-2);line-height:1.78}
+.qz .fb .ex p{margin:0 0 8px}
+.qz .fb .ex p:last-child{margin-bottom:0}
+.qz .fb .ex strong{color:var(--qz-ink)}
+.qz .fb .ex code{background:var(--qz-panel);border-color:var(--qz-line)}
+.qz .fb .link{margin-top:9px;padding-top:9px;border-top:1px dashed var(--qz-line-strong);
+  font-size:12.3px;color:var(--qz-muted);line-height:1.8}
+.qz .kb-back{color:var(--qz-ink-2);text-decoration:none;border-bottom:1px solid var(--qz-accent);
+  padding-bottom:1px}
+.qz .fb .link .kb-back{color:var(--qz-ink-2);border-bottom-color:var(--qz-accent-strong)}
+.qz .kb-back:hover{color:var(--qz-ink)}
+
+/* ---------- 分页条 ---------- */
+.qz .pager{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  background:var(--qz-panel);border:1px solid var(--qz-line);border-radius:var(--qz-radius);
+  padding:12px 15px;margin-top:14px;position:sticky;bottom:12px;z-index:40;
+  box-shadow:0 -2px 14px rgba(20,24,15,.06)}
+.qz .pages{display:flex;gap:5px;flex-wrap:wrap}
+.qz .pg{min-width:30px;height:28px;border-radius:7px;border:1px solid var(--qz-line);background:var(--qz-panel);
+  color:var(--qz-ink-2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:0 8px;
+  font-variant-numeric:tabular-nums;transition:.12s}
+.qz .pg:hover{border-color:var(--qz-line-strong)}
+.qz .pg.on{background:var(--qz-ink);border-color:var(--qz-ink);color:var(--qz-bg)}
+.qz .pg .badge{font-size:10.5px;color:var(--qz-red);font-weight:700;margin-left:3px}
+.qz .pg.on .badge{color:var(--qz-bg)}
+
+/* ---------- 交卷结算页 ---------- */
+.qz .result{background:var(--qz-panel);border:1px solid var(--qz-line);border-radius:18px;
+  padding:28px 28px 26px;box-shadow:var(--qz-shadow)}
+.qz .rhero{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:18px;
+  animation:qzFadeUp .32s ease both}
+.qz .ringwrap{position:relative;width:132px;height:132px;flex:0 0 132px}
+.qz .ring{width:132px;height:132px;display:block;transform:rotate(-90deg)}
+.qz .ring circle{fill:none;stroke-width:9}
+.qz .ring-bg{stroke:var(--qz-bg-soft)}
+.qz .ring-val{stroke-linecap:round;stroke-dasharray:var(--circ);animation:qzRing .9s cubic-bezier(.2,.7,.2,1) both}
+.qz .ring-good{stroke:var(--qz-green)}
+.qz .ring-mid{stroke:var(--qz-amber)}
+.qz .ring-low{stroke:var(--qz-red)}
+.qz .ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.qz .ring-txt b{font-family:var(--qz-serif);font-size:33px;line-height:1;letter-spacing:-.02em;color:var(--qz-ink)}
+.qz .ring-txt b small{font-size:14px;font-weight:500;color:var(--qz-muted);margin-left:1px}
+.qz .ring-txt span{font-size:10.5px;letter-spacing:.12em;color:var(--qz-muted)}
+.qz .rverdict{flex:1 1 300px;min-width:240px}
+.qz .rverdict .eyebrow{font-size:11px;letter-spacing:.14em;color:var(--qz-accent-strong);font-weight:700}
+html[data-theme="dark"] .qz .rverdict .eyebrow{color:var(--qz-accent)}
+.qz .rverdict h2{font-family:var(--qz-serif);font-size:27px;line-height:1.3;margin:4px 0 6px;
+  letter-spacing:-.015em;font-weight:700;color:var(--qz-ink)}
+.qz .rverdict p{color:var(--qz-muted);margin:0 0 12px;font-size:13.4px;line-height:1.75}
+.qz .rchips{display:flex;flex-wrap:wrap;gap:7px}
+.qz .rchip{font-size:12.3px;padding:4px 11px;border-radius:99px;background:var(--qz-bg-soft);
+  color:var(--qz-muted);border:1px solid var(--qz-line);line-height:1.6}
+.qz .rchip b{color:var(--qz-ink);font-variant-numeric:tabular-nums}
+.qz .rchip.warn{background:var(--qz-amber-soft);border-color:var(--qz-amber-line);color:var(--qz-amber)}
+.qz .rchip.warn b{color:var(--qz-amber)}
+.qz .rsec{display:flex;align-items:baseline;gap:9px;margin:22px 0 10px}
+.qz .rsec h3{font-size:14.5px;font-weight:700;margin:0;color:var(--qz-ink)}
+.qz .rsec .cnt{font-size:12px;color:var(--qz-muted);font-variant-numeric:tabular-nums}
+.qz .wchapters{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.qz .wch{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 12px;
+  border:1px solid var(--qz-line);border-radius:10px;background:var(--qz-bg-soft);font-size:12.8px}
+.qz .wch-name{font-weight:650;color:var(--qz-ink)}
+.qz .wch-n{color:var(--qz-red);font-weight:650}
+.qz .wch-kb{margin-left:auto;color:var(--qz-muted)}
+.qz .wch-kb a{color:var(--qz-ink-2);text-decoration:none;border-bottom:1px solid var(--qz-accent-strong);margin:0 2px}
+.qz .wch-kb a:hover{color:var(--qz-ink)}
+.qz .rcard{border:1px solid var(--qz-line);border-radius:12px;padding:12px 14px;margin-bottom:9px;
+  background:var(--qz-bg);animation:qzFadeUp .3s ease both}
+.qz .rcard .q{font-weight:650;font-size:14px;margin-bottom:4px;line-height:1.65;color:var(--qz-ink)}
+.qz .rcard .m{font-size:12.5px;color:var(--qz-muted);line-height:1.7}
+.qz .rcard .ex{margin-top:8px;font-size:13px;color:var(--qz-ink-2);line-height:1.78}
+.qz .rcard .ex p{margin:0 0 7px}
+.qz .rcard .ex p:last-child{margin-bottom:0}
+.qz .rcard .ex strong{color:var(--qz-ink)}
+.qz .rcard .link{margin-top:8px;font-size:12.2px;color:var(--qz-muted)}
+.qz .okline{color:var(--qz-green);font-weight:700}
+.qz .noline{color:var(--qz-red);font-weight:700}
+.qz .rgood{color:var(--qz-muted);font-size:13.4px;padding:8px 2px}
+.qz .ractions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px dashed var(--qz-line)}
+.qz .result-empty{color:var(--qz-muted);font-size:14px;line-height:1.8}
+
+/* ---------- 浮动提示 ---------- */
+.qz .qz-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);opacity:0;
+  pointer-events:none;background:var(--qz-ink);color:var(--qz-bg);font-size:12.5px;font-weight:600;
+  padding:8px 15px;border-radius:99px;box-shadow:var(--qz-shadow);z-index:300;
+  transition:opacity .2s,transform .2s;white-space:nowrap}
+.qz .qz-toast.show{opacity:1;transform:translate(-50%,0)}
+
+.qz footer{margin-top:26px;text-align:center;color:var(--qz-muted);font-size:12.3px;line-height:1.9}
+
+.qz .hide{display:none !important}
+
+@keyframes qzRing{from{stroke-dashoffset:var(--circ)}to{stroke-dashoffset:var(--off)}}
+@keyframes qzFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:700px){
+  .qz .topnav .tn-note{display:none}
+  .qz .toolbar.modes .pillbtn{padding:6px 10px;font-size:12.5px}
+  .qz .app{padding:16px 0 92px}
+  .qz header.top{padding:19px 17px 17px;border-radius:16px}
+  .qz h1{font-size:24px}
+  .qz .qcard{padding:15px 14px 14px}
+  .qz .qtext{font-size:14.6px}
+  .qz .opt{font-size:13.5px;padding:9px 10px}
+  .qz .result{padding:20px 16px 18px}
+  .qz .rhero{gap:16px}
+  .qz .ringwrap,.qz .ring{width:104px;height:104px;flex-basis:104px}
+  .qz .ring-txt b{font-size:26px}
+  .qz .rverdict h2{font-size:22px}
+  .qz .pager{bottom:8px;padding:10px 11px}
+}
+
+/* ---------- 减少动效 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .qz *,.qz *::before,.qz *::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important;
+  }
+}
+</style><script>window.__QUIZ_SRC = {"embed":true,"astroBase":"/AiAgentGuide/astro","root":"/AiAgentGuide","bank":[{"id":"ch00-01","c":"ch00","concept":"Token 密度","w":2,"t":"single","lv":"L1","tag":"Token 密度","q":"GPT 系列模型中，中文文本的 Token 消耗通常比英文多约多少倍？","o":["约 0.5 倍，中文更省","约 1.5-2 倍，中文分词效率较低","完全相同，Token 数与语言无关","约 3 倍，中文每个字固定 3 个 Token"],"a":[1],"e":"分词器基于 BPE：英文一个单词通常 1~2 个 Token，中文一个汉字约 1.5~2 个 Token，所以中文 Token 密度更高。注意 D 是常见误答——那是 UTF-8 字节数，不是 Token 数。"},{"id":"ch00-02","c":"ch00","concept":"Prompt 分层","w":2,"t":"single","lv":"L1","tag":"Prompt 分层","q":"System Prompt 和 User Prompt 的核心区别是什么？","o":["System Prompt 是系统自动生成的，User Prompt 是用户输入的","System Prompt 用于设定角色和规则，User Prompt 是具体问题或任务","两者完全相同，只是位置不同","System Prompt 只能在 API 中使用，User Prompt 只能在聊天界面使用"],"a":[1],"e":"System 设定角色、行为规则与约束，整个对话持续生效；User 是当次的具体请求。API 中对应 role=\"system\" 与 role=\"user\"。"},{"id":"ch00-03","c":"ch00","concept":"Embedding 本质","w":2,"t":"single","lv":"L1","tag":"Embedding 本质","q":"Embedding 向量化的主要目的是什么？","o":["压缩文本以节省存储空间","将文本转换为数值向量，使语义相似的文本在向量空间中距离更近","加密文本内容保护隐私","将文本翻译成机器语言供编译器执行"],"a":[1],"e":"Embedding 把文本映射到高维向量空间，使语义相近者距离更近。省存储只是副产品，不是目的。"},{"id":"ch00-04","c":"ch00","concept":"只决定不执行","w":2,"t":"single","lv":"L2","tag":"只决定不执行","q":"Function Calling 中 LLM 的角色是什么？","o":["LLM 直接执行函数代码并返回结果","LLM 根据用户意图输出结构化的函数调用参数，由外部系统执行","LLM 只能调用预置的函数，不能自定义","LLM 负责编译函数代码为可执行文件"],"a":[1],"e":"LLM 只负责生成\"函数名 + 参数\"的结构化调用指令，**不执行任何代码**。执行由开发者代码完成。"},{"id":"ch00-05","c":"ch00","concept":"开源许可","w":1,"t":"single","lv":"L1","tag":"开源许可","q":"以下哪个模型的开源协议允许商业使用？","o":["GPT-4o（OpenAI 闭源）","Claude Sonnet（Anthropic 闭源）","Llama 3（Meta 开源，有商业限制）","Gemini Ultra（Google 闭源）"],"a":[2],"e":"Llama 3 允许商用但有月活限制（7 亿）。另外注意：Llama 系准确说是\"开放权重\"，许可是自定义 Community License，不是 OSI 认证的开源协议。"},{"id":"ch00-06","c":"ch00","concept":"CoT 的收益与代价","w":3,"t":"multi","lv":"L2","tag":"CoT 的收益与代价","q":"以下哪些是 Chain-of-Thought（CoT）思维链的优势？","o":["提升复杂推理任务的准确率","减少 Token 消耗降低成本","让推理过程可追溯便于调试","适用于所有类型的任务包括简单问答","可以通过分步推理解决数学应用题"],"a":[0,2,4],"e":"CoT 通过分步推理提升复杂任务准确率、过程透明可调试、适合数学逻辑题。但它**增加** Token 消耗（输出更多中间步骤），且对简单问答无益甚至有害。"},{"id":"ch00-07","c":"ch00","concept":"窗口的三个误区","w":2,"t":"multi","lv":"L2","tag":"窗口的三个误区","q":"关于上下文窗口，以下说法正确的是？","o":["上下文窗口越大，模型理解能力一定越强","上下文窗口满了可以通过摘要压缩历史对话","GPT-4o 最大支持 128K Token 的上下文窗口","上下文窗口内的信息模型一定能完美记住","Claude 3.5 Sonnet 支持 200K Token 的上下文窗口"],"a":[1,2,4],"e":"窗口大小 ≠ 理解能力，过长上下文会 Lost in the Middle（中段信息注意力下降）；窗口内信息也不保证被完美记住。"},{"id":"ch00-08","c":"ch00","concept":"Prompt 技巧 vs 训练算法","w":2,"t":"multi","lv":"L1","tag":"Prompt 技巧 vs 训练算法","q":"以下哪些属于 Prompt Engineering 的高级技巧？","o":["Few-Shot Prompting（少样本提示）","Role Prompting（角色扮演）","Gradient Descent（梯度下降）","Self-Consistency（自一致性）","Backpropagation（反向传播）"],"a":[0,1,3],"e":"梯度下降与反向传播是**模型训练阶段**的优化算法，不属于 Prompt 技巧。这是选择题最常设的干扰项。"},{"id":"ch00-09","c":"ch00","concept":"计费规则","w":2,"t":"multi","lv":"L2","tag":"计费规则","q":"选择关于 Token 计费正确的说法：","o":["Output Token 通常比 Input Token 贵 3-4 倍","Token 计费与模型版本无关，价格统一","缓存命中的 Input Token 可以享受折扣价","不同模型的 Token 价格差异可能达 10 倍以上","Token 计费只按字符数计算，与分词无关"],"a":[0,2,3],"e":"按**分词**计费而非字符数；输出因需逐 Token 自回归生成，通常贵 3~4 倍；模型间价差可达 10 倍以上。顺带记：**流式输出不省钱**，Token 总数与非流式相同。"},{"id":"ch00-10","c":"ch00","concept":"模型识别","w":2,"t":"multi","lv":"L1","tag":"模型识别","q":"以下哪些是主流的 Embedding 模型？","o":["text-embedding-3-small（OpenAI）","BGE（智源研究院）","ResNet-50（微软）","text2vec-large-chinese","YOLOv8（Ultralytics）"],"a":[0,1,3],"e":"ResNet-50 是图像分类模型、YOLOv8 是目标检测模型，都不是 Embedding 模型。"},{"id":"ch00-11","c":"ch00","concept":"三代进化","w":1,"t":"single","lv":"L2","tag":"三代进化","q":"AI 从 ChatBot 进化到 Agent 的第三代（2024-2026），解锁的核心能力是什么？","o":["生成文本","调用外部 API","自主规划多步任务、循环调用工具、自我纠错","基于训练数据回答问题"],"a":[2],"e":"第三代（ReAct 模式）的跃迁是自主规划 + 循环执行 + 自我纠错——不再是一问一答，而是能拆解任务、多步执行、按反馈调整。"},{"id":"ch00-12","c":"ch00","concept":"实时数据能力","w":1,"t":"single","lv":"L2","tag":"实时数据能力","q":"以下哪个能力是「第一代纯聊天」AI 完全不具备的？","o":["写文章","翻译","查实时天气","回答通识问题"],"a":[2],"e":"第一代只能基于训练数据生成文本，无法获取实时信息、不能调 API、不能执行代码。查实时天气需要工具调用，是第二代才有的能力。"},{"id":"ch00-13","c":"ch00","concept":"多步任务需闭环","w":3,"t":"single","lv":"L3","tag":"多步任务需闭环","q":"一个 Agent 要完成「帮用户订机票」这个任务，至少需要哪些能力组合？","o":["仅文本生成","文本生成 + 一次 API 调用","感知 + 决策 + 工具调用 + 循环观察 + 反馈","仅 Function Calling"],"a":[2],"e":"订机票涉及多步：理解需求→查航班→比价→确认→下单，需要完整的感知-决策-行动-观察-反馈闭环。"},{"id":"ch00-14","c":"ch00","concept":"区分点识别","w":3,"t":"multi","lv":"L3","tag":"区分点识别","q":"以下哪些是 Agent 区别于 ChatBot 的本质特征？（多选）","o":["能自主决定下一步做什么","拥有工具调用能力","能基于训练数据回答问题","能通过循环处理多步任务"],"a":[0,1,3],"e":"C 不是区分点——ChatBot 也能基于训练数据回答。Agent 的本质是自主决策 + 工具调用 + 循环执行多步任务。"},{"id":"ch00-15","c":"ch00","concept":"Agent 适用边界","w":4,"t":"multi","lv":"L3","tag":"适用边界","q":"关于 Agent 的适用场景，以下说法正确的是？（多选）","o":["需要调用外部工具的任务","需要多步决策的任务","确定性高、流程固定的任务","需要持续反馈和纠错的任务"],"a":[0,1,3],"e":"确定性高、流程固定的任务用传统程序更高效可靠——这是 Agent 的**边界**，也是高频考点。"},{"id":"ch01-01","c":"ch01","concept":"Agent 本质与差异","w":1,"t":"single","lv":"L1","tag":"Agent 本质","q":"AI Agent 与传统 Chatbot 的核心区别是什么？","o":["Agent 只能在命令行运行，Chatbot 只能在网页运行","Agent 具备自主规划和工具调用能力，Chatbot 只做对话回复","Agent 使用大模型，Chatbot 使用规则引擎","Agent 和 Chatbot 本质相同，只是叫法不同"],"a":[1],"e":"核心差异在**架构**：Agent 在 LLM 外挂了工具层、记忆层、循环控制层，跑\"感知→规划→行动→观察→反思\"闭环。"},{"id":"ch01-02","c":"ch01","concept":"闭环顺序","w":1,"t":"single","lv":"L2","tag":"闭环顺序","q":"Agentic Loop（Agent 循环）的标准流程顺序是？","o":["行动→感知→规划→观察","感知→行动→规划→反思","感知→规划→行动→观察→反思","规划→感知→观察→行动"],"a":[2],"e":"标准 Agentic Loop 是**5 步**：感知 → 规划 → 行动 → 观察 → 反思，然后回到感知进入下一轮。注意\"观察\"之后还有\"反思\"。"},{"id":"ch01-03","c":"ch01","concept":"逻辑组件 vs 硬件","w":1,"t":"single","lv":"L1","tag":"逻辑组件 vs 硬件","q":"以下哪个不是 AI Agent 的核心组件？","o":["LLM（大语言模型，负责推理和决策）","Memory（记忆系统，存储上下文）","Tools（工具集，执行具体操作）","GPU（图形处理器，渲染画面）"],"a":[3],"e":"核心组件 = LLM / Memory / Tools / Planning。GPU 是硬件层的算力资源，不是 Agent 的逻辑组件。"},{"id":"ch01-04","c":"ch01","concept":"发展史","w":1,"t":"single","lv":"L1","tag":"发展史","q":"AutoGPT 被认为是 AI Agent 发展史上的里程碑，主要因为？","o":["它是第一个基于 GPT-4 的应用","它首次展示了 Agent 自主分解任务、上网搜索、执行代码的闭环能力","它的代码量最大最复杂","它是 OpenAI 官方发布的产品"],"a":[1],"e":"2023 年开源，首次在公众面前验证了 Agent 范式的可行性：自主分解任务 → 搜索 → 写并执行代码 → 按结果调策略。"},{"id":"ch01-05","c":"ch01","concept":"自主决策","w":2,"t":"single","lv":"L2","tag":"自主决策","q":"Agent 的自主决策能力主要体现在？","o":["能自动选择调用哪个工具完成任务","能自动关闭不相关的浏览器标签","能自动升级自己的模型版本","能自动购买更多 GPU 算力"],"a":[0],"e":"核心是：LLM 根据任务和观察到的环境信息，自主判断**调哪个工具、传什么参数、要不要多步执行**——这是区别于固定流程脚本的关键。"},{"id":"ch01-06","c":"ch01","concept":"Agent 适用边界","w":4,"t":"multi","lv":"L3","tag":"适用边界","q":"以下哪些是 AI Agent 的典型应用场景？","o":["自动化代码审查和 Bug 修复","智能客服自动回复常见问题","自主上网搜索并总结研究报告","批量处理 Excel 数据并生成图表","自动管理服务器监控和告警处理"],"a":[0,2,3,4],"e":"B 偏传统 Chatbot（固定问答库）；除非客服需要调用工具查订单等操作，才升级为 Agent。"},{"id":"ch01-07","c":"ch01","concept":"Agent 增益与其代价","w":3,"t":"multi","lv":"L3","tag":"Agent 增益与其代价","q":"以下哪些是 Agent 相对于纯 LLM 的优势？","o":["能获取实时信息（通过搜索工具）","能执行代码和操作文件系统","推理速度一定比纯 LLM 快","能与其他 Agent 协作完成复杂任务","模型参数量一定比纯 LLM 大"],"a":[0,1,3],"e":"Agent 因需要多轮工具调用，通常比纯 LLM **更慢**；且它与 LLM 使用同一个底层模型，参数量无差异。"},{"id":"ch01-08","c":"ch01","concept":"产品认知","w":2,"t":"multi","lv":"L2","tag":"产品认知","q":"关于 Devin、Claude Computer Use、OpenAI Operator 三个产品，正确的说法是？","o":["Devin 定位为 AI 软件工程师，能自主完成开发任务","Claude Computer Use 能操控图形界面完成任务","OpenAI Operator 是开源的本地部署 Agent","三者都展示了 Agent 自主操作计算机界面的能力","三者都只能通过 API 调用，没有可视化界面"],"a":[0,1,3],"e":"OpenAI Operator 并非开源本地部署产品，这是唯一的错误项。"},{"id":"ch01-09","c":"ch01","concept":"Agent 不改模型权重","w":2,"t":"multi","lv":"L2","tag":"Agent 不改模型权重","q":"以下哪些属于 Agent 的环境交互能力？","o":["通过 API 获取外部数据","通过浏览器自动化操作网页","通过 SSH 执行远程服务器命令","通过传感器感知物理世界温度","通过修改自身模型权重来学习新知识"],"a":[0,1,2,3],"e":"Agent 使用**固定的 LLM**，靠外部记忆系统和工具扩展能力，**不修改自身模型权重**。E 是编造的干扰项。"},{"id":"ch01-10","c":"ch01","concept":"趋势判断","w":2,"t":"multi","lv":"L2","tag":"趋势判断","q":"Agent 的发展趋势包括以下哪些？","o":["从单一 Agent 向多 Agent 协作发展","从纯文本交互向多模态（视觉/语音）发展","从通用 Agent 向垂直领域专业化发展","从需要人类监督向完全自主无需人类参与发展","从基于 LLM 向基于传统规则引擎发展"],"a":[0,1,2],"e":"完全无需人类监督目前不现实（安全与伦理要求人类在环）；回退到规则引擎不成立，LLM 是 Agent 的核心推理引擎。"},{"id":"ch01-11","c":"ch01","concept":"完整链路","w":2,"t":"single","lv":"L2","tag":"完整链路","q":"Agent 从用户输入到输出的完整链路包含 8 个步骤，正确的顺序是？","o":["意图识别→任务分类→执行调度→工具选择→工具调用→结果验证→结果整合→输出呈现","输入→理解→执行→输出（4 步简化）","意图→规划→执行→反馈→修正→输出（6 步）","用户提问→LLM 思考→工具调用→返回答案（3 步）"],"a":[0],"e":"完整 8 步链路；简化版本会遗漏关键决策节点。"},{"id":"ch01-12","c":"ch01","concept":"任务分类","w":3,"t":"multi","lv":"L2","tag":"任务分类","q":"意图识别的四种任务类型包括哪些？（多选）","o":["信息查询型（问事实、查资料）","任务执行型（写代码、发邮件）","推理分析型（数学推理、逻辑判断）","创意生成型（写文案、设计方案）"],"a":[0,1,2,3],"e":"四种类型决定不同的执行路径和工具选择策略。"},{"id":"ch01-13","c":"ch01","concept":"调度决策","w":4,"t":"multi","lv":"L3","tag":"调度决策","q":"执行调度决策的核心考虑因素包括？（多选）","o":["任务类型（该用模型还是工具？）","执行成本（token 消耗、时间开销）","失败概率（可能出错的程度）","依赖关系（是否需要前序步骤的结果）"],"a":[0,1,2,3],"e":"调度需综合任务类型、执行成本、失败概率与依赖关系，而不是简单地\"都交给 LLM 处理\"。"},{"id":"ch01-14","c":"ch01","concept":"六大模块","w":1,"t":"single","lv":"L1","tag":"六大模块","q":"AI Agent 的六大核心模块不包括以下哪个？","o":["感知模块（Perception）","规划模块（Planning）","编译模块（Compilation）","反思模块（Reflection）"],"a":[2],"e":"六大模块 = 感知 / 规划 / 记忆 / 工具 / 执行 / 反思。编译模块属于编译器，不属于 Agent 架构。"},{"id":"ch01-15","c":"ch01","concept":"规划的输入来源","w":1,"t":"single","lv":"L2","tag":"规划的输入来源","q":"感知-规划-行动闭环中，规划模块的主要输入是什么？","o":["只有用户原始指令","感知模块的输出和记忆系统中的历史信息","只有工具执行的结果","只有外部 API 的返回数据"],"a":[1],"e":"规划模块综合\"感知到的环境与指令\"+\"记忆中的历史对话和经验\"，通过 LLM 生成下一步行动方案。"},{"id":"ch01-16","c":"ch01","concept":"反思触发条件","w":2,"t":"single","lv":"L2","tag":"反思触发条件","q":"Agent 的反思模块在什么情况下触发？","o":["只在任务完成时触发一次","在每次工具调用失败或结果不符合预期时触发","只在用户明确要求时触发","每隔固定时间自动触发"],"a":[1],"e":"通常在工具调用失败、结果不符预期、或 Agent 陷入循环时触发。高级实现还会在关键决策点主动反思。"},{"id":"ch01-17","c":"ch01","concept":"端到端 vs 模块化","w":1,"t":"single","lv":"L2","tag":"端到端 vs 模块化","q":"端到端 Agent 架构的主要特点是什么？","o":["所有功能由一个 LLM 完成，不区分模块","感知和规划由一个模型处理，执行和反思由另一个处理","每个模块使用独立的模型，通过管道连接","完全不需要 LLM，使用传统算法"],"a":[0],"e":"端到端：一个 LLM 包办从感知到行动决策的全部工作，不显式分模块。优点是简单直接，缺点是难调试、难优化特定环节。"},{"id":"ch01-18","c":"ch01","concept":"职责边界","w":1,"t":"single","lv":"L1","tag":"职责边界","q":"在 Agent 架构中，LLM 的角色是什么？","o":["负责存储历史对话数据","负责推理决策和自然语言理解，是 Agent 的大脑","负责执行代码和调用 API","负责加密通信和数据安全"],"a":[1],"e":"LLM 是大脑（推理/理解/规划）；记忆系统负责存储，工具与执行模块负责具体操作。LLM 本身既不存数据也不执行代码。"},{"id":"ch01-19","c":"ch01","concept":"模块化的收益与成本","w":3,"t":"multi","lv":"L3","tag":"模块化的收益与成本","q":"以下哪些是模块化 Agent 架构的优势？","o":["各模块可独立优化和替换","便于调试定位问题出在哪个环节","推理速度一定比端到端快","可以为不同模块选择不同的模型","架构更简单，代码量更少"],"a":[0,1,3],"e":"模块化更复杂、代码更多，模块间通信有开销，**不一定更快**；E 说反了。"},{"id":"ch01-20","c":"ch01","concept":"记忆分类","w":2,"t":"multi","lv":"L2","tag":"记忆分类","q":"Agent 的记忆系统通常包含哪些类型？","o":["短期记忆（工作记忆，存储当前对话上下文）","长期记忆（向量数据库，存储历史经验）","程序性记忆（存储工具使用方法和流程）","基因记忆（从父 Agent 继承的记忆）","情景记忆（存储特定事件的上下文）"],"a":[0,1,2,4],"e":"\"基因记忆\"是编造的干扰项——Agent 不会从父 Agent 继承记忆。"},{"id":"ch01-21","c":"ch01","concept":"执行模块边界","w":2,"t":"multi","lv":"L2","tag":"执行模块边界","q":"关于 Agent 执行模块，正确的说法是？","o":["执行模块负责调用工具和 API","执行模块需要处理工具调用失败的情况","执行模块只能调用一个工具","执行模块的输出会反馈给感知模块","执行模块负责生成自然语言回复"],"a":[0,1,3],"e":"执行模块可**并行调用多个工具**；生成自然语言回复是 **LLM** 的职责，不是执行模块的。"},{"id":"ch01-22","c":"ch01","concept":"逻辑架构 vs 部署架构","w":2,"t":"multi","lv":"L2","tag":"逻辑架构 vs 部署架构","q":"以下哪些是 Agent 架构设计的常见模式？","o":["端到端模式（单个 LLM 处理所有工作）","模块化模式（各功能分离，LLM 只做推理）","混合模式（核心模块化 + 部分端到端）","瀑布模式（严格顺序执行不可回溯）","微服务模式（每个工具独立部署为服务）"],"a":[0,1,2],"e":"瀑布模式过于僵化，不符合 Agent 的迭代循环特性；微服务是**部署架构**，不是 Agent 的逻辑架构。"},{"id":"ch01-23","c":"ch01","concept":"识别无意义干扰项","w":2,"t":"multi","lv":"L2","tag":"识别无意义干扰项","q":"设计 Agent 架构时需要考虑哪些关键因素？","o":["任务复杂度（简单任务用端到端，复杂任务用模块化）","延迟要求（实时场景需要精简流程）","成本预算（多模型调用成本更高）","模型颜色偏好（蓝色模型比红色好）","安全要求（高风险操作需要人工审核环节）"],"a":[0,1,2,4],"e":"\"模型颜色偏好\"是无意义项——这类明显荒谬的选项是送分，别因为多选就硬选。"},{"id":"ch01-24","c":"ch01","concept":"动态/静态 Prompt","w":1,"t":"single","lv":"L2","tag":"动态/静态 Prompt","q":"动态 Prompt 和静态 Prompt 的核心区别是？","o":["动态 Prompt 每轮重新组装上下文，静态 Prompt 系统指令固定不变","动态 Prompt 比静态 Prompt 更长","静态 Prompt 比动态 Prompt 更准确","两者没有实质区别"],"a":[0],"e":"动态部分按当前意图、记忆检索结果、工具描述等每轮重组；静态部分是系统指令与角色设定，作为固定基础框架。"},{"id":"ch01-25","c":"ch01","concept":"Token 预算分配","w":4,"t":"multi","lv":"L3","tag":"Token 预算分配","q":"上下文窗口中 token 分配策略包括哪些？（多选）","o":["系统指令预留（固定分配给角色设定和规则）","对话历史滚动（保留最近 N 轮，丢弃旧对话）","工具描述动态注入（按需加载相关工具描述）","全部 token 留给模型输出"],"a":[0,1,2],"e":"预算需在三部分间平衡；全部留给输出会导致模型缺乏足够上下文信息。"},{"id":"ch01-26","c":"ch01","concept":"缓存收益","w":1,"t":"single","lv":"L2","tag":"缓存收益","q":"Prompt Caching 命中时，输入 token 成本大约降低多少？","o":["约 50%","约 70%","约 90%","100%（完全免费）"],"a":[2],"e":"本题口径：输入 token **成本降低约 90%**（例：缓存命中输入从 $5/M 降到 $0.5/M）。⚠️ 注意教程 §1.1 正文另有一处写\"缓存单价约 50%\"，那是**单价口径**，与本处的**成本降幅口径**不同，答题先看问的是什么。"},{"id":"ch01-27","c":"ch01","concept":"动态 Prompt 来源","w":2,"t":"multi","lv":"L2","tag":"动态 Prompt 来源","q":"动态 Prompt 组装中常见的变量来源包括？（多选）","o":["用户输入（当前问题的内容）","记忆检索结果（从长期记忆中召回的相关信息）","工具返回结果（上一步工具执行的结果）","系统配置（角色设定、规则约束）"],"a":[0,1,2,3],"e":"四个来源共同组装出当前轮的上下文，确保模型有足够的决策信息。"},{"id":"star-01","c":"star","concept":"Attention 的收益","w":5,"t":"single","lv":"L3","tag":"🔆 Attention 的收益","q":"Self-Attention 相比 RNN，把任意两个词之间的信息传递路径长度从 O(n) 降到了？","o":["O(1)","O(log n)","O(n²)","没有变化"],"a":[0],"e":"Attention 让任意两词\"一步直达\"，信息路径长度降到 **O(1)**——这才是它能根治长距离依赖的根本原因（不只是\"能看全局\"）。","s":1},{"id":"star-02","c":"star","concept":"Attention 的代价","w":5,"t":"single","lv":"L3","tag":"🔆 Attention 的代价","q":"下列关于 Attention 与 RNN 的说法，错误的是？","o":["Attention 的所有位置可以并行计算","RNN 因时间步依赖（h_t 依赖 h_{t-1}）无法并行","Attention 的时间和显存开销都是 O(n²)","Attention 在任意序列长度下都优于 RNN"],"a":[3],"e":"**D 错**。Attention 用 O(n²) 换来了 O(1) 信息路径和并行度，序列极长时显存先炸，反而可能不如线性复杂度的方案。这题就是训练你别说\"Attention 全面优于 RNN\"。","s":1},{"id":"star-03","c":"star","concept":"LSTM 的效果","w":4,"t":"single","lv":"L2","tag":"🔆 LSTM 的效果","q":"LSTM 的门控机制对 RNN 的长距离依赖问题，效果是？","o":["完全解决","缓解但不根治","完全没有效果","反而加重了问题"],"a":[1],"e":"门控是**缓解**——信息仍要逐跳传递，只是衰减变慢。这是常考的措辞题：缓解 ≠ 解决。","s":1},{"id":"star-04","c":"star","concept":"FlashAttention","w":5,"t":"single","lv":"L3","tag":"🔆 FlashAttention","q":"FlashAttention 属于哪一类优化？","o":["近似算法，牺牲精度换速度","IO 优化，数学上精确等价","修改了注意力计算公式","把复杂度降到了 O(n)"],"a":[1],"e":"FlashAttention 是 **IO-bound 优化**——分块 + 重算，把计算留在片上 SRAM，减少 HBM 读写。**数学上精确等价**，不改变注意力公式，也没降复杂度。这是最容易被追问、也最容易答错的点。","s":1},{"id":"star-05","c":"star","concept":"线性复杂度方案","w":4,"t":"single","lv":"L3","tag":"🔆 线性复杂度方案","q":"以下哪一项**不是**把注意力复杂度降到线性的方案？","o":["滑窗 / 稀疏注意力","线性注意力（Linear Attention）","Mamba / SSM 状态空间模型","FlashAttention"],"a":[3],"e":"FlashAttention 不降复杂度，只优化内存访问。滑窗/稀疏是近似降复杂度，线性注意力和 Mamba 是从机制上回到线性。","s":1},{"id":"star-06","c":"star","concept":"RoPE 三大优势","w":5,"t":"multi","lv":"L2","tag":"🔆 RoPE 三大优势","q":"RoPE 成为当前主流位置编码的三个原因包括？","o":["外推性强（4K 训练可扩到 128K+）","编码相对位置而非绝对位置","不增加可训练参数","计算复杂度低于 O(n²)"],"a":[0,1,2],"e":"D 是错的——RoPE 只改变 Q/K 的编码方式，**不改变注意力的 O(n²) 复杂度**（复杂度来自注意力矩阵，与位置编码无关）。","s":1},{"id":"star-07","c":"star","concept":"RoPE 依赖什么","w":3,"t":"single","lv":"L2","tag":"🔆 RoPE 依赖什么","q":"RoPE 让注意力分数只依赖下列哪一项？","o":["绝对位置","相对位置差 (i−j)","词频","词向量的模长"],"a":[1],"e":"旋转角度差只取决于位置差，所以分数成为 (i−j) 的函数——语义表示与绝对位置解耦，\"整段往后挪\"不改变内部关系。","s":1},{"id":"star-08","c":"star","concept":"外推的现实","w":5,"t":"single","lv":"L3","tag":"🔆 外推的现实","q":"关于 RoPE 的外推能力，正确的说法是？","o":["天然支持无限外推，不需要任何额外处理","需配合位置插值 / NTK / YaRN 等缩放技术，且超出训练分布仍有性能衰减","完全不能外推","只对中文模型有效"],"a":[1],"e":"外推是一条技术谱系：PI → NTK-aware → YaRN → 长上下文继续预训练。不做缩放直接外推，性能会衰减；缩放也只是缓解，不是万能。","s":1},{"id":"star-09","c":"star","concept":"你的疑问（位置编码）","w":4,"t":"single","lv":"L3","tag":"🔆 你的疑问（位置编码）","q":"去掉位置编码后，「猫追狗」和「狗追猫」中「猫」这个位置的向量表示会怎样？","o":["不同，因为它在两句里的语法角色不同","完全相同，因为注意力输出是对所有位置加权求和，加法可交换","相近但不完全相同","无法确定，取决于模型大小"],"a":[1],"e":"正解 B。`out_i = Σ_j softmax(q_i·k_j/√d_k)·v_j` 是**对 j 求和**，而两句里每个词的 embedding 相同 → 加权和与顺序无关 → 向量完全相同。**结论：没有位置编码，模型分不清主语和宾语。** 你观察到多头学到主谓宾，是因为训练时位置编码已经在里面了。","s":1},{"id":"star-10","c":"star","concept":"面试雷区（错的说法）","w":5,"t":"multi","lv":"L3","tag":"🔆 面试雷区（错的说法）","q":"以下关于 RoPE 的说法，哪些是**错误**的？","o":["RoPE 编码的是绝对位置","RoPE 引入了额外的可训练参数","RoPE 让注意力分数依赖相对距离","有了 RoPE 就能无限外推"],"a":[0,1,3],"e":"A、B、D 都是典型误答：RoPE 编码**相对**位置、**零新增参数**（旋转矩阵是固定三角函数）、外推**需要**缩放技术。只有 C 是对的。","s":1},{"id":"star-11","c":"star","concept":"ReAct 多什么","w":3,"t":"single","lv":"L2","tag":"🔆 ReAct 多什么","q":"ReAct 相比 CoT 多出来的核心能力是什么？","o":["多路径探索","全局规划","工具调用（行动）","自我审查"],"a":[2],"e":"递进链的能力叠加：CoT（推理）→ **ReAct（+行动/工具调用）** → ToT（+探索回溯）。答\"多什么\"才是这题的得分点。","s":1},{"id":"star-12","c":"star","concept":"ToT 多什么","w":3,"t":"single","lv":"L2","tag":"🔆 ToT 多什么","q":"ToT（思维树）相比 ReAct 多出来的是什么？","o":["更多可用的工具","多路径探索与回溯","更长的上下文窗口","多模态输入能力"],"a":[1],"e":"ToT 加的是**探索**——分叉出多条推理路径、评估后回溯剪枝。不是\"更多工具\"，也不是上下文变长。","s":1},{"id":"star-13","c":"star","concept":"框架选择原则","w":5,"t":"multi","lv":"L3","tag":"🔆 框架选择原则","q":"关于思维框架的选择，正确的说法有？","o":["框架越复杂效果越好","需要外部信息或精确计算时才上 ReAct","流程可枚举的确定任务不该用 Agent","输出质量优先于成本时，可以在 ReAct 之后叠 Reflection"],"a":[1,2,3],"e":"A 是错的——**越匹配越好**。复杂框架在简单任务上更贵更慢，还会引入新的失败模式（如 Agents 陷入循环、Token 爆炸）。","s":1},{"id":"star-14","c":"star","concept":"缓存分层","w":5,"t":"multi","lv":"L4","tag":"🔆 缓存分层（你的错题）","q":"128K 窗口的 Token 分配中，哪些是**整个会话内固定不变、可 100% 命中前缀缓存**的？（多选）","o":["System Prompt（角色+规则）","对话历史（多轮交互记录）","工具 Schema（Function Calling 定义）","记忆召回片段（长期记忆检索结果）"],"a":[0,2],"e":"你原来选了 ACD（`~~ACD~~ AC`）。**正解 AC。** 判断标准只有一句：**它在这次请求里，和上次请求的对应位置是不是逐字节相同？** 对话历史**逐轮增长**、记忆召回**按需检索**，每轮都变 → 都不命中。记法：**印在纸上的（System + 工具 Schema）能缓存，每轮新写的不能。**","s":1},{"id":"star-15","c":"star","concept":"缓存为什么失效","w":4,"t":"single","lv":"L3","tag":"🔆 缓存为什么失效","q":"记忆召回片段通常无法命中前缀缓存，主要原因是？","o":["它太长了，超过缓存大小","每轮召回的片段可能不同，插在中间会把后面所有内容的前缀打断","它不是文本，无法缓存","模型不支持对记忆做缓存"],"a":[1],"e":"前缀缓存的命中条件是**前缀逐字节相同**。记忆召回常被插在中间，一旦内容变化，**它之后的所有内容前缀都变了** → 全部失效。所以设计原则是：固定放最前、动态放最后。","s":1},{"id":"star-16","c":"star","concept":"缓存命中条件","w":3,"t":"single","lv":"L2","tag":"🔆 缓存命中条件","q":"关于 Prompt Caching 的命中条件，正确的是？","o":["前缀语义相似即可命中","前缀必须完全相同，一字之差就会失效","只要在同一会话内就必然命中","由模型自主判断是否命中"],"a":[1],"e":"命中条件是**前缀逐字节完全相同**，语义相似没用。所有缓存友好的结构设计（固定前、动态后、合并 system 消息）都是从这一条推出来的。","s":1},{"id":"star-17","c":"star","concept":"余弦值域","w":5,"t":"single","lv":"L2","tag":"🔆 余弦值域（你的错题）","q":"余弦相似度的取值范围是？","o":["〔0, 1〕","〔-1, 1〕","〔0, +∞)","(-∞, +∞)"],"a":[1],"e":"你原来选了 A（`~~A~~ B`）。**正解 B**。根因是把\"相似度\"当\"距离\"了。一句话根治：**方向类指标有负数（余弦 [-1,1]），距离类指标非负（欧氏 [0,+∞)），点积无界（(-∞,+∞)）。**","s":1},{"id":"star-18","c":"star","concept":"相似度怎么选","w":4,"t":"single","lv":"L3","tag":"🔆 相似度怎么选","q":"如果把所有向量都做了归一化（模长为 1），那么点积和余弦相似度的关系是？","o":["点积大于余弦相似度","点积等于余弦相似度","点积小于余弦相似度","两者没有关系"],"a":[1],"e":"归一化后 ‖a‖=‖b‖=1，余弦的除数变成 1 → **点积 = 余弦**。所以很多向量库入库时就做归一化，之后直接用点积检索，既快又保留语义性质。","s":1},{"id":"ch02-01","c":"ch02","concept":"循环终止条件","w":2,"t":"single","lv":"L2","tag":"🔁 循环终止条件","q":"Agent 循环（感知→决策→行动→观察）什么时候停止？","o":["AI 调用工具后立即停止","当 AI 不再请求调用工具时（finish_reason 为 stop）","当用户说 'quit' 时","当达到最大循环次数时"],"a":[1],"e":"Agent 循环的核心是 AI 自主决定是否继续调工具。当 AI 不再请求 tool_calls 时，说明它已经有足够信息回答用户，循环自然结束。"},{"id":"ch02-02","c":"ch02","concept":"Agent 本质与差异","w":1,"t":"single","lv":"L2","tag":"Agent 本质","q":"Agent 和普通 LLM 调用最本质的区别是什么？","o":["Agent 用了更贵的模型","Agent 有工具调用能力和循环执行机制","Agent 只能查天气","Agent 不需要 API Key"],"a":[1],"e":"普通 LLM 是一问一答，没有工具。Agent = AI + 工具 + 循环。三者缺一不可：没有工具的 AI 只能聊天，没有循环只能做一次调用。"},{"id":"ch02-03","c":"ch02","concept":"对话历史即记忆","w":2,"t":"single","lv":"L2","tag":"对话历史即记忆","q":"在多轮对话中，AI 为什么有时不调用工具也能回答追问？","o":["AI 会猜测答案","AI 从对话历史中推理出答案","AI 有内置数据库","AI 不需要工具也能查天气"],"a":[1],"e":"Agent 的'记忆'就是对话历史。当用户追问'哪个城市更热'时，AI 从历史中已有两次天气查询结果，直接推理比较，无需再次调工具。"},{"id":"ch02-04","c":"ch02","concept":"Agent 适用边界","w":2,"t":"single","lv":"L2","tag":"适用边界","q":"以下哪个场景更适合用传统程序而非 Agent？","o":["用户自由提问的客服场景","固定格式的数据报表生成","需要多步推理的编程助手","需要调用多个工具的旅行规划"],"a":[1],"e":"固定格式、确定性强的任务用传统程序更可靠、更快、更便宜。Agent 的价值在于处理不确定性——意图不明确、步骤不固定的场景。"},{"id":"ch02-05","c":"ch02","concept":"观察 = 回填历史","w":1,"t":"single","lv":"L2","tag":"观察 = 回填历史","q":"Agent 的 '观察' 步骤具体做了什么？","o":["让 AI 等待用户反馈","将工具执行结果加入对话历史，供 AI 下一步推理","打印日志到终端","清除之前的对话历史"],"a":[1],"e":"观察步骤将工具结果以 role='tool' 消息加入 messages 数组。AI 在下一轮循环中能看到这些结果，决定是否继续调工具或直接回答。"},{"id":"ch02-06","c":"ch02","concept":"闭环完整性","w":1,"t":"single","lv":"L2","tag":"闭环完整性","q":"ChatBot 与 Agent 的范式跃迁，本质区别在于？","o":["Agent 用了更大的模型","Agent 具备'感知→决策→行动→观察'的完整闭环，能与真实世界交互","Agent 的回答更长","Agent 支持语音输入"],"a":[1],"e":"范式跃迁的本质是闭环完整性：ChatBot 止步于生成文本（顾问），Agent 延伸到改变外部状态（员工），核心是感知-决策-行动-观察循环。"},{"id":"ch02-07","c":"ch02","concept":"四大模块","w":1,"t":"single","lv":"L2","tag":"四大模块","q":"AI Agent 的四大核心模块中，负责'将复杂任务拆解为子任务'的是？","o":["LLM（大脑）","记忆（Memory）","规划（Planning）","工具（Tools）"],"a":[2],"e":"规划模块负责任务拆解与执行计划制定。LLM 是智力引擎，记忆管上下文，工具管行动。"},{"id":"ch02-08","c":"ch02","concept":"核心闭环与回边","w":4,"t":"multi","lv":"L3","tag":"OODA 与回边","q":"关于 Agent 的核心闭环（感知→决策→行动→反馈），正确的理解是？（多选）","o":["源自控制论 OODA 循环","'反馈回到感知'的回边让 Agent 能持续修正","去掉反馈回边 Agent 就变成单向流水线，遇意外会卡死","闭环只执行一次就结束"],"a":[0,1,2],"e":"闭环源自 OODA 循环，反馈回边是关键——它让 Agent 从一次性执行变为持续修正，具备容错自适应能力。闭环是循环执行的。"},{"id":"ch02-09","c":"ch02","concept":"自主性光谱","w":2,"t":"single","lv":"L2","tag":"自主性光谱","q":"在 Agent vs ChatBot vs Copilot 的光谱中，Copilot 的定位是？","o":["被动应答","人机协作（AI 给建议、人来执行）","自主执行","完全无需人工"],"a":[1],"e":"三者是自主性三层级：ChatBot 被动应答、Copilot 人机协作（AI 建议人执行）、Agent 自主执行。Copilot 需人引导落地。"},{"id":"ch02-10","c":"ch02","concept":"Agent 适用边界","w":4,"t":"multi","lv":"L3","tag":"适用边界","q":"以下哪些场景更适合用 Agent 而非传统程序？（多选）","o":["任务步骤无法预先完全枚举","需要理解自然语言的模糊意图","需要动态调用不同工具完成任务","精确计算 1+1 的结果"],"a":[0,1,2],"e":"Agent 适合步骤不可枚举、意图模糊、需动态选工具的开放任务。确定性计算用传统程序更可靠高效。"},{"id":"ch02-11","c":"ch02","concept":"核心闭环与回边","w":2,"t":"single","lv":"L2","tag":"OODA 与回边","q":"Agent 的 OODA 循环中，反馈回到感知这条回边的核心作用是什么？","o":["减少 Token 消耗","让 Agent 从一次性执行变成持续修正","加快 API 响应速度","避免调用工具"],"a":[1],"e":"反馈回边让 Agent 在每次行动后观察结果、调整下一步，从而具备容错和自适应能力。没有它，Agent 只是单向流水线，遇到意外就会卡死。"},{"id":"ch02-12","c":"ch02","concept":"8 步链路","w":1,"t":"single","lv":"L2","tag":"8 步链路","q":"以下哪个不是 Agent 执行链路（8步）中的环节？","o":["用户输入接收","意图理解","模型训练","执行调度"],"a":[2],"e":"Agent 执行链路是推理期流程（输入接收→意图理解→任务规划→执行调度→工具调用→结果整合→响应生成→记忆更新），模型训练是训练期的事，不属于运行时链路。"},{"id":"ch02-13","c":"ch02","concept":"调度原则","w":1,"t":"single","lv":"L2","tag":"调度原则","q":"Agent 的调度器决定调用模型还是调用工具的核心依据是什么？","o":["用户的语气","当前子任务的类型——需要推理/生成文本则调模型，需要搜索/计算/文件操作则调工具","API 的响应速度","历史对话长度"],"a":[1],"e":"调度器根据子任务性质决策：需要语言推理或文本生成时调用 LLM，需要外部数据或操作时调用工具。这是执行调度的核心逻辑。"},{"id":"ch02-14","c":"ch02","concept":"自主性光谱","w":4,"t":"multi","lv":"L3","tag":"自主性光谱","q":"关于 Agent 与 Copilot 的区别，以下说法正确的是？（多选）","o":["Copilot 是人机协作，人主导决策","Agent 是自主执行，Agent 主导决策","Copilot 和 Agent 完全相同","Copilot 的自主性介于 ChatBot 和 Agent 之间"],"a":[0,1,3],"e":"在自主性光谱上：ChatBot（无自主）→ Copilot（人机协作，人主导）→ Agent（自主执行，Agent 主导）。Copilot 介于两者之间，与 Agent 在决策主导权上有本质区别。"},{"id":"ch02-15","c":"ch02","concept":"容错三要素","w":3,"t":"multi","lv":"L3","tag":"容错三要素","q":"一个 Agent 要具备持续修正能力，需要哪些组件协同？（多选）","o":["感知（收集行动后的结果）","记忆（保存历史状态）","决策（根据反馈调整计划）","固定流程（不允许偏离预设步骤）"],"a":[0,1,2],"e":"持续修正依赖感知（获取反馈）、记忆（对比历史）、决策（调整计划）三者协同。固定流程反而会阻碍修正——Agent 的价值在于能根据意外情况灵活调整。"},{"id":"ch03-01","c":"ch03","concept":"工具 description","w":2,"t":"single","lv":"L2","tag":"description 为王","q":"工具 Schema 中哪个字段最重要？AI 主要靠它判断是否调用工具。","o":["name","parameters","description","type"],"a":[2],"e":"description 是 AI 决定是否调工具的关键依据。写得越具体（如'查询指定城市指定日期的天气'），AI 的判断越准确。"},{"id":"ch03-02","c":"ch03","concept":"异常重试策略","w":2,"t":"single","lv":"L2","tag":"指数退避","q":"工具异常处理中，指数退避（Exponential Backoff）的核心思想是什么？","o":["每次重试间隔时间翻倍","每次重试使用不同的 API","失败后立即重试","只重试一次"],"a":[0],"e":"指数退避避免雪崩效应：第一次重试等1秒，第二次2秒，第三次4秒...给服务端恢复时间，同时避免客户端过度请求。"},{"id":"ch03-03","c":"ch03","concept":"AI 自动组装参数","w":1,"t":"single","lv":"L2","tag":"AI 自动组装参数","q":"Function Calling 的参数组装由谁完成？","o":["开发者手动组装","AI 根据用户意图和 Schema 自动组装","工具自己解析用户输入","前端 JavaScript 组装"],"a":[1],"e":"这是 Agent 的核心优势：AI 读 Schema，理解参数格式，从用户自然语言中提取参数值，自动组装成符合 Schema 的 JSON。"},{"id":"ch03-04","c":"ch03","concept":"role=tool + tool_call_id","w":1,"t":"single","lv":"L2","tag":"role=tool + tool_call_id","q":"Agent 循环中，工具结果如何返回给 AI？","o":["通过新的 user 消息","通过 role='tool' 的消息，携带 tool_call_id","通过修改 system prompt","通过全局变量"],"a":[1],"e":"工具结果必须以 role='tool' 消息返回，且必须携带对应的 tool_call_id，AI 才能将结果与之前的工具调用请求对应起来。"},{"id":"ch03-05","c":"ch03","concept":"required 语义","w":1,"t":"single","lv":"L2","tag":"required 语义","q":"为什么 tools_schema 中的 parameters.required 字段很重要？","o":["它决定了工具是否被调用","它告诉 AI 哪些参数必须提供，缺少则调用可能失败","它控制工具的返回格式","它限制工具的调用频率"],"a":[1],"e":"required 字段告诉 AI 必须组装哪些参数。如果 city 是 required 而 date 不是，AI 知道必须从用户输入中提取城市名，但日期可以省略。"},{"id":"ch03-06","c":"ch03","concept":"工具 description","w":2,"t":"single","lv":"L2","tag":"description 为王","q":"天气查询助手中，Agent 判断需要调用天气 API 的依据是？","o":["用户输入包含'天气'关键词","LLM 根据工具 Schema 的 description 理解工具用途后自主决策","代码里写死 if 判断","随机选择"],"a":[1],"e":"Agent 通过工具 Schema 的 description 让 LLM 理解每个工具的用途，LLM 根据用户意图自主决定是否调用及调用哪个工具，而非关键词匹配。"},{"id":"ch03-07","c":"ch03","concept":"循环顺序","w":1,"t":"single","lv":"L2","tag":"循环顺序","q":"天气 Agent 的一次完整调用流程，正确顺序是？","o":["直接回答→结束","理解意图→调用工具→观察结果→组织回答","调用工具→理解意图→回答","观察→调用→理解→回答"],"a":[1],"e":"标准 Agent 循环：LLM 先理解意图判断需调用天气工具，执行后观察返回数据，最后组织自然语言回答用户。"},{"id":"ch03-08","c":"ch03","concept":"Schema 设计四原则","w":4,"t":"multi","lv":"L3","tag":"Schema 设计四原则","q":"构建天气 Agent 时，设计工具 Schema 需要注意？（多选）","o":["description 清晰描述工具用途和参数含义","parameters 中正确定义类型和 required","函数名要有语义（如 get_weather 而非 func1）","Schema 越复杂越好"],"a":[0,1,2],"e":"好的 Schema：description 高信号低噪声、参数类型和 required 明确、命名有语义。Schema 应简洁精准，不是越复杂越好。"},{"id":"ch03-09","c":"ch03","concept":"异常处理原则","w":2,"t":"single","lv":"L2","tag":"错误也要告诉 AI","q":"天气 Agent 调用 API 失败（如网络超时）时，合理的处理是？","o":["直接崩溃退出","把错误信息作为观察结果反馈给 LLM，让其决定重试或告知用户","忽略错误继续","返回固定错误文案"],"a":[1],"e":"Agent 的容错机制：工具执行异常应捕获并作为观察结果返回 LLM，由 LLM 决定重试、换方案或向用户说明，而非程序崩溃。"},{"id":"ch03-10","c":"ch03","concept":"最小闭环","w":1,"t":"single","lv":"L2","tag":"最小闭环","q":"为什么说天气查询助手是理解 Agent 循环的最佳入门案例？","o":["它最复杂","它完整覆盖意图理解、工具调用、观察反馈的最小闭环，且无多余干扰","它不需要 LLM","它能赚钱"],"a":[1],"e":"天气助手用最小复杂度完整演示了 Agent 的核心闭环（理解→调用→观察→回答），剥离了记忆、规划等复杂模块，是理解 Agent 本质的理想起点。"},{"id":"ch03-11","c":"ch03","concept":"工具 description","w":2,"t":"single","lv":"L2","tag":"description 为王","q":"天气 Agent 中，工具的 description 字段写「获取指定城市的天气信息」，这主要影响什么？","o":["API 响应速度","AI 是否判断该调用此工具","参数校验逻辑","Token 消耗量"],"a":[1],"e":"description 是 AI 判断是否需要调用这个工具的主要依据。写得好，AI 就聪明；写得差，AI 就困惑——它决定的是工具被选中的概率。"},{"id":"ch03-12","c":"ch03","concept":"异常重试策略","w":2,"t":"single","lv":"L2","tag":"指数退避","q":"天气 Agent 采用指数退避重试时，第二次重试的等待时间通常是第一次的多少？","o":["相同","2 倍","10 倍","随机不变"],"a":[1],"e":"指数退避的核心是每次重试等待时间翻倍（如 1s→2s→4s），避免在服务恢复前密集重试加重负担，同时给服务恢复留出时间。"},{"id":"ch03-13","c":"ch03","concept":"异常处理原则","w":2,"t":"single","lv":"L2","tag":"错误也要告诉 AI","q":"当天气 API 返回的数据格式异常（如缺字段）时，Agent 的合理处理是？","o":["直接崩溃","静默忽略","告知 AI 数据异常，让 AI 决定换工具或道歉","无限重试"],"a":[2],"e":"所有错误都应告诉 AI，让 AI 自己决定下一步（换工具？改参数？向用户道歉？）。直接崩溃或静默忽略都不符合 Agent 的容错设计。"},{"id":"ch03-14","c":"ch03","concept":"自主编排的边界","w":4,"t":"multi","lv":"L3","tag":"自主编排的边界","q":"天气 Agent 的多工具协作中，AI 自行编排调用顺序的优势是？（多选）","o":["无需硬编码流程","能根据上下文灵活调整","AI 一定比硬编码更快","适合不确定性高的任务"],"a":[0,1,3],"e":"AI 自行编排的优势是灵活、无需硬编码、适合不确定任务。但 AI 一定比硬编码更快是错的——确定性任务中硬编码更高效，Agent 的优势是灵活性而非速度。\n\n⚠️ 这题你选了 ~~AD~~（漏 B）。B 说的「无需硬编码流程」只指**执行路径的动态编排**——工具的注册与实现、参数校验、权限判定、异常重试、循环上限，全都是代码硬控制。详见知识库 15「多工具协作与调用链成本」的 ❓疑问解答。"},{"id":"ch03-15","c":"ch03","concept":"生产化清单","w":4,"t":"multi","lv":"L3","tag":"生产化清单","q":"构建一个生产级天气 Agent，以下哪些是必要的工程能力？（多选）","o":["工具 Schema 定义","异常处理（重试 + 降级）","多轮对话上下文管理","模型微调"],"a":[0,1,2],"e":"Schema 定义、异常处理、上下文管理都是必要工程能力。模型微调通常不需要——天气 Agent 用通用模型的 Function Calling 能力即可，微调是更高成本的手段。"},{"id":"ch05-05","c":"ch05","concept":"三级压缩链的触发方式","w":3,"t":"single","lv":"L3","tag":"三级压缩链的触发方式","q":"autoCompact（自动摘要压缩）的防死锁设计是什么？","o":["限制最多压缩 3 次","压缩失败后直接截断","当查询来源为 session_memory 或 compact 时，shouldAutoCompact 返回 false，防止递归压缩","压缩时断开网络连接"],"a":[2],"e":"正解 C。**递归守卫**：`shouldAutoCompact` 在查询来源是 `session_memory` 或 `compact` 时返回 false——否则会形成「压缩 → 压缩过程本身触发一次查询 → 该查询又被判定需要压缩」的死循环。\n\nA 是干扰项：`MAX_CONSECUTIVE_AUTOCOMPACT_FAILURES = 3` 是**连续失败熔断**，不是「限制压缩次数」。两者一起构成了 autoCompact 的双保险。\n\n详见知识库 18 §三。"},{"id":"ch05-10","c":"ch05","concept":"三级压缩链","w":5,"t":"multi","lv":"L4","tag":"三级压缩链","q":"关于 Claude Code 的三级压缩链，以下说法正确的是？（多选）","o":["microCompact 用规则提取压缩工具返回值，不调用 LLM","autoCompact 保留 20,000 token 给摘要，用 LLM 生成","sessionMemoryCompact 将会话记忆持久化转存","三级压缩按固定顺序依次执行，不可跳过"],"a":[0,1,2],"e":"正解 A、B、C。**D 错在「按固定顺序依次执行」**——三级压缩是**按需升级**：microCompact 在上下文接近 ~70% 时触发，压完还不够才升级到 autoCompact（~85%），再不够才升级到 sessionMemoryCompact。是渐进式升级，不是固定流水线。\n\n补充一点 C 的措辞：sessionMemoryCompact 严格说不是「压缩」而是「**转存**」——把短期记忆转成长期记忆（写入 CLAUDE.md），所以它的压缩率能到 >90%。\n\n详见知识库 18 §三 + §🔆 强化延伸。"},{"id":"ch06-12","c":"ch06","concept":"Structured Output 与 Reflexion 的边界","w":4,"t":"multi","lv":"L3","tag":"Structured Output 与 Reflexion 的边界","q":"关于 Structured Output，以下说法正确的是？（多选）","o":["JSON Mode 只保证输出是合法 JSON，不保证字段类型和必填项","Function Calling 的参数有 Schema 约束，但保证程度中等","Structured Output 通过完整 JSON Schema 约束，100% 保证格式","Structured Output 可以完全替代 Reflexion 的反思能力"],"a":[0,1,2],"e":"正解 A、B、C。**D 错在混淆了两个维度**：Structured Output 解决的是「输出**格式**的可靠性」，Reflexion 解决的是「推理**质量**与自我纠错」——不能互相替代。\n\n顺带记一条格式保证的梯度：自由文本 \u003c JSON Mode（只保证是合法 JSON）\u003c Function Calling（有 Schema，保证程度中等）\u003c Structured Output（完整 Schema + strict，格式 100%）。\n\n详见知识库 19 §三。"},{"id":"ch06-10","c":"ch06","concept":"ReAct 的局限与改进","w":4,"t":"multi","lv":"L3","tag":"ReAct 的局限与改进","q":"关于 ReAct 的局限性和改进，以下说法正确的是？（多选）","o":["Token 消耗随步数线性增长是主要局限之一","Reflexion 在 ReAct 基础上加入了自我反思能力","Function Calling 可以替代文本解析，提升格式稳定性","ReAct 可以自然支持多 Agent 协作"],"a":[0,1,2],"e":"正解 A、B、C。**D 错在：ReAct 是单 Agent 模式**，不直接支持多 Agent 协作——需要额外机制（Fork 子代理）或框架（CrewAI / AutoGen / 官方 Agents SDK）。\n\n三个正确项连起来正好是「四个局限 + 一对一补漏」的前三条：① token 线性膨胀 ← ReWOO；② 严格串行 ← LLM Compiler（DAG 并行）；③ 格式解析不稳 ← Function Calling / Structured Output；④ 错了不知道 ← Reflexion。\n\n详见知识库 19 §三。"},{"id":"ch07-17","c":"ch07","concept":"Mem0 三层记忆","w":2,"t":"single","lv":"L2","tag":"Mem0 三层记忆","q":"Mem0 的三层记忆中，Procedural Memory（过程记忆）存储的是什么类型的信息？","o":["具体的交互片段，如「用户上周问了什么」","从交互中提取的结构化知识，如「用户偏好简洁风格」","从历史交互中总结的「怎么做」类技能知识，如「处理 JSON 解析错误时先检查编码再检查格式」","所有原始对话记录的备份"],"a":[2],"e":"正解 C。三层对号入座：**Episodic（情景）** = 具体交互片段，按时间线组织；**Semantic（语义）** = 提取出的结构化知识，去重后存储；**Procedural（过程）** = 「怎么做」的技能知识。\n\n记忆法：Episodic 记「**发生了什么**」，Semantic 记「**是什么**」，Procedural 记「**怎么做**」——对应人类的经历记忆 / 知识记忆 / 技能记忆。\n\n详见知识库 20 §六。"},{"id":"ch08-08","c":"ch08","concept":"决策中枢七步链路","w":3,"t":"single","lv":"L2","tag":"决策中枢七步链路","q":"Agent 决策中枢的七步链路正确顺序是？","o":["感知 → 工具路由 → 意图识别 → 任务分类 → 执行调度 → 任务规划 → 上下文管理","感知 → 意图识别 → 任务分类 → 任务规划 → 工具路由 → 执行调度 → 上下文管理","意图识别 → 感知 → 任务规划 → 任务分类 → 工具路由 → 执行调度 → 上下文管理","感知 → 意图识别 → 任务规划 → 任务分类 → 执行调度 → 工具路由 → 上下文管理"],"a":[1],"e":"正解 B：感知 → 意图识别 → 任务分类 → **任务规划** → 工具路由 → 执行调度 → 上下文管理。\n\n易错点在 **③ 任务分类必须排在 ④ 任务规划之前**——先判断复杂度，才知道要不要拆解（简单问答直接跳过规划）。反过来先规划再分类，就会出现「已经拆得很细了才判定这是简单问答」的浪费。\n\nD 就是把这两步调换了。\n\n⚠️ 另外记一句：这七步和 ch02 的 8 步链路是**同一套链路的不同切分**——七步把「选哪个工具」单列成「工具路由」，把「缝答案 + 写记忆」收口成「上下文管理」。映射表见知识库 21 §一。"},{"id":"ch08-02","c":"ch08","concept":"Tool RAG 的设计目的","w":3,"t":"single","lv":"L3","tag":"Tool RAG 的设计目的","q":"Tool RAG 的核心目的是什么？","o":["提高工具调用准确率","减少 Token 消耗","增加工具数量","提升工具执行速度"],"a":[1],"e":"正解 B。**问题是 token 爆炸，方案是 Tool RAG**——这就是设计动机。\n\nA 是**有条件的衍生收益**：它依赖检索召回率，漏召回时 Tool RAG 反而比全量注入更差，所以不是「核心目的」。C 说反了（Tool RAG 是为了在工具很多的情况下还能用，不是为了增加工具）；D 与工具执行速度无关（检索的是描述，不是执行）。\n\n⚠️ 你在记录区对这题提了疑问（「难道不是选 A 吗，答案选 B 是不是有点太浅显了」）——完整的三层论证（为什么 B 是无条件收益、A 是衍生收益、以及怎么跟面试官说）见知识库 21 的「❓ 你的疑问解答」，开放题见 O-39。"},{"id":"ch09-06","c":"ch09","concept":"Runtime 职责边界","w":2,"t":"single","lv":"L2","tag":"Runtime 职责边界","q":"Runtime 层的核心职责不包括以下哪项？","o":["管理 Agent 生命周期（启动、暂停、恢复、终止）","提供工具执行环境（文件系统、进程、网络）","执行 LLM 推理计算（前向传播）","资源配额管理（CPU、内存、时间限制）"],"a":[2],"e":"正解 C。**Runtime 不执行 LLM 推理的前向传播**——推理由模型服务端完成（OpenAI API / 本地 vLLM），Runtime 只负责**调用 API 并处理响应**。这是 Runtime 五层架构里最常考的「不包括」。\n\nRuntime 五层：LLM 管理层 / 工具注册层 / 记忆管理层 / 执行调度层 / 可观测层。\n\n详见知识库 22 §三。"},{"id":"ch09-02","c":"ch09","concept":"Loop/Runtime/Sandbox 嵌套","w":2,"t":"single","lv":"L2","tag":"Loop/Runtime/Sandbox 嵌套","q":"Loop、Runtime、Sandbox 三者的嵌套关系是？","o":["Loop 在最外层，Runtime 在中间层，Sandbox 在最内层","Runtime 在最外层，Sandbox 在中间层，Loop 在最内层","Sandbox 在最外层，Runtime 在中间层，Loop 在最内层","三者并列，无嵌套关系"],"a":[2],"e":"正解 C：**Sandbox 在最外层**（所有 Agent 行为最终都在某个隔离环境中执行）→ **Runtime 在中间层**（为 Loop 提供基础设施）→ **Agent Loop 在最内层**（是 Runtime 中的一个逻辑循环）。\n\n记法：三层决定三件事——**Sandbox 决定「在哪里做、在什么约束下做」，Runtime 决定「怎么做」，Loop 决定「做什么」**。「在哪里」永远是最外层的约束，就像「在哪台机器上跑」比「跑什么逻辑」更外层。\n\n详见知识库 22 §一。"},{"id":"star-19","c":"star","concept":"Prompt 模板化","w":5,"t":"multi","lv":"L4","tag":"🔆 Prompt 模板化","q":"关于 Prompt 模板化的价值，以下说法正确的是？（多选）","o":["让模板与数据分离，解决可读性、条件渲染、复用三个问题","模板边界就是缓存边界——让静态区 / 半静态区 / 动态区的分界显式、可审计","模板化之后前缀缓存的命中率就有了保证","动态渲染会破坏缓存，所以「会话内不变、跨会话才变」的内容应渲染进半静态区并 memoize"],"a":[0,1,3],"e":"正解 A、B、D。**C 错在把必要条件当成充分条件**：模板化只让缓存边界**可见**，真正决定命中率的是 **section 的排序**（按变化频率降序——最不变的塞最前面）。\n\nB 是本批次最核心的洞察：**不做模板化，缓存边界就藏在字符串拼接的执行路径里，命中率是飘的。** 这也是「模板化」从「写起来好看」升级为「工程必需品」的那一层理由。\n\nD 是配套的反直觉点：动态渲染本身会破坏缓存，所以模板化的价值不在「能渲染」，而在「让可缓存的部分保持逐字节稳定」。\n\n详见知识库 17 §三、§🔆 强化延伸。","s":1},{"id":"star-20","c":"star","concept":"Jinja2 模板能力","w":3,"t":"single","lv":"L2","tag":"🔆 Jinja2 模板能力","q":"Jinja2 的哪一项能力，让「有工具时渲染工具列表、无工具时渲染兜底话术」这个需求可以用一个模板完成？","o":["变量注入 {{ var }}","条件逻辑 {% if %} / {% else %}","循环渲染 {% for %}","模板继承 {% extends %} / {% block %}"],"a":[1],"e":"正解 B。四能力各有其位：**变量注入**解决「填数据」；**条件逻辑**解决「按运行时状态决定渲染哪段」——就是本题的答案；**循环渲染**解决「把工具清单 / few-shot 示例批量铺开」；**模板继承**解决「多 Agent 共享骨架、只覆写差异块」。\n\n用字符串拼接做本题的需求，得写一堆 Python 的 if 去拼字符串——这就是「f-string 写不出来」的具体含义。\n\n详见知识库 17 §三。","s":1},{"id":"star-21","c":"star","concept":"字符串拼接的局限","w":4,"t":"multi","lv":"L3","tag":"🔆 字符串拼接的局限","q":"用字符串拼接（f-string、加号连接）写 Agent 的 Prompt，会遇到哪些问题？（多选）","o":["变量超过 3 个后，可读性急剧下降、没法 review","无法做条件渲染（有没有工具要走不同分支）","无法让多个 Agent 共享基础模板并继承","无法在 Prompt 里插入运行时变量"],"a":[0,1,2],"e":"正解 A、B、C。**D 错——变量注入恰恰是拼接能做到的**（f-string 就是干这个的）。\n\n三个真问题的共性是：拼接能解决「**填值**」，但解决不了「**结构**」。对应 Jinja2 的解法：可读性 ← 模板与数据分离；条件渲染 ← `{% if %}`；复用 ← `{% extends %}` / `{% block %}`。\n\n识破 D 这个干扰项的关键，是分清「数据」和「结构」两件事。\n\n详见知识库 17 §三。","s":1},{"id":"star-22","c":"star","concept":"分区缓存与缓存断裂点","w":5,"t":"single","lv":"L3","tag":"🔆 分区缓存与缓存断裂点","q":"一个每轮都可能变化的 section（比如 MCP 指令）被放在 System Prompt 的中段，最直接的后果是什么？","o":["它的内容会被模型忽略","从它开始往后的所有 token 都缓存未命中，而且需要重新 prefill","只有它自己这一段缓存未命中，后面的不受影响","整段 System Prompt 会被自动截断"],"a":[1],"e":"正解 B。前缀缓存的命中条件只有一个：**从第 0 个 token 开始逐字节相同**。中段一变，cacheable prefix 就在那里**断裂**——从断裂点往后全部按未命中计价，而且未命中前缀要重新 prefill，首 token 延迟（TTFT）上升。\n\nC 是最容易犯的直觉错误：会以为「谁变谁付钱」，实际是「**谁变，它后面的人一起付钱**」。\n\n所以设计原则是一条排序律：**按变化频率降序排列 section——最不变的塞最前面，每轮变的甩到最后面。** 两条出路：把它挪到末尾（代价是指令遵循度下降），或把「每轮重算」改成「事件驱动重算」（本质是把 Uncached 降级成 Memoized）。\n\n💡 这也是 Claude Code 把那个函数命名为 `DANGEROUS_uncachedSystemPromptSection` 的原因——**把代价写在 API 名字上**，比写在文档里有效。\n\n详见知识库 17 §五 + 「❓ 你的疑问解答」。","s":1},{"id":"star-23","c":"star","concept":"三级压缩链的机制","w":5,"t":"multi","lv":"L4","tag":"🔆 三级压缩链的机制","q":"关于 Claude Code 三级压缩链各自的机制，以下说法正确的是？（多选）","o":["microCompact 用规则提取压缩工具返回值，压缩率约 30-40%，不调用 LLM","autoCompact 用 LLM 生成结构化摘要，压缩率约 60-70%，保留最近 N 轮完整对话","sessionMemoryCompact 把会话精华写入持久化记忆文件，压缩率 >90%","三级压缩都应该用 LLM 摘要，规则提取只适合 demo"],"a":[0,1,2],"e":"正解 A、B、C。**D 错在违背了渐进式的成本-收益阶梯**——判据是「**能用规则提取的，绝不调 LLM**」。工具返回值是半结构化的（行数、文件名、函数名、错误行），规则提取的性价比远高于 LLM 摘要；而且 microCompact 跑在**每轮对话后**，调 LLM 会直接抬高每一轮的延迟。\n\n设计哲学一句话：**先低成本压低价值内容，不够再中成本压中价值，最后高成本转存高价值。**\n\n补充：迁移到自己的项目时，优先做 P2 工具返回值裁剪（收益最大、零 LLM 成本、风险最小）；LLM 摘要放最后，因为它是唯一引入新故障模式的环节，需要配降级链 AI → 规则 → 硬截断。\n\n详见知识库 18 §三 + §🔆1。","s":1},{"id":"star-24","c":"star","concept":"消息裁剪优先级","w":4,"t":"single","lv":"L3","tag":"🔆 消息裁剪优先级","q":"混合裁剪里，「体积很大」的工具返回值（比如 8000 行 read_file 输出）应该归到哪一级、怎么处理？","o":["P0 永不裁剪，全量保留","P1 尽量保留，超限时压缩 Schema 描述","P2 可压缩，提取关键字段、丢弃原始大块输出","P4 可丢弃，直接删掉"],"a":[2],"e":"正解 C。P2（可压缩）= **工具返回值 / Action-Observation 对**，策略是「提取关键字段，丢弃原始大块输出」——**8000 行日志通常只需要保留关键错误 3 行**，这是省 token 的最大一块。\n\n五级对号入座：**P0** System Prompt + 当前用户输入（全量）；**P1** 工具 Schema + 用户初始约束（尽量保留，超限才压 Schema 描述）；**P2** 工具返回值（提取字段）；**P3** 中间推理 Thought（摘要成结论）；**P4** 寒暄 / 确认 / 重复消息（直接丢）。\n\n⚠️ 裁剪顺序是 **P4 → P3 → P2 → P1**（从小到大动刀）。**P0 装不下就该报错 / 熔断，而不是裁 P0。**\n\nD 的陷阱：工具返回值虽然「大」，但它承载的是任务事实，属于可压缩而非可丢弃。\n\n详见知识库 18 §二。","s":1},{"id":"star-25","c":"star","concept":"上下文工程 vs 记忆系统","w":3,"t":"single","lv":"L3","tag":"🔆 上下文工程 vs 记忆系统","q":"关于上下文工程和记忆系统的分工，正确的说法是？","o":["记忆系统负责「存什么」，上下文工程负责「带什么」","两者是同一件事的两种叫法","上下文工程管跨会话持久化，记忆系统管窗口内裁剪","记忆检索到的内容可以直接注入，不需要再过裁剪"],"a":[0],"e":"正解 A。记忆系统 = **跨会话持久化**（向量库、摘要持久化、KV 缓存），解决「会话结束后怎么存」；上下文工程 = **单次会话内的窗口管理**（裁剪、压缩、优先级分级），解决「窗口装不下时怎么裁」。\n\n协作方式：记忆系统决定**哪些经验值得跨会话保留**，上下文工程决定**这次调用窗口里放什么**。检索回来的记忆作为「记忆注入」消息进入窗口后，**仍然要过一遍裁剪优先级**（它多半属于 P2 / P3 级）——所以 D 错。\n\nC 把两者说反了。另外数据流向也是反向的：上下文工程是「LLM ← 窗口 ← 裁剪器」，记忆系统是「LLM → 记忆写入 → 数据库 → 下次会话注入」。\n\n详见知识库 18 §一 + 知识库 20 §七。","s":1},{"id":"star-26","c":"star","concept":"Tool RAG 的失效场景","w":4,"t":"multi","lv":"L4","tag":"🔆 Tool RAG 的失效场景","q":"关于 Tool RAG 的收益与风险，以下说法正确的是？（多选）","o":["它的直接目的是控制工具描述的注入开销（省 token），这是无条件成立的","提升选择准确率是有条件的衍生收益，依赖检索召回率","检索漏召回时，Tool RAG 可能比全量注入更差","工具越多，全量注入的选择准确率就越高"],"a":[0,1,2],"e":"正解 A、B、C。**D 错——工具多时描述之间会互相干扰**，全量注入反而更容易选错；收窄候选集本身有利于准确率，但前提是检索可靠。\n\nB / C 是同一个硬币的两面：Tool RAG 引入了一个**新故障点——漏召回**。所以工程上必须配兜底：关键词命中兜底、或对高置信度任务回退全量注入。\n\n这正是你记录区那道「Tool RAG 核心目的选 A 还是 B」的完整答案——**B 是无条件成立的定义性收益，A 是依赖前提的衍生收益**。\n\n详见知识库 21「❓ 你的疑问解答」+ 开放题 O-39。","s":1},{"id":"ch10-01","c":"ch10","concept":"三范式嵌套关系","w":3,"t":"single","lv":"L3","tag":"三范式嵌套","q":"关于 Prompt / Context / Harness 三个范式的关系，正确的是？","o":["Harness 工程取代了 Prompt 工程","三者是嵌套关系：Harness ⊃ Context ⊃ Prompt","三者并列，互不影响","Context 包含 Harness，Harness 包含 Prompt"],"a":[1],"e":"正解 B。三者是**嵌套而非替代**：Harness 包含 Context，Context 包含 Prompt——Harness 工程师必须懂 Context 工程，Context 工程师必须懂 Prompt 工程。\n\n区别在**边际产出已经转移**：调 Prompt 三个月可能只 +20%，做 Context 工程 +30~50%，而把 Harness 搭对**两周 +47pp**。所以现在的说法是「**变量是 Harness，不是 Model**」。\n\nA 是最常见的错误说法——「取代」意味着前一层可以不要了，事实上后一层是包住前一层的；D 把嵌套方向说反了。\n\n详见知识库 23 §一 + 开放题 O-43。"},{"id":"ch10-02","c":"ch10","concept":"变量是 Harness 不是 Model","w":2,"t":"single","lv":"L2","tag":"Harness 核心命题","q":"Harness 工程的核心观点是什么？","o":["提升 Agent 效果主要靠换更强的模型","变量是 Harness，不是 Model","Harness 就是把 Prompt 写得更长更细","Harness 只解决代码执行问题"],"a":[1],"e":"正解 B。数据对比：调 Prompt 三个月 +20%，搭 Harness 两周 +47pp——**同样的模型换个外壳，效果差出一整个量级**。所以被问「怎么提升 Agent 效果」时，别急着答「换个更强的模型」。\n\nA 是最常见的错误直觉；D 漏掉了 Harness 六大组件里管「知识过时 / 知识截止 / 上下文腐烂 / 多 Agent 协作」的那四类。\n\n详见知识库 23 §二 + 开放题 O-44。"},{"id":"ch10-03","c":"ch10","concept":"Hooks 四种类型","w":2,"t":"single","lv":"L2","tag":"Hooks 四类","q":"下列哪项**不属于** Hooks 的四种类型？","o":["pre-hook（执行前检查：参数、权限、成本预估）","post-hook（执行后验证：结果校验、日志记录）","rollback-hook（失败自动回滚）","approval-hook（高危操作暂停，等人工确认）"],"a":[2],"e":"正解 C。四类 Hooks = **pre / post / error / approval**。C 是编造项，真正的第四类是 **error-hook**（异常时重试、降级、告警）。\n\n关键理解：Hooks 把安全从「模型自律」变成「**系统强制**」——模型可能一时糊涂要删库，但 approval-hook 不依赖它清醒。这是 Harness 思路的精髓：**不信任单次决策，用结构性拦截兜底**。\n\n⚠️ 别漏 error-hook：临时性故障重试、逻辑性错误把错误回喂给 LLM（见知识库 14）。\n\n详见知识库 23 §三 + 开放题 O-45。"},{"id":"ch11-01","c":"ch11","concept":"混合检索（BM25+向量）","w":2,"t":"single","lv":"L2","tag":"混合检索","q":"混合检索里为什么要给向量检索配上 BM25？","o":["向量检索太慢，BM25 更快","向量检索的关键词匹配能力差（搜 “GPT-4o” 可能召回 “GPT-4”）","BM25 可以替代 Embedding 模型","向量检索不支持中文"],"a":[1],"e":"正解 B。向量压的是**语义**，版本号、型号这类字符级差异会丢——搜「GPT-4o」可能返回「GPT-4」的内容：语义相似，但不是同一个模型。BM25 走**关键词精确匹配**，正好互补。\n\n经验权重：**BM25 0.4 / 向量 0.6**，两路各召回 Top-10 后加权融合。\n\n详见知识库 24 §二 + 开放题 O-47。"},{"id":"ch11-02","c":"ch11","concept":"HNSW 索引复杂度","w":3,"t":"single","lv":"L3","tag":"HNSW 复杂度","q":"HNSW 相比线性扫描，在 10 万向量上的距离计算次数大约是多少？","o":["1 万次 vs 10 万次","5 万次 vs 10 万次","约 17 次 vs 10 万次","完全相同，只是并行度更高"],"a":[2],"e":"正解 C。**O(log n) vs O(n)**：10 万向量线性扫描 ≈ 10 万次距离计算 ≈ 200ms；HNSW ≈ 17 次 ≈ 2ms，**快约 100 倍**。\n\n代价是**空间换时间**——每个节点要额外存邻居指针。多层图结构：上层稀疏（高速公路）负责快速定位区域，下层稠密（城市道路）精细搜索，用贪心最佳优先 + 优先级队列维护 Top-K。\n\n详见知识库 24 §🔆3 + 开放题 O-54。"},{"id":"ch11-03","c":"ch11","concept":"GraphRAG 适用边界","w":2,"t":"single","lv":"L2","tag":"GraphRAG 边界","q":"下列哪种场景**最不适合**上 GraphRAG？","o":["多跳推理（“A 公司的 CEO 毕业于哪所大学”）","关系分析（“这个故障影响了哪些下游服务”）","简单事实问答（“RAG 是什么？”）","全局摘要（“整个系统架构包含哪些模块”）"],"a":[2],"e":"正解 C——**杀鸡用牛刀**。GraphRAG 的代价很实在：构建时要用 LLM 从每篇文档抽实体和关系（Token 消耗大）、文档更新要同步更新图谱、还有**实体歧义**（“苹果”是公司还是水果）。\n\n它的黄金场景是多跳推理、关系分析、全局摘要、因果追溯——这些需要跨文档的**关联视角**，而向量 RAG 只能检索局部相似片段。\n\n最佳实践不是二选一：**向量 RAG 做日常问答（约 90% 场景），GraphRAG 做复杂关联分析（约 10%）**。\n\n详见知识库 24 §四 + 开放题 O-53。"},{"id":"ch11-04","c":"ch11","concept":"RAG 两段评估","w":2,"t":"single","lv":"L2","tag":"RAG 评估指标","q":"下列指标中，属于**生成质量**而非检索质量的是？","o":["召回率 Recall","精确率 Precision","MRR（平均倒数排名）","忠实度 Faithfulness"],"a":[3],"e":"正解 D。RAG 评估分两段：\n**检索质量** → 召回率（相关文档有没有被捞到）、精确率（捞回来的有多少相关）、MRR（相关文档排得靠不靠前）；\n**生成质量** → 忠实度（有没有幻觉、是否基于检索内容）、相关性（切不切题）、完整性（有没有覆盖问题的所有方面）。\n\n可用 **Ragas** 框架自动化评估。\n\n详见知识库 24 §七 + 开放题 O-50。"},{"id":"ch12-01","c":"ch12","concept":"LLM-Wiki 与 RAG 的分工","w":2,"t":"single","lv":"L2","tag":"LLM-Wiki vs RAG","q":"LLM-Wiki 与 RAG 的关系，正确的描述是？","o":["LLM-Wiki 是 RAG 的下一代替代方案","互补：LLM-Wiki 适合「规则少但重要」的知识，RAG 适合「量大但需要筛选」的知识","两者是同一套技术的不同叫法","LLM-Wiki 只用于代码检索"],"a":[1],"e":"正解 B。判断标准就一句话：**规则少但重要 → LLM-Wiki；量大需筛选 → RAG**。\n\n实际工程里是**组合使用**：AGENTS.md 放核心规则（几十行、必须每次都看到），RAG 放海量文档（几千篇、按需检索），LLM-Wiki 放整理过的知识体系。\n\n核心理念对比：RAG 每次查询都从头检索；LLM-Wiki 让知识**编译一次、持续维护**——用文件系统代替向量检索，用自然语言代替微调。\n\n详见知识库 25 §一 + 开放题 O-56。"},{"id":"ch12-02","c":"ch12","concept":"两步思维链摄入","w":4,"t":"multi","lv":"L3","tag":"两步 CoT Ingest","q":"两步思维链摄入（Two-Step CoT Ingest）相比单步摄入，好处包括哪些？（多选）","o":["分析和生成是不同认知任务，分开后各自质量更高","第一步的结构化分析结果可以被缓存和人工审查","支持长内容的链式思考","完全不需要 LLM 参与，摄入成本降为零"],"a":[0,1,2],"e":"正解 A、B、C。Karpathy 的原始设计是**单步摄入**（LLM 同时阅读和写入）；工业级实现拆成两步：**Step 1 分析**输出结构化 JSON（关键实体、核心论点、与现有 Wiki 的关联、矛盾、结构建议）→ **Step 2 生成**（资料摘要页、实体页、概念页、索引更新）。\n\nD 错得很直白——两步都要 LLM，成本不是零；拆分是为了**质量可控**，不是省钱。工程上再配 **SHA256 增量缓存 + 持久化队列**，避免重复摄入。\n\n详见知识库 25 §五 + 开放题 O-58。"},{"id":"star-27","c":"star","concept":"检索内容冲突的取舍","w":5,"t":"multi","lv":"L4","s":1,"tag":"🔆 检索内容冲突","q":"企业知识库里检索到的内容相互冲突（文档版本多、来源杂），Agent 该怎么取舍？以下做法正确的是？（多选）","o":["按文档发布时间与权威等级做元数据加权，优先采信「高权威 + 最新」","让不同 Agent 分别站队冲突内容，用多智能体辩论梳理矛盾点","强制要求答案附带检索来源，把最终裁决权交给人类","只取发布时间最新的那一份，其余直接丢弃"],"a":[0,1,2],"e":"正解 A、B、C。你记录区标的 `==Q6==`，三种策略是**组合而非三选一**：\n① **元数据加权排序**——时间维度 + 权威维度双重保障；\n② **多智能体辩论（Multi-Agent Debate）**——用辩论机制替代单点裁决，让不同 Agent 对应冲突文档互相论证；\n③ **强制溯源**——答案必须带来源，最终裁决权交给人类。\n\nD 是典型漏项：**「只取最新」在权威性冲突时会翻车**——新版草稿的结论可能不如旧版正式发布的文档可靠。\n\n追问：如果**权威等级与发布时间都相同**怎么办？→ 回到「强制溯源 + 人工裁决」，不要自己拍板。\n\n详见知识库 24 §🔆1 + 开放题 O-51。"},{"id":"star-28","c":"star","concept":"实时知识库的 RAG 适配","w":4,"t":"single","lv":"L3","s":1,"tag":"🔆 实时知识库适配","q":"面对新闻、股价这类**实时更新**的知识库，RAG 的三种适配机制里，**最容易被漏掉**的是哪一个？","o":["动态路由：先判断问题是否需要实时数据，需要就走搜索 / 实时 API","流式增量更新：监听知识库变动，动态增删向量，不全量重建","缓存失效：给高频问答设时效，元数据更新后立刻清空旧缓存","把 chunk_size 调大，让实时内容更容易被检索到"],"a":[2],"e":"正解 C。你记录区标的 `==Q8==`，三机制覆盖三个不同问题：\n**路由** → 判断「要不要实时」；**增量** → 解决「怎么更新」；**缓存失效** → 保证「不过期」。\n\n**最常被漏的是缓存失效**——大家记得做增量更新，却忘了 RAG 链路前面还有一层答案缓存：向量更新了、知识库更新了，用户拿到的却还是缓存里的过期答案，**这条链断在最后一米**。\n\nD 是干扰项：chunk_size 与实时性无关，调大反而降低检索精度。\n\n详见知识库 24 §🔆2 + 开放题 O-52。"},{"id":"star-29","c":"star","concept":"HNSW 的代价与实现","w":4,"t":"single","lv":"L3","s":1,"tag":"🔆 HNSW 代价","q":"关于 HNSW 的代价与实现细节，正确的说法是？","o":["它是用时间换空间：构建慢但省内存","它是用空间换时间：每个节点要额外存邻居指针，搜索从 O(n) 降到 O(log n)","余弦距离等于余弦相似度本身，直接拿去比较即可","索引一旦构建就完全静态，无法再插入新向量"],"a":[1],"e":"正解 B。你记录区标的 `==Q13==`，关键理解是**空间换时间**：多层图结构意味着每个节点都要额外维护邻居指针（上层稀疏、下层稠密），构建与内存都有成本，但搜索从 O(n) 降到 O(log n)——**10 万向量从 200ms 降到 2ms，代价远小于收益**。\n\nC 错：**余弦距离 = 1 − 余弦相似度**，方向正好相反，直接比较会取到最不相关的结果。\n\nD 错：HNSW 支持增量插入，新向量按层随机决定最高层级后接入，无需重建索引。\n\n详见知识库 24 §🔆3 + 开放题 O-54。"},{"id":"ch13-01","c":"ch13","concept":"Function Calling 的执行边界","w":2,"t":"single","lv":"L2","tag":"FC 谁执行","q":"在 Function Calling 的完整流程中，真正执行函数（查数据库、调 API 等）的是谁？","o":["LLM 模型本身","Agent 框架（宿主代码）","用户手工执行","工具 JSON Schema"],"a":[1],"e":"正解 B。六步流程：① 定义工具 JSON Schema → ② 连同用户请求一起传给 LLM → ③ LLM 判断需要并输出「函数名 + 参数 JSON」→ ④ **Agent 框架解析并实际执行对应函数** → ⑤ 结果回传 LLM → ⑥ LLM 生成自然语言回答。\n\n关键：**LLM 只决定\"调用什么\"，执行由框架完成**；模型自己不碰数据库、不执行代码。\n\n详见知识库 26 §一 + 开放题 O-59。"},{"id":"ch13-02","c":"ch13","concept":"大量工具的选择策略","w":3,"t":"single","lv":"L3","tag":"工具选择三策略","q":"当 Agent 挂载的工具超过 100 个时，教程推荐的选择策略是？","o":["全量传入：把 100+ 工具全部塞进 Prompt","语义检索：对工具描述做 embedding，取 Top-K 相关工具","路由分层：先路由到工具类别，再在类别内选择","微调模型：把工具调用固化进模型权重"],"a":[2],"e":"正解 C。三种策略按规模分档：**≤20 个**全量传入最直接；**20~100 个**用语义检索（工具描述做 embedding 取 Top-K）；**100+** 用路由分层（先选类别再选工具）。\n\n共同目标：减少每次传给 LLM 的工具数量，既省 token 又提升选择准确率。\n\n详见知识库 26 §三 + 开放题 O-60。"},{"id":"ch13-03","c":"ch13","concept":"工具调用可靠性三层保障","w":5,"t":"multi","lv":"L4","tag":"FC 可靠性三层","q":"要系统性保证 Agent 工具调用的可靠性，教程给出的三层优化包括哪些？（多选）","o":["语义层：开启 JSON 模式 / Pydantic 强类型校验，拦截参数类型错误","逻辑层：高危工具加人工确认（Human-in-the-Loop）","异常层：把报错回传模型自动修正参数并重试，设重试上限（2~3 次）","兜底层：捕获工具异常后直接吞掉，让 Agent 假装调用成功"],"a":[0,1,2],"e":"正解 A、B、C。三层分别是：**语义层**防格式混乱（JSON 模式 + Pydantic 拦截）、**逻辑层**防误操作（高危工具人工确认，LangGraph 的 Checkpoint + interrupt_before 可开箱即用）、**异常层**防崩溃（出错 → 反思 → 修正自闭环，**重试上限 2~3 次，超限后降级兜底**）。\n\nD 错：吞掉异常是最坏做法——既没修复也没告知模型，等于制造静默失败。\n\n详见知识库 26 §五 + 开放题 O-59。"},{"id":"ch14-01","c":"ch14","concept":"MCP Server 三类能力","w":2,"t":"single","lv":"L2","tag":"MCP 三类能力","q":"MCP Server 提供 Tools / Resources / Prompts 三类能力，其中「可通过 URI 读取的只读数据」属于哪一类？","o":["Tools（工具）","Resources（资源）","Prompts（提示模板）","Sampling（采样）"],"a":[1],"e":"正解 B。一句话记忆：**Tools 做事（动词，可被 LLM 主动调用）、Resources 读数据（名词，只读、URI 标识）、Prompts 给模板（标准化知识传递）**。\n\nTools 是执行操作、有输入输出；Resources 是文件内容 / 数据库记录 / 配置信息这类只读上下文。\n\n详见知识库 27 §二 + 开放题 O-62。"},{"id":"ch14-02","c":"ch14","concept":"MCP Gateway 路由策略","w":4,"t":"multi","lv":"L3","tag":"MCP Gateway","q":"MCP Gateway 统一管理多个 MCP Server，它的三种路由策略包括哪些？（多选）","o":["按工具类型路由（如 search_* → 搜索 Server）","按服务优先级路由（官方 Server 优先，故障时降级）","按负载均衡路由（轮询 / 最少连接）","按用户地域路由（国内用户走国内节点）"],"a":[0,1,2],"e":"正解 A、B、C。Gateway 解决的是「Agent 同时连多个 MCP Server 时，健康检查、版本兼容、负载分布要逐一处理」的问题——Agent 只连 Gateway 一个端点，由它代理转发与安全管控。\n\n三种路由：**按工具类型、按服务优先级、按负载均衡**；D 是编造项。\n\n详见知识库 27 §四 + 开放题 O-62。"},{"id":"ch14-03","c":"ch14","concept":"MCP 安全三原则","w":3,"t":"single","lv":"L3","tag":"MCP 安全三原则","q":"MCP 安全管理的三原则不包括以下哪一项？","o":["最小权限原则","默认拒绝原则","可审计原则","默认允许 + 事后追责原则"],"a":[3],"e":"正解 D。三原则是：**① 最小权限**（每个 Server 只申请必需权限，不多给一个）→ **② 默认拒绝**（未明确授权默认拒绝，而非默认允许）→ **③ 可审计**（每次调用有日志、每次异常可追溯）。\n\nD 与「默认拒绝」正好相反，是典型的\"方便优先\"错误设计。\n\n敏感操作二次确认的原因：后果不可逆 + 防 Prompt Injection 借 Agent 间接调用危险工具。详见知识库 27 §五 + 开放题 O-62。"},{"id":"ch15-01","c":"ch15","concept":"Skill 三层体系","w":2,"t":"single","lv":"L2","tag":"Skill L1 组合层","q":"三层 Skill 体系中，L1 组合层的职责是什么？","o":["执行单个原子操作（读文件、搜网址）","组合多个 L0 原子操作，按步骤编排完整工作流","理解业务语义，决定用哪个 Skill","把工具注册成 MCP Server 对外暴露"],"a":[1],"e":"正解 B。三层分工：**L0 原子操作**（读文件 / 静态分析 / 搜索漏洞）→ **L1 组合层「流程管家」**（组合多个 L0，确保步骤顺序、依赖、中间结果传递正确）→ **L2 业务语义层**（理解业务、选 Skill）。\n\n例：代码审查流程 = 读文件(L0) → 静态分析(L0) → 搜索漏洞(L0) → 生成报告，这条编排就属于 L1。\n\n详见知识库 28 §一 + 开放题 O-63。"},{"id":"ch15-02","c":"ch15","concept":"Skills 的定位与加载","w":4,"t":"multi","lv":"L3","tag":"Skills 能力包","q":"关于 Skill（能力包）的说法，正确的有哪些？（多选）","o":["把工具调用、流程步骤和领域知识打包成一个可复用能力包","Agent 按需加载 Skill，用完即卸，不必全部常驻上下文","Skill 是决策者，负责决定要不要调用 Agent","同一 Skill 可被不同 Agent 复用，减少重复编排"],"a":[0,1,3],"e":"正解 A、B、D。Skill = **工具 + 流程 + 领域知识**的打包，按需加载、用完即卸——这样上下文里不必常驻几十个能力包的全部细节。\n\nC 说反了：**Agent 是决策者，Skill 是执行者，MCP 是连接者**。\n\n详见知识库 28 §一/§三 + 开放题 O-63。"},{"id":"ch15-03","c":"ch15","concept":"Tools-MCP-Skills 三者分工","w":3,"t":"single","lv":"L3","tag":"三者关系","q":"按教程的定位，Tools、Skills、MCP 与 Agent 的分工，哪一项正确？","o":["Agent 是连接者，MCP 是决策者，Skills 是执行者","Agent 是执行者，Skills 是连接者，MCP 是决策者","Agent 是决策者，Skills 是执行者，MCP 是连接者","三者是同一层的替代关系，选一个用即可"],"a":[2],"e":"正解 C。**Agent 是决策者（理解意图、规划调度）、Skills 是执行者（专业能力包，封装完整工作流）、MCP 是连接者（标准化接口，让三者互联互通）**。\n\n类比：Agent = CEO 做决策，Skills = 员工的专业技能，MCP = USB-C 统一接口。协同链路：Agent 调度 → Skills 执行 → MCP 联通。\n\n详见知识库 28 §三 + 开放题 O-64。"},{"id":"ch16-01","c":"ch16","concept":"CLI 与 MCP 的关系","w":2,"t":"single","lv":"L2","tag":"CLI vs MCP","q":"关于 CLI 能力与 MCP 的关系，正确的是？","o":["CLI 能力会取代 MCP，因为本地执行不需要协议","MCP 是通信协议解决「怎么调工具」，CLI 是执行方式解决「怎么在本地执行命令」，两者互补","CLI 只能执行本地文件操作，不能注册成 MCP Tool","MCP 只能调用远程 API，无法连接 CLI 沙箱"],"a":[1],"e":"正解 B。**MCP 是通信协议（格式标准化、解耦 Client/Server），CLI 是执行方式（Shell 生成、安全沙箱、错误自愈）**。\n\n两者互补：CLI 工具可以通过 MCP Server 注册为 Tool，MCP Client 调用后由 CLI 沙箱执行；远程 API 用 MCP 直接调，本地工具用 CLI 执行。\n\n详见知识库 29 §一 + 开放题 O-66。"},{"id":"ch16-02","c":"ch16","concept":"CLI 错误自愈","w":3,"t":"single","lv":"L3","tag":"错误自愈","q":"关于 CLI Agent 的错误自愈机制，下列说法错误的是？","o":["把 stderr 原样回传给 LLM，让它分析原因并生成修正命令","最多重试 3 次，并把重试上限与回滚机制写进企业级实现","遇到权限不足时，无需用户确认即可自动 sudo 绕过","循环重试可能产生副作用，且有些错误 LLM 判断不了原因"],"a":[2],"e":"正解 C（错误项）。四类自愈场景：命令不存在 → 建议安装；参数错误 → 自动补全重试；**权限不足 → 提示需要 sudo，请求用户确认后重试**；依赖缺失 → 先装再跑。\n\nsudo 确认**不能**自动绕过——这是安全底线。另外两个局限：循环重试有副作用、部分错误 LLM 判断不了，所以企业级必须设重试上限 + 回滚。\n\n详见知识库 29 §三 + 开放题 O-65。"},{"id":"ch16-03","c":"ch16","concept":"NL2Shell 的三档路径","w":3,"t":"single","lv":"L3","tag":"NL2Shell 准确率","q":"NL2Shell 的三档实现路径中，「Function Calling + 命令 Schema 定义」的准确率区间和适用场景是？","o":["70~85%，适合简单命令","85~92%，适合标准场景","92~97%，适合企业级","99% 以上，适合所有场景"],"a":[2],"e":"正解 C。三档路径：**直接生成 70~85%**（简单命令）→ **Few-Shot 模板 85~92%**（标准场景）→ **工具 Schema（Function Calling + 命令 Schema）92~97%**（企业级，参数可控、安全可审计）。\n\nFew-Shot 的价值是给模型「带标准答案的范例」，把模糊意图锚定到具体命令模式。\n\n详见知识库 29 §二 + 开放题 O-65。"},{"id":"ch17-01","c":"ch17","concept":"A2A 与 MCP 的区别","w":2,"t":"single","lv":"L2","tag":"A2A vs MCP","q":"A2A 协议与 MCP 协议的核心区别是什么？","o":["A2A 管 Agent↔工具的单向调用，MCP 管 Agent↔Agent 的双向协作","MCP 管 Agent↔工具的单向调用，A2A 管 Agent↔Agent 的双向协作","两者解决同一个问题，只是厂商不同","A2A 是 MCP 的传输层，二者是包含关系"],"a":[1],"e":"正解 B。**MCP 管 Agent ↔ 工具（单向调用），A2A 管 Agent ↔ Agent（双向协作）**，两者互补而非竞争。\n\nA2A 四大核心机制：Agent Card（能力发现）、Task 生命周期（创建→运行→完成/失败/拒绝）、消息协作（结构化消息 + 多轮）、安全认证（OAuth 2.0）。\n\n详见知识库 30 §三 + 开放题 O-68。"},{"id":"ch17-02","c":"ch17","concept":"Handoffs 与编排者模式","w":3,"t":"single","lv":"L3","tag":"Handoffs vs 编排者","q":"Handoffs 机制与编排者（Orchestrator）模式的区别，最准确的描述是？","o":["Handoffs 是中央控制（项目经理），编排者是去中心化（接力赛）","编排者是中央控制（项目经理），Handoffs 由 Agent 自主判断何时移交（接力赛），且两者可结合","Handoffs 不需要 LLM 决策，由硬编码路由决定","编排者模式下子 Agent 之间可以自由互相移交"],"a":[1],"e":"正解 B。Handoffs 是 OpenAI Agents SDK 的任务移交机制：Agent 自主判断何时移交，调用 `transfer_to_xxx` 把任务连同上下文交给下一个 Agent——去中心化（接力赛）；编排者模式由中央控制（项目经理）。\n\n关键设计：handoffs 列表限定移交范围防循环、完整对话历史保证上下文连续、移交由 LLM 自主决策。两者可结合：编排者做初始分配，内部用 Handoffs 流转。\n\n详见知识库 30 §五 + 开放题 O-68。"},{"id":"ch17-03","c":"ch17","concept":"Fork 子代理机制","w":5,"t":"multi","lv":"L3","tag":"Fork vs Fresh","q":"关于 Fork 子代理机制，以下说法正确的有哪些？（多选）","o":["Fork 继承主代理完整对话历史，共享 prompt cache","Worktree 隔离允许多个子代理并行修改同一文件互不干扰","Agent 列表改为附件注入可节省约 10.2% cache_creation tokens","Fork 适用于验证/审查型任务，Fresh 适用于执行型任务"],"a":[0,1,2],"e":"正解 A、B、C。**D 说反了**——Fork 继承主代理上下文直接干活，适合**执行型任务**；Fresh 零上下文启动、隔离性强，适合**验证/审查型任务**。\n\n`~~ABCD~~ ABC` 是你记录区 ch17 的原错题：全选时漏掉了 D 的方向问题。补充：Fresh 需要 prompt 里写详细 briefing（背景、已试方案、预期结果）；Fork Prompt 有四规则（不偷看 / 不编造 / 不推诿理解 / 指令式而非背景介绍式）。\n\n详见知识库 30 §🔆 错题根治 + 开放题 O-68。"},{"id":"ch18-01","c":"ch18","concept":"LangGraph 五个核心概念","w":2,"t":"single","lv":"L2","tag":"LangGraph 五概念","q":"LangGraph 的五个核心概念中，「根据 State 动态路由、类似 if-else」的是哪个？","o":["Node（节点）","Edge（边）","Conditional Edge（条件边）","Checkpoint（检查点）"],"a":[2],"e":"正解 C。五概念：**State**（全局共享状态，TypedDict 定义）→ **Node**（执行函数，接收 State 返回更新后的 State）→ **Edge**（固定跳转）→ **Conditional Edge**（根据 State 动态路由）→ **Checkpoint**（每步自动保存 State 快照）。\n\n详见知识库 31 §一 + 开放题 O-69。"},{"id":"ch18-02","c":"ch18","concept":"LangGraph 实现 ReAct 循环","w":4,"t":"multi","lv":"L3","tag":"图上 ReAct","q":"LangGraph 如何用图结构实现 ReAct 循环？下列说法正确的有哪些？（多选）","o":["agent 节点调用 LLM 推理，tools 节点执行工具","条件边 should_continue 检查最后一条消息里有没有 tool_calls","agent → tools → agent 构成循环，LLM 不再请求工具时路由到 END","Checkpoint 会自动生成缺失的工具代码，补全 tools 节点"],"a":[0,1,2],"e":"正解 A、B、C。ReAct 的 Thought-Action-Observation 在 LangGraph 里体现为**图中的环（cycle）**：agent 节点调 LLM → 条件边根据有无 tool_calls 决定去 tools 还是 END → tools 节点执行后回 agent。\n\nD 错：**Checkpoint 只做状态快照**（时间旅行 / 人工干预 / 错误恢复），工具必须人工定义，它不会生成工具代码。\n\n详见知识库 31 §二 + 开放题 O-69。"},{"id":"ch18-03","c":"ch18","concept":"LangGraph Checkpoint 能力","w":5,"t":"single","lv":"L3","tag":"Checkpoint 能力","q":"LangGraph 的 Checkpoint 机制不支持以下哪个功能？","o":["时间旅行（回到任意检查点）","人工干预（暂停等待审核）","自动生成工具代码","错误恢复（从失败点重试）"],"a":[2],"e":"正解 C。Checkpoint 支持**时间旅行、人工干预、错误恢复**三项；**不支持自动生成工具代码**——工具是开发者定义的，Checkpoint 只负责保存每步 State 快照。\n\n`~~D~~ C` 是你记录区 ch18 的原错题：误以为\"错误恢复\"不在支持范围里，实际它正是 Checkpoint 的核心用途之一。\n\n详见知识库 31 §🔆 错题根治 + 开放题 O-69。"},{"id":"ch19-01","c":"ch19","concept":"框架选型决策树","w":2,"t":"single","lv":"L2","tag":"选型决策树","q":"按教程的选型决策树，一个「企业级 Java 项目」应优先选择哪个框架？","o":["LangGraph","CrewAI","Spring AI","AutoGen"],"a":[2],"e":"正解 C。决策树第一问就是「企业级 Java 项目？」→ **Spring AI**（Spring 生态、Spring Security、A2A 支持）；否则依次问 Google Cloud → ADK、安全护栏优先 → OpenAI Agents SDK、复杂状态机 → LangGraph、角色协作 → CrewAI、探索性代码生成 → AutoGen、非技术人员 → Dify/Coze。\n\n详见知识库 32 §二 + 开放题 O-71。"},{"id":"ch19-02","c":"ch19","concept":"ADK 上下文管理三层","w":4,"t":"multi","lv":"L3","tag":"ADK 三层上下文","q":"Google ADK 的上下文管理三层架构，分别对应什么？（多选）","o":["Session：对话层，短期记忆，对话内可见","State：状态层，长期记忆，跨对话可见","Instruction：指令层，角色定义与行为规则，永远可见","Artifact：产物层，存放模型权重与微调数据"],"a":[0,1,2],"e":"正解 A、B、C。ADK 上下文三层：**Session（对话层，短期，对话内可见）→ State（状态层，长期，跨对话可见）→ Instruction（指令层，身份锚定，永远可见）**。\n\nD 错：Artifact 是 ADK 的**产物系统**（文件、图片、代码等结构化产物，支持多 Agent 传参与版本管理），不是模型权重存储。\n\n详见知识库 32 §三 + 开放题 O-72。"},{"id":"ch19-03","c":"ch19","concept":"迁移到 LangGraph 的映射","w":3,"t":"single","lv":"L3","tag":"迁移映射","q":"从 AutoGen / CrewAI 迁移到 LangGraph 时，下列概念映射错误的是？","o":["Agent → Node 函数","Process → Edge（顺序→线性边，层级→条件边）","Tools → ToolNode + bind_tools","State → Artifact（产物系统）"],"a":[3],"e":"正解 D（错误项）。正确映射：① Agent → Node 函数；② Process → Edge；③ Tools → ToolNode + bind_tools；④ **State → TypedDict + Checkpoint**（不是 Artifact）。\n\n迁移注意两点：**角色信息不要丢失**、任务依赖要显式设计。\n\n详见知识库 32 §四 + 开放题 O-72。"},{"id":"ch20-01","c":"ch20","concept":"Dify 的适用边界","w":2,"t":"single","lv":"L2","tag":"Dify 适用场景","q":"以下哪种场景最不适合用 Dify / 可视化编排平台？","o":["小时级快速原型验证","团队没有专职 Python 工程师","需要深度定制 Agent 行为与复杂图结构流程控制","需要非技术人员参与 Agent 配置"],"a":[2],"e":"正解 C。Dify 适合：快速原型、无专职 Python 工程师、需要完整 LLMOps（监控/日志/版本）、非技术人员参与配置、快速切换模型。\n\n**不适合**：深度定制 Agent 行为、需要人工干预机制、需要复杂图结构流程控制——这些要上代码框架（LangGraph 等）。\n\n详见知识库 33 §二 + 开放题 O-73。"},{"id":"ch20-02","c":"ch20","concept":"Dify 的 RAG 管道","w":4,"t":"multi","lv":"L3","tag":"Dify RAG 管道","q":"Dify 知识库的 RAG 管道包含以下哪些环节？（多选）","o":["文档处理与分块（Chunking，可设重叠区域保持上下文完整）","Embedding 向量化 + 向量存储（支持 Weaviate / Qdrant / Milvus / PGVector 等）","检索策略支持语义 / 全文 / 混合检索，Top-K 可配（默认 3-5），可选 Rerank 重排","只能使用 Dify 内置向量库，不支持外接第三方向量数据库"],"a":[0,1,2],"e":"正解 A、B、C。Dify 的 RAG 管道是一条完整链路：**文档处理分块 → Embedding → 向量存储（内置 + 外接多种向量库）→ 检索（语义/全文/混合 + Top-K）→ 可选 Rerank**。\n\nD 错：Dify 明确支持外接 Weaviate / Qdrant / Milvus / PGVector 等。\n\n详见知识库 33 §三 + 开放题 O-73。"},{"id":"ch20-03","c":"ch20","concept":"Dify-Coze-n8n 定位对比","w":2,"t":"single","lv":"L2","tag":"三者定位","q":"Dify、Coze、n8n 三者的核心定位分别是？","o":["Dify：Bot 工厂；Coze：LLMOps 平台；n8n：通用自动化平台","Dify：LLMOps 平台；Coze：Bot 工厂；n8n：通用自动化平台","Dify：通用自动化平台；Coze：Bot 工厂；n8n：LLMOps 平台","三者都是闭源 SaaS，定位相同"],"a":[1],"e":"正解 B。**Dify = 开源 LLMOps 平台（Apache 2.0，技术型中小团队）；Coze = Bot 工厂（闭源 SaaS，零代码，多端发布）；n8n = 通用自动化平台（Fair-code，运维/集成团队，非 AI 原生）**。\n\nD 错：Dify 与 n8n 均开源。\n\n详见知识库 33 §四 + 开放题 O-74。"},{"id":"ch21-01","c":"ch21","concept":"CLI Agent 四层架构","w":2,"t":"single","lv":"L2","tag":"四层架构","q":"CLI Agent 的四层架构，从上到下的正确顺序是？","o":["输入解析层 → 命令路由层 → 执行沙箱层 → 输出格式化层","输入解析层 → 执行沙箱层 → 命令路由层 → 输出格式化层","命令路由层 → 输入解析层 → 执行沙箱层 → 输出格式化层","输入解析层 → 命令路由层 → 输出格式化层 → 执行沙箱层"],"a":[0],"e":"正解 A。四层：**输入解析层**（自然语言 → 命令意图，LLM + Prompt + Few-Shot）→ **命令路由层**（意图 → 执行计划，意图分类器 + 工具注册表）→ **执行沙箱层**（Docker / Firejail / bubblewrap 隔离执行）→ **输出格式化层**（Markdown / JSON / Table 展示）。\n\n详见知识库 34 §一 + 开放题 O-75。"},{"id":"ch21-02","c":"ch21","concept":"提升 NL2Shell 准确率","w":4,"t":"multi","lv":"L3","tag":"NL2Shell 五法","q":"提升 NL2Shell 准确率的五个方面包括哪些？（多选）","o":["Few-Shot 示例优化（精选 20-30 个，按文件/进程/网络/版本控制/容器分类）","上下文感知（注入操作系统、Shell 版本、已安装工具、当前工作目录）","RAG 增强（历史命令库 + man page 检索）+ 多候选投票","把 Shell 全部替换成图形界面点击操作"],"a":[0,1,2],"e":"正解 A、B、C。五个方面：**① Few-Shot 示例优化（质量 > 数量）→ ② 上下文感知（macOS 上不生成 apt-get）→ ③ RAG 增强（历史命令库 + man page）→ ④ 多候选 + 投票（3-5 个候选，规则校验 + 二次评分）→ ⑤ 持续学习（用户修正回流 Few-Shot 库）**。\n\nD 是编造项，且与 CLI 场景背道而驰。\n\n详见知识库 34 §三 + 开放题 O-75。"},{"id":"ch21-03","c":"ch21","concept":"命令注入与防御","w":4,"t":"multi","lv":"L3","tag":"命令注入防御","q":"关于命令注入攻击的原理与防御，下列说法正确的有哪些？（多选）","o":["原理：自然语言中嵌入 ; | & $() 等 Shell 元字符，让生成的命令夹带恶意载荷","输入净化：在自然语言阶段检测并转义 Shell 元字符","命令结构化解析：用 subprocess.run([\"ls\", \"-la\"]) 而非 shell=True，避免解释器介入","只要在容器内执行就绝对安全，不需要审计日志"],"a":[0,1,2],"e":"正解 A、B、C。命令注入是 CLI Agent 最严重的安全威胁：输入「查看文件 ; rm -rf /」被拼成 `cat file ; rm -rf /`。\n\n防御五层：**输入净化 → 命令结构化解析（禁用 shell=True）→ 参数白名单 → 沙箱隔离（限网络/写入/系统调用）→ 审计日志**。\n\nD 错：容器内也要限制网络与文件系统，且审计日志是事后追溯的必要手段。\n\n详见知识库 34 §四 + 开放题 O-76。"},{"id":"ch22-01","c":"ch22","concept":"GUI Agent 的工作流程","w":2,"t":"single","lv":"L2","tag":"GUI 循环","q":"GUI Agent 的工作流程顺序是？","o":["截屏 → 视觉理解 → 决策推理 → 执行操作 → 结果验证","截屏 → 执行操作 → 视觉理解 → 决策推理 → 结果验证","视觉理解 → 截屏 → 决策推理 → 执行操作 → 结果验证","决策推理 → 截屏 → 视觉理解 → 执行操作 → 结果验证"],"a":[0],"e":"正解 A。循环为：**截取屏幕 → 视觉理解（Vision 模型识别按钮/输入框/文字）→ 决策推理（下一步点哪、输什么）→ 执行操作（模拟鼠标键盘）→ 结果验证（截图检查效果，决定继续或修正）**，直到任务完成。\n\n详见知识库 35 §一 + 开放题 O-77。"},{"id":"ch22-02","c":"ch22","concept":"GUI Agent 的五大挑战","w":4,"t":"multi","lv":"L3","tag":"GUI 挑战","q":"GUI Agent 当前面临的主要挑战包括哪些？（多选）","o":["视觉理解有误差，准确率约 50-70%","每步需截图 + 推理，约 5-10 秒/步，速度慢","能操作任意界面，误操作风险大；分辨率与窗口位置变化也可能导致失败","完全不需要视觉模型，只靠 DOM 就能操作所有桌面应用"],"a":[0,1,2],"e":"正解 A、B、C。五大挑战：**准确率（50-70%）、速度（5-10 秒/步）、安全风险（误操作）、环境依赖（分辨率/窗口位置）、成本高（Vision 调用远贵于文本）**。\n\nD 错：DOM 只能辅助 Web，桌面应用没有 DOM；视觉理解才是核心。\n\n详见知识库 35 §二 + 开放题 O-77。"},{"id":"ch22-03","c":"ch22","concept":"Playwright 在 GUI Agent 中的作用","w":3,"t":"single","lv":"L3","tag":"Playwright","q":"关于 Playwright 在 Web GUI Agent 中的作用，错误的是？","o":["page.screenshot() 截图作为 Vision 模型输入","click / fill / mouse.wheel 等模拟页面操作","可提取 DOM 结构辅助 LLM 理解界面，减少纯视觉识别误差","只支持 Chromium，且无法在无头模式（headless）下运行"],"a":[3],"e":"正解 D（错误项）。Playwright 是 Web GUI Agent 的首选执行层：**能截图（视觉输入）+ 能操作（执行输出）+ 能取 DOM（结构化辅助）**。\n\nD 错在两点：它**统一支持 Chromium / Firefox / WebKit**，且 `headless=True` 正适合服务器端批量运行。\n\n详见知识库 35 §三 + 开放题 O-78。"},{"id":"ch23-01","c":"ch23","concept":"评估五大核心指标","w":2,"t":"single","lv":"L2","tag":"步数效率","q":"Agent 评估的五大核心指标中，「步数效率」是怎么算的？","o":["实际步数 / 最优步数，越接近 1 说明规划能力越强","实际步数 × Token 单价","完成任务数 / 总任务数 × 100%","异常输入下正常处理数 / 异常输入总数 × 100%"],"a":[0],"e":"正解 A。五大核心指标：**任务完成率**（完成/总数）、**步数效率**（实际步数/最优步数，越接近 1 规划越强）、**Token 成本**、**准确率**、**鲁棒性**（异常输入下正常处理占比）。\n\nB 是成本口径，C 是完成率，D 是鲁棒性——都不是步数效率。\n\n详见知识库 36 §二 + 开放题 O-79。"},{"id":"ch23-02","c":"ch23","concept":"评估驱动开发 EDD","w":4,"t":"multi","lv":"L3","tag":"EDD","q":"关于评估驱动开发（EDD），以下说法正确的有哪些？（多选）","o":["先设计评估数据集，再开发 Agent 逻辑","每次改动后都跑评估，用数据驱动决策","EDD 用确定性 assert 断言替代所有评估器","评估分数达标后才允许上线"],"a":[0,1,3],"e":"正解 A、B、D。EDD 的核心：**先定指标与数据集 → 再开发 → 每次改动跑评估 → 达标才上线**。一句话：没有量化评估的\"优化\"都是凭感觉。\n\nC 错：EDD 用的是**概率性评估器（打分 + 阈值）**，不是确定性的 assert 断言——LLM 输出本身就不是确定性的。\n\n详见知识库 36 §三 + 开放题 O-79。"},{"id":"ch23-03","c":"ch23","concept":"生产监控黄金指标","w":2,"t":"single","lv":"L2","tag":"黄金指标","q":"按教程的生产监控黄金指标，首 token 延迟（P95）的目标值是？","o":["\u003c 0.5s","\u003c 2s","\u003c 10s","\u003c 30s"],"a":[1],"e":"正解 B。质量指标：任务成功率 >90%、幻觉率 \u003c5%、满意度 >80%；性能指标：**首 token 延迟 P95 \u003c 2s**、端到端延迟 P95 \u003c 30s、Token 消耗；另有安全指标（注入次数/敏感泄露/危险调用/无限循环）与业务指标。\n\n别混：\u003c30s 是端到端，不是首 token。\n\n详见知识库 36 §四 + 开放题 O-80。"},{"id":"ch24-01","c":"ch24","concept":"Prompt 注入的本质","w":2,"t":"single","lv":"L2","tag":"Prompt 注入","q":"Prompt 注入的本质是什么？","o":["模型参数被篡改导致输出乱码","攻击者在数据中嵌入恶意指令，让 Agent 把「数据」误当成「指令」执行","用户输入的 token 超过上下文窗口导致截断","向量数据库索引被破坏导致检索错误"],"a":[1],"e":"正解 B。Prompt 注入 = 攻击者在**数据**里嵌入恶意指令，让 Agent 将数据误认为指令执行；类比 Web 安全里的 SQL 注入。核心命题：**数据永远不能成为指令**。\n\n防御：输入与指令隔离（分隔符 + 声明数据区不是指令）、输出过滤校验、工具执行前拦截、高危操作人工审批。\n\n详见知识库 37 §一 + 开放题 O-81。"},{"id":"ch24-02","c":"ch24","concept":"企业 RAG 权限隔离","w":3,"t":"single","lv":"L3","tag":"RAG 权限对齐","q":"企业 RAG 权限隔离的关键原则是什么？","o":["先检索出结果，返回给用户前再按权限过滤一遍","存入时给每条向量绑定权限元数据，检索时在源头就按当前用户身份过滤","把涉密文档加密后直接交给 LLM 解密","只靠 Prompt 告诉模型「不要泄露高密级内容」"],"a":[1],"e":"正解 B。**RAG 权限对齐**：存入阶段给每条向量绑定访问控制元数据（部门、角色、保密等级）；检索阶段自动带入当前用户身份做过滤。\n\n关键原则：**不是\"结果返回后\"过滤**（敏感信息已经进了 LLM 上下文，可能被复述或泄露），而是**在向量检索的源头完成隔离**。\n\n详见知识库 37 §三 + 开放题 O-82。"},{"id":"ch24-03","c":"ch24","concept":"Claude Code 权限决策引擎","w":5,"t":"single","lv":"L3","tag":"权限三步决策","q":"Claude Code 的权限决策引擎三步决策顺序是？","o":["检查排除列表 → 检查是否禁用沙箱 → 检查沙箱是否启用","检查沙箱是否启用 → 检查是否显式禁用沙箱 → 检查是否在排除列表","检查是否禁用沙箱 → 检查排除列表 → 检查沙箱是否启用","检查排除列表 → 检查沙箱是否启用 → 检查是否禁用沙箱"],"a":[1],"e":"正解 B。三步顺序：**① 沙箱是否启用（sandbox.enabled）→ ② 是否显式禁用（dangerouslyDisableSandbox，受 allowUnsandboxedCommands 限制）→ ③ 是否在排除列表（excludedCommands）**。\n\n`~~A~~ B` 是你记录区 ch24 的原错题：把\"排除列表\"当成了第一步。\n\n详见知识库 37 §🔆 错题根治 + 开放题 O-82。"},{"id":"ch25-01","c":"ch25","concept":"Agent 监控五层体系","w":3,"t":"multi","lv":"L2","tag":"五层监控","q":"Agent 的监控体系应包含哪几层？（多选）","o":["系统层：CPU / 内存 / 磁盘 / 网络","应用层：QPS / 延迟 / 错误率","Agent 层（成功率 / 步数 / Token）+ LLM 层（API 延迟 / 配额 / 费用）+ 业务层（满意度 / 投诉率）","只需业务层即可，技术指标不必监控"],"a":[0,1,2],"e":"正解 A、B、C。五层监控：**① 系统层（CPU/内存/磁盘/网络）→ ② 应用层（QPS/延迟/错误率）→ ③ Agent 层（成功率/步数/Token，LangSmith/Langfuse）→ ④ LLM 层（API 延迟/配额/费用，LLM Proxy）→ ⑤ 业务层（满意度/投诉率）**。\n\n每层都要设阈值和通知渠道，目标 5 分钟发现-定位-恢复。D 错。\n\n详见知识库 38 §三 + 开放题 O-84。"},{"id":"ch25-02","c":"ch25","concept":"灰度发布策略","w":3,"t":"single","lv":"L3","tag":"灰度四策略","q":"「新版处理真实请求但不返回结果，用于验证新 Agent 无副作用」属于哪种发布策略？","o":["蓝绿部署","金丝雀发布","A/B 测试","影子发布（Shadow）"],"a":[3],"e":"正解 D。四策略：**蓝绿部署**（两套环境一键切换，快速回滚）→ **金丝雀**（新版先接 5-10% 流量，适合 Agent 版本升级）→ **A/B 测试**（按用户分组对比指标，适合 Prompt 效果对比）→ **影子发布**（处理真实请求但不返回结果，验证无副作用）。\n\nAgent 灰度观察指标除错误率/延迟外，还必须看：任务成功率、平均步数、Token 消耗均值、抽样回答质量评分。\n\n详见知识库 38 §四 + 开放题 O-84。"},{"id":"ch25-03","c":"ch25","concept":"Agent 服务 K8s 配置差异","w":3,"t":"single","lv":"L3","tag":"Agent K8s","q":"与普通 Web 服务相比，Agent 服务的 K8s 配置有什么不同？","o":["固定副本、无状态、HTTP 200 探针即可","HPA 弹性扩缩、SSE 长连接需 sticky session、就绪探针检查 LLM API 连通性、有状态需 graceful shutdown","Agent 服务不需要健康检查，因为 LLM 会自己恢复","Agent 服务只能部署在单实例，不能水平扩展"],"a":[1],"e":"正解 B。差异点对应 Agent 的四个特性：**调用耗时不确定 → HPA 弹性扩缩；SSE 长连接 → sticky session；内存波动大（上下文 + 检索）→ 资源预留；有会话状态 → graceful shutdown；就绪探针要查 LLM API 连通性**。\n\nA 是普通 Web 的配置，C/D 都违背基本可用性要求。\n\n详见知识库 38 §五 + 开放题 O-84。"},{"id":"ch26-01","c":"ch26","concept":"PagedAttention 解决显存碎片","w":2,"t":"single","lv":"L2","tag":"PagedAttention","q":"PagedAttention 解决了什么问题？","o":["模型权重加载太慢","KV Cache 连续预分配浪费 + 内存碎片化，把显存利用率从 20-40% 提升到 90%+","多卡之间通信延迟高","Tokenizer 分词速度慢"],"a":[1],"e":"正解 B。传统推理每个请求的 KV Cache 要**连续显存**，预分配浪费 + 碎片化让显存利用率只有 20-40%。PagedAttention 把 KV Cache 切成固定大小的页，像 OS 虚拟内存一样**按需分配、跨请求共享（Copy-on-Write）**，显存利用率提到 90%+。\n\n这是 vLLM 高吞吐的核心突破。\n\n详见知识库 39 §二 + 开放题 O-85。"},{"id":"ch26-02","c":"ch26","concept":"MoE 的稀疏激活","w":3,"t":"single","lv":"L3","tag":"MoE 成本","q":"MoE 模型总参数 671B，为什么推理计算成本却接近 70B Dense 模型？","o":["推理时只加载了一半的层","稀疏激活：每个 Token 只路由到 Top-K 个专家，激活参数仅约 37B，但所有参数仍需常驻显存","MoE 把计算全部转到了 CPU 上","MoE 不做注意力计算，只做路由"],"a":[1],"e":"正解 B。MoE 核心是**稀疏激活**：671B 总参数，但每 Token 只路由到 Top-K 专家（如 K=8），激活参数约 37B，推理计算量 ∝ **激活参数量**而非总参数量。\n\n代价是**显存**：所有 671B 参数都要常驻（不知道哪个专家会被选中）——所以 MoE 是「**计算便宜、显存贵**」。考点陷阱：不是 671/70 ≈ 9.6 倍。\n\n详见知识库 39 §四 + 开放题 O-86。"},{"id":"ch26-03","c":"ch26","concept":"KV Cache 量化方案选择","w":5,"t":"multi","lv":"L4","tag":"KV 量化","q":"关于 KV Cache 的四种量化方案，下列说法正确的有哪些？（多选）","o":["FP8：精度损失 \u003c1%，显存省 2x，需 H100+ 硬件，精度最佳","INT8：精度损失约 1%，显存省 2x，通用性好，生产首选","INT4：精度损失 3-5%，显存省 4x，长上下文场景精度损失明显","混合精度：全部层统一用 INT4 即可，不需要区分重要层"],"a":[0,1,2],"e":"正解 A、B、C。四方案：**FP8（\u003c1%，2x，H100+）→ INT8（~1%，2x，生产首选）→ INT4（3-5%，4x，长上下文损失明显）→ 混合精度（重要层 FP8 + 次要层 INT4）**。\n\n选择原则：有 H100 选 FP8，通用 GPU 选 INT8，极端显存约束选 INT4，求均衡选混合。D 错在\"统一 INT4、不分层\"。\n\n详见知识库 39 §五 + 开放题 O-85。"},{"id":"ch27-01","c":"ch27","concept":"Jev 的三种输出类型","w":2,"t":"single","lv":"L2","tag":"Jev 输出","q":"Jev 的三种输出类型 choice / score / noul 中，noul 用于什么场景？","o":["无序选项分类（意图识别、工单路由）","有序刻度评分（严重度、质量打分）","是 / 非概率（安全闸、真伪校验）","长文本生成（报告、代码）"],"a":[2],"e":"正解 C。三种输出：**choice**（无序多选一，最多 255 个，带全选项概率 + confidence）→ **score**（有序刻度 2-10 级，可在等级之间）→ **noul**（Bernoulli 是/非概率 0-1，用于安全闸、真伪校验，**没有 confidence 字段**）。\n\nJev 不生成任何文本，不是更小的 LLM，而是\"不同物种\"。\n\n详见知识库 40 §二 + 开放题 O-87。"},{"id":"ch27-02","c":"ch27","concept":"Jev 为什么快","w":3,"t":"single","lv":"L3","tag":"Jev 快的原因","q":"Jev 快的两个核心机制是什么？","o":["更小的模型权重 + 更快的 GPU","单 Token Logits 直判（跳出自回归，一次前向直接出概率）+ KV-Cache 广播与并发批量评估","跳过 Transformer 前向，直接用规则匹配","只处理中文，词表更小"],"a":[1],"e":"正解 B。**① 单 Token Logits 直判**：决策答案空间极小（255 选项 / 10 等级 / 是非），一个 token 的 logits 就够编码整个答案分布——跳过自回归解码，一次前向做 softmax。**② KV-Cache 广播 + 并发批量评估**：同一 state 编码一次，多个问题共享 KV-Cache 并行评估；13 个问题合并一次请求比串行**便宜 12.2 倍、快 10 倍**。\n\n详见知识库 40 §三 + 开放题 O-87。"},{"id":"ch27-03","c":"ch27","concept":"RLCD 与 RLHF 的区别","w":3,"t":"single","lv":"L3","tag":"RLCD vs RLHF","q":"Jev 训练用的 RLCD 与 LLM 常用的 RLHF，核心目标差别是什么？","o":["RLHF 优化校准的判断，RLCD 优化人类偏好","RLCD 优化「校准的判断」（输出概率与真实正确率对齐），RLHF 优化「人类偏好」","两者目标相同，只是算法名字不同","RLCD 不需要任何训练数据"],"a":[1],"e":"正解 B。**RLHF 优化\"人类偏好\"，RLCD 优化\"校准的判断\"**——Jev 要的是概率可信（说 0.8 就真的 8 成对），不是让人听着舒服。\n\n一句话：Jev 架构上共享 Transformer 预训练的技术根源，但**输出形式与训练目标完全不同**。\n\n详见知识库 40 §四 + 开放题 O-88。"},{"id":"ch28-01","c":"ch28","concept":"Loop Engineering 五要素","w":2,"t":"single","lv":"L2","tag":"Loop 五要素","q":"Loop Engineering 的五大核心要素不包括以下哪一项？","o":["触发器（Trigger）","生成器（Generator）与评估器（Evaluator）","决策器（Decider）与执行器（Executor）","微调器（FineTuner）"],"a":[3],"e":"正解 D。五要素：**触发器**（何时启动）→ **生成器**（LLM 调用 + Context 构建）→ **评估器**（是否达标）→ **决策器**（通过→执行 / 失败→重试改进 / 超限→降级）→ **执行器**（付诸行动，结果反馈回状态管理）。\n\n与 ReAct 的关系：ReAct 是\"推理 + 行动\"的单任务循环，是 Loop Engineering 的**子集**。\n\n详见知识库 41 §二 + 开放题 O-89。"},{"id":"ch28-02","c":"ch28","concept":"Loop Engineering 与 ReAct 的关系","w":4,"t":"multi","lv":"L3","tag":"Loop vs ReAct","q":"相比 ReAct，Loop Engineering 多出了哪些要素？（多选）","o":["显式评估器：判断结果是否达标","决策器：通过→执行、失败→重试/改进、超限→降级","状态持久化与持续学习","完整的 Thought-Action-Observation 循环"],"a":[0,1,2],"e":"正解 A、B、C。Loop Engineering 相比 ReAct 增加了：**显式评估器、决策器、状态持久化、降级策略、持续学习**；ReAct 是它的**子集**。\n\nD 是 ReAct 本来就有的循环，不属于\"多出\"的要素。\n\n详见知识库 41 §二 + 开放题 O-89。"},{"id":"ch28-03","c":"ch28","concept":"LoRA/QLoRA 与微调选型","w":3,"t":"single","lv":"L3","tag":"微调选型","q":"关于 LoRA / QLoRA 与微调选型，教程的推荐策略是？","o":["效果不确定时直接上全量微调，一步到位","先用 QLoRA + INT8 快速验证微调效果，确认有价值后再升级到 LoRA + FP16","LoRA 会改动全部参数，效果和全量微调完全一致","微调是提升 Agent 效果的主要变量，应优先于 Harness 建设"],"a":[1],"e":"正解 B。推荐策略：**先用 QLoRA + INT8 低成本快速验证效果，确认有价值再升级到 LoRA + FP16**；不要在效果不确定时投入全量微调（4×A100 80GB）。\n\nLoRA 只训练 **0.1-1% 参数**（如 7B 模型 QLoRA+INT4 只需 16GB 单卡），不是全量更新。D 错：**变量是 Harness，不是 Model**。\n\n详见知识库 41 §三 + 开放题 O-90。"}],"kbMap":{"generatedAt":"2026-12-23","byCh":{"ch00":[{"num":"01","title":"Agent 全景与能力框架","part":1}],"ch01":[{"num":"02","title":"Token 与上下文经济学","part":1},{"num":"03","title":"Transformer 架构与位置编码","part":1},{"num":"04","title":"模型训练三阶段","part":1},{"num":"05","title":"Prompt 工程","part":1},{"num":"06","title":"Embedding 与向量检索","part":1},{"num":"07","title":"Function Calling","part":1},{"num":"08","title":"LLM 选型与 API 范式","part":1},{"num":"09","title":"思维框架：从 CoT 到 Reflection","part":1}],"ch02":[{"num":"10","title":"Agent 定义、四模块与三形态光谱","part":2},{"num":"11","title":"运行时链路与意图调度","part":2},{"num":"12","title":"操作可逆性与授权范围","part":2}],"ch03":[{"num":"13","title":"Agent Loop 与多轮对话","part":2},{"num":"14","title":"工具 Schema 设计与异常处理","part":2},{"num":"15","title":"多工具协作与调用链成本","part":2},{"num":"16","title":"Agent 的边界与混合架构","part":2}],"ch04":[{"num":"17","title":"Prompt 模板化与 PromptOps","part":3}],"ch05":[{"num":"18","title":"上下文工程与消息裁剪","part":3}],"ch06":[{"num":"19","title":"ReAct 循环与推理范式家族","part":3}],"ch07":[{"num":"20","title":"Agent 记忆系统","part":3}],"ch08":[{"num":"21","title":"任务分类与多 Agent 选型","part":3}],"ch09":[{"num":"22","title":"Agent 运行时与安全沙箱","part":3}],"ch10":[{"num":"23","title":"Harness 工程：模型之外的整套基础设施","part":3}],"ch11":[{"num":"24","title":"RAG：检索增强生成","part":3}],"ch12":[{"num":"25","title":"LLM-Wiki：知识编译与持久化","part":3}],"ch13":[{"num":"26","title":"Function Calling 与工具设计","part":4}],"ch14":[{"num":"27","title":"MCP：工具的标准化接口","part":4}],"ch15":[{"num":"28","title":"Skills：工具的组合与复用","part":4}],"ch16":[{"num":"29","title":"CLI 能力：Agent 操作本地工具","part":4}],"ch17":[{"num":"30","title":"多 Agent 系统架构","part":4}],"ch18":[{"num":"31","title":"LangGraph 与状态机","part":4}],"ch19":[{"num":"32","title":"主流 Agent 框架对比","part":4}],"ch20":[{"num":"33","title":"Dify、Coze 与可视化编排","part":4}],"ch21":[{"num":"34","title":"CLI Agent：命令行智能助手","part":4}],"ch22":[{"num":"35","title":"GUI Agent：浏览器自动化","part":4}],"ch23":[{"num":"36","title":"Agent 评估与可观测性","part":4}],"ch24":[{"num":"37","title":"Agent 安全与防护","part":4}],"ch25":[{"num":"38","title":"Agent 部署与运维","part":4}],"ch26":[{"num":"39","title":"推理框架与模型服务化","part":4}],"ch27":[{"num":"40","title":"Jev 决策模型：Agent 的反射神经","part":4}],"ch28":[{"num":"41","title":"Agent 技术展望","part":4}]},"byKb":{"10":{"ch":"ch02","chapters":["ch02"],"title":"Agent 定义、四模块与三形态光谱","part":2},"11":{"ch":"ch02","chapters":["ch02"],"title":"运行时链路与意图调度","part":2},"12":{"ch":"ch02","chapters":["ch02"],"title":"操作可逆性与授权范围","part":2},"13":{"ch":"ch03","chapters":["ch03"],"title":"Agent Loop 与多轮对话","part":2},"14":{"ch":"ch03","chapters":["ch03"],"title":"工具 Schema 设计与异常处理","part":2},"15":{"ch":"ch03","chapters":["ch03"],"title":"多工具协作与调用链成本","part":2},"16":{"ch":"ch03","chapters":["ch03"],"title":"Agent 的边界与混合架构","part":2},"17":{"ch":"ch04","chapters":["ch04"],"title":"Prompt 模板化与 PromptOps","part":3},"18":{"ch":"ch05","chapters":["ch05"],"title":"上下文工程与消息裁剪","part":3},"19":{"ch":"ch06","chapters":["ch06"],"title":"ReAct 循环与推理范式家族","part":3},"20":{"ch":"ch07","chapters":["ch07"],"title":"Agent 记忆系统","part":3},"21":{"ch":"ch08","chapters":["ch08"],"title":"任务分类与多 Agent 选型","part":3},"22":{"ch":"ch09","chapters":["ch09"],"title":"Agent 运行时与安全沙箱","part":3},"23":{"ch":"ch10","chapters":["ch10"],"title":"Harness 工程：模型之外的整套基础设施","part":3},"24":{"ch":"ch11","chapters":["ch11"],"title":"RAG：检索增强生成","part":3},"25":{"ch":"ch12","chapters":["ch12"],"title":"LLM-Wiki：知识编译与持久化","part":3},"26":{"ch":"ch13","chapters":["ch13"],"title":"Function Calling 与工具设计","part":4},"27":{"ch":"ch14","chapters":["ch14"],"title":"MCP：工具的标准化接口","part":4},"28":{"ch":"ch15","chapters":["ch15","ch13","ch28"],"title":"Skills：工具的组合与复用","part":4},"29":{"ch":"ch16","chapters":["ch16"],"title":"CLI 能力：Agent 操作本地工具","part":4},"30":{"ch":"ch17","chapters":["ch17"],"title":"多 Agent 系统架构","part":4},"31":{"ch":"ch18","chapters":["ch18"],"title":"LangGraph 与状态机","part":4},"32":{"ch":"ch19","chapters":["ch19"],"title":"主流 Agent 框架对比","part":4},"33":{"ch":"ch20","chapters":["ch20"],"title":"Dify、Coze 与可视化编排","part":4},"34":{"ch":"ch21","chapters":["ch21"],"title":"CLI Agent：命令行智能助手","part":4},"35":{"ch":"ch22","chapters":["ch22"],"title":"GUI Agent：浏览器自动化","part":4},"36":{"ch":"ch23","chapters":["ch23"],"title":"Agent 评估与可观测性","part":4},"37":{"ch":"ch24","chapters":["ch24"],"title":"Agent 安全与防护","part":4},"38":{"ch":"ch25","chapters":["ch25"],"title":"Agent 部署与运维","part":4},"39":{"ch":"ch26","chapters":["ch26"],"title":"推理框架与模型服务化","part":4},"40":{"ch":"ch27","chapters":["ch27"],"title":"Jev 决策模型：Agent 的反射神经","part":4},"41":{"ch":"ch28","chapters":["ch28"],"title":"Agent 技术展望","part":4},"01":{"ch":"ch00","chapters":["ch00"],"title":"Agent 全景与能力框架","part":1},"02":{"ch":"ch01","chapters":["ch01"],"title":"Token 与上下文经济学","part":1},"03":{"ch":"ch01","chapters":["ch01"],"title":"Transformer 架构与位置编码","part":1},"04":{"ch":"ch01","chapters":["ch01"],"title":"模型训练三阶段","part":1},"05":{"ch":"ch01","chapters":["ch01"],"title":"Prompt 工程","part":1},"06":{"ch":"ch01","chapters":["ch01"],"title":"Embedding 与向量检索","part":1},"07":{"ch":"ch01","chapters":["ch01"],"title":"Function Calling","part":1},"08":{"ch":"ch01","chapters":["ch01"],"title":"LLM 选型与 API 范式","part":1},"09":{"ch":"ch01","chapters":["ch01"],"title":"思维框架：从 CoT 到 Reflection","part":1}}}};</script><script>/* =========================================================
+   题库  t: single | multi   lv: L1~L4   s:1 为强化专项派生题
+         id 稳定唯一   concept 知识点   w 重点权重 1~5
+   ========================================================= */
+/* 题库来源：3-测验/bank.json（唯一编辑入口）。
+   构建脚本 tools/build.js 会把 bank.json 内联进 BANK_INLINE，
+   使本文件在 file:// 双击场景下也能工作（file:// 下 fetch 本地文件会被浏览器拦截）。 */
+const BANK_INLINE = /*__BANK_INLINE__*/[]/*__END_BANK_INLINE__*/;
+
+/* 运行时题库（由 loadBank() 填充） */
+let BANK = [];
+/* 旧版题库顺序（下标 → 题），仅用于把旧错题池的下标迁移成 id。
+   由 build.js 在构建时写入快照。 */
+const BANK_OLD_ORDER_IDS = /*__OLD_ORDER__*/[]/*__END_OLD_ORDER__*/;
+
+/* 章节 ↔ 知识卡映射（3-测验/kb-map.json 由 web-book/scripts/sync-content.mjs 生成，tools/build.js 内联）
+   用途：题卡解析里「回看知识卡」、章节下拉按四卷分组、页顶来源条。 */
+const KB_MAP_INLINE = /*__KB_MAP__*/{"byCh":{},"byKb":{}}/*__END_KB_MAP__*/;
+
+/* 嵌入形态（Astro 书内路由 /astro/quiz/）：页面在脚本之前挂 window.__QUIZ_SRC =
+   { embed:true, astroBase, root, bank, kbMap } —— 数据和样式都来自同一份 src/*，不复制逻辑。
+   独立单文件（3-测验/index.html）下它不存在，走内联 / fetch。 */
+const QUIZ_SRC = (typeof window !== "undefined" && window.__QUIZ_SRC) || null;
+
+/* 双形态加载：
+   ① 内联有数据（双击 file:// 场景）→ 直接用
+   ② 内联为空（外置形态，如 http:// 部署）→ fetch ./bank.json */
+async function loadBank(){
+  if (QUIZ_SRC && Array.isArray(QUIZ_SRC.bank) && QUIZ_SRC.bank.length) return QUIZ_SRC.bank;
+  if (Array.isArray(BANK_INLINE) && BANK_INLINE.length) return BANK_INLINE;
+  const res = await fetch('./bank.json', {cache:'no-cache'});
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+/* 章节 ↔ 知识卡映射：嵌入形态读 __QUIZ_SRC.kbMap，独立页读构建时内联的 KB_MAP_INLINE */
+function kbMap(){
+  if (QUIZ_SRC && QUIZ_SRC.kbMap && QUIZ_SRC.kbMap.byCh) return QUIZ_SRC.kbMap;
+  return KB_MAP_INLINE;
+}
+
+/* 书内页面链接前缀：
+   独立页在 /3-测验/index.html → ../astro/...
+   书内路由在 /astro/quiz/    → astroBase（如 /AiAgentGuide/astro）+ /... */
+function bookHref(rel){
+  const b = QUIZ_SRC && QUIZ_SRC.astroBase ? String(QUIZ_SRC.astroBase).replace(/\/$/, "") : "";
+  return b ? b + "/" + rel : "../astro/" + rel;
+}
+
+/* =========================================================
+   状态
+   ========================================================= */
+/* 错题池 key 从「数组下标」改为「稳定 id」。
+   原因：下标会随组卷顺序变化而错位——一旦随机组题，历史错题会指到别的题。
+   旧键 aag_quiz_wrong_v2 会在启动时做一次性迁移（见 migrateWrongPool）。 */
+const LS_WRONG = "aag_quiz_wrong_v3";
+const LS_WRONG_OLD = "aag_quiz_wrong_v2";
+const LS_COMPOSE = "aag_quiz_compose_v1";
+const LS_BOOKMARKS = "aag_quiz_bookmarks_v1";   /* 收藏夹（题 id 数组，只存本机） */
+const state = {
+  mode:"all", chapter:"all", fromKb:null, pageSize:10, page:0,
+  queue:[], picks:{}, results:{}, graded:false, showResult:false,
+  /* 练习玩法 */
+  marks:{},            /* 本次会话标了「不确定」的 pos */
+  bookmarks:[],        /* 收藏的题目 id */
+  t0:0, timerId:null, elapsed:0,   /* 计时（秒） */
+  /* 组卷参数 */
+  size:0,              /* 0 = 不限题量 */
+  weight:"weighted",   /* flat | weighted | top */
+  dedup:true,          /* 同一 concept 一套内不重复 */
+  seed:true,           /* 种子随机（可复现） */
+  seedVal:0            /* 当前种子 */
+};
+const $ = (id)=>document.getElementById(id);
+const sheet = $("sheet");
+const LETTERS = "ABCDEFGH";
+
+/* 错题池存放题目的稳定 id（如 ch01-07），不是数组下标。
+   —— 下标会随组卷顺序变化，开了随机组题就会指错题。 */
+function loadWrong(){ try{ const v=JSON.parse(localStorage.getItem(LS_WRONG)||"[]"); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+/* 云同步落盘期间置 true：避免「下载云端数据」本身被记成本机修改而触发回传 */
+let csApplying = false;
+
+function saveWrong(a){
+  try{ localStorage.setItem(LS_WRONG, JSON.stringify(a)); }catch(e){}
+  /* 错题池是用户真实操作产生的状态 → 计入本地修改并排自动上传 */
+  if (!csApplying && typeof saveCS === "function"){
+    try{ saveCS({}, false); }catch(e){}
+    if (window.CloudSync && CloudSync.scheduleAutoPush) CloudSync.scheduleAutoPush();
+  }
+}
+function addWrong(id){ const w=loadWrong(); if(id && w.indexOf(id)<0){ w.push(id); saveWrong(w); } }
+function delWrong(id){ const w=loadWrong(); const k=w.indexOf(id); if(k>=0){ w.splice(k,1); saveWrong(w); } }
+
+/* 一次性迁移：旧版错题池存的是数组下标，需换算成稳定 id。
+   oldOrder 是「旧题库顺序的 id 数组」（构建时由 build.js 写入快照），
+   所以直接把下标当索引取出 id 即可——不能再去取 .id，那是字符串。 */
+function migrateWrongPool(oldOrder){
+  let old=null;
+  try{ old=JSON.parse(localStorage.getItem(LS_WRONG_OLD)||"null"); }catch(e){}
+  if(!Array.isArray(old)||!old.length){ return 0; }
+  if(!Array.isArray(oldOrder)||!oldOrder.length){ return 0; }
+  const ids=[];
+  old.forEach(i=>{
+    const id=oldOrder[i];
+    if(typeof id === "string" && id && ids.indexOf(id)<0) ids.push(id);
+  });
+  if(!ids.length) return 0;
+  saveWrong(ids);
+  try{ localStorage.removeItem(LS_WRONG_OLD); }catch(e){}
+  return ids.length;
+}
+
+function sameSet(a,b){
+  if(a.length!==b.length) return false;
+  return a.slice().sort().join(",") === b.slice().sort().join(",");
+}
+
+/* ---------- 文本渲染（题库里允许写 **加粗** 与 `行内代码`） ----------
+   以前只转 **加粗**：`\n` 原样输出成一团、反引号不渲染、尖括号会被当 HTML 吞掉。
+   现在：先转义 HTML → 再解析 `code` 与 **加粗** → 换行变 <br>。 */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+const md = (s)=> esc(s)
+  .replace(/`([^`]+?)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\r\n|\r|\n/g, "<br>");
+/* 多段解析：空行分段包 <p>，单段仍走 md */
+function mdBlock(s){
+  const parts = String(s == null ? "" : s).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+  if (parts.length <= 1) return md(parts[0] || "");
+  return parts.map(p => "<p>" + md(p) + "</p>").join("");
+}
+
+/* ---------- 收藏夹（localStorage 持久化；上云只同步错题池/组卷/历史，不含收藏） ---------- */
+function loadBookmarks(){
+  try{
+    const v = JSON.parse(localStorage.getItem(LS_BOOKMARKS) || "[]");
+    return Array.isArray(v) ? v.filter(x => typeof x === "string" && x) : [];
+  }catch(e){ return []; }
+}
+function saveBookmarks(a){
+  try{ localStorage.setItem(LS_BOOKMARKS, JSON.stringify(a)); }catch(e){}
+}
+function isSaved(id){ return state.bookmarks.indexOf(id) >= 0; }
+function toggleBookmark(id){
+  const i = state.bookmarks.indexOf(id);
+  if (i >= 0) state.bookmarks.splice(i, 1); else state.bookmarks.push(id);
+  saveBookmarks(state.bookmarks);
+  return i < 0;
+}
+state.bookmarks = loadBookmarks();
+
+/* 本次会话的「⚐ 标记」：标不确定的题，交卷后用来对照错题 */
+function toggleMark(pos){
+  if (state.marks[pos]) delete state.marks[pos]; else state.marks[pos] = true;
+}
+function markedCount(){
+  return Object.keys(state.marks).filter(k => state.marks[k]).length;
+}
+
+/* 轻提示（收藏 / 标记等即时反馈） */
+let toastTimer = null;
+function flash(msg){
+  const el = $("qzToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  try{
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>{ el.classList.remove("show"); }, 1600);
+  }catch(e){}
+}
+
+/* ---------- 计时 ---------- */
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  const two = (n)=> (n < 10 ? "0" : "") + n;
+  if (m >= 60){ const h = Math.floor(m / 60); return h + ":" + two(m % 60) + ":" + two(s); }
+  return two(m) + ":" + two(s);
+}
+function elapsedNow(){
+  if (state.graded) return state.elapsed || 0;
+  if (!state.t0) return state.elapsed || 0;
+  return Math.round((Date.now() - state.t0) / 1000);
+}
+function stopTimer(){
+  if (state.timerId){
+    try{ clearInterval(state.timerId); }catch(e){}
+    state.timerId = null;
+  }
+}
+function startTimer(){
+  stopTimer();
+  state.t0 = Date.now(); state.elapsed = 0;
+  if (typeof setInterval !== "function") return;    /* Node 沙箱里没有计时器，跳过 */
+  try{
+    state.timerId = setInterval(()=>{
+      const el = $("qzTick");
+      if (el) el.textContent = fmtTime(elapsedNow());
+    }, 1000);
+  }catch(e){ state.timerId = null; }
+}
+
+/* ---------- 组卷 ----------
+   三个维度：
+     ① 规模 size    —— 一套几题（0 = 全部）
+     ② 权重 weight  —— flat 等概率 / weighted 按重点加权 / top 只取 w>=4
+     ③ 去重 dedup   —— 同一 concept 一套内最多 1 题
+
+   随机性用「种子随机」（mulberry32），保证同一套题可复现 ——
+   否则每次刷新题序都变，做题记录与错题池会对不上。
+*/
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* 按权重抽 n 个（不重复）。权重 w 视为相对权重，w 越大越容易抽中。
+   用「加权无放回」：每次按剩余权重总和轮盘赌抽一个再移除。 */
+function weightedSample(pool, n, rnd){
+  const arr = pool.slice();
+  const out = [];
+  n = Math.min(n, arr.length);
+  while(out.length < n && arr.length){
+    let total = 0;
+    for(let i=0;i<arr.length;i++) total += arr[i].q.w || 1;
+    let r = rnd() * total;
+    let pick = arr.length - 1;
+    for(let i=0;i<arr.length;i++){
+      r -= arr[i].q.w || 1;
+      if(r <= 0){ pick = i; break; }
+    }
+    out.push(arr[pick]);
+    arr.splice(pick, 1);
+  }
+  return out;
+}
+
+function shuffle(a, rnd){
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(rnd() * (i+1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function buildQueue(){
+  let pool = BANK.map((q,i)=>({q,i}));
+
+  /* 模式筛选 */
+  if (state.mode==="star") pool = pool.filter(x=>x.q.s===1);
+  if (state.mode==="wrong"){
+    const w = loadWrong();
+    pool = pool.filter(x=>w.indexOf(x.q.id)>=0);
+  }
+  if (state.mode==="saved"){
+    pool = pool.filter(x=>state.bookmarks.indexOf(x.q.id)>=0);
+  }
+
+  /* 章节筛选 */
+  if (state.chapter!=="all"){
+    pool = state.chapter==="star"
+      ? pool.filter(x=>x.q.c==="star")
+      : pool.filter(x=>x.q.c===state.chapter && x.q.s!==1);
+  }
+
+  /* 权重筛选 */
+  if (state.weight==="top") pool = pool.filter(x=>(x.q.w||1) >= 4);
+
+  /* 错题重做 / 收藏夹模式：题本来就少，跳过去重与随机，保持稳定 */
+  if (state.mode==="wrong" || state.mode==="saved") return pool;
+
+  const rnd = state.seed ? mulberry32(state.seedVal) : Math.random;
+
+  /* 同 concept 去重：每个知识点只保留权重最高（并列则随机）的一题进入候选。
+     注意：只有当 size 有限时才必须去重；不限题量时去重会丢题，故仅在有限量时启用。 */
+  let candidates = pool;
+  if (state.dedup && state.size > 0){
+    const byConcept = {};
+    pool.forEach(x=>{
+      const k = x.q.concept || x.q.tag || ('_'+x.i);
+      (byConcept[k] = byConcept[k] || []).push(x);
+    });
+    candidates = Object.keys(byConcept).map(k=>{
+      const g = byConcept[k].slice();
+      const mx = Math.max.apply(null, g.map(x=>x.q.w||1));
+      const top = g.filter(x=>(x.q.w||1) === mx);
+      /* 同权重里随机挑一道，避免每次都是同一题 */
+      return top[Math.floor(rnd() * top.length)];
+    });
+  }
+
+  /* 抽题 */
+  let picked;
+  if (state.size > 0 && state.size < candidates.length){
+    picked = state.weight==="flat"
+      ? shuffle(candidates.slice(), rnd).slice(0, state.size)
+      : weightedSample(candidates, state.size, rnd);
+  } else {
+    picked = candidates;
+    if (state.seed) picked = shuffle(picked.slice(), rnd);   /* 限量内也打乱 */
+  }
+
+  /* 打乱题序 */
+  return shuffle(picked.slice(), rnd);
+}
+
+function start(keepPage){
+  state.queue = buildQueue();
+  state.picks = {}; state.results = {}; state.graded = false; state.showResult = false;
+  state.marks = {};
+  if (!keepPage) state.page = 0;
+  const tp = totalPages();
+  if (state.page >= tp) state.page = Math.max(0, tp-1);
+  startTimer();
+  renderAll();
+}
+
+const totalPages = ()=> Math.max(1, Math.ceil(state.queue.length / state.pageSize));
+const pageStart = ()=> state.page * state.pageSize;
+function pageItems(){
+  const s = pageStart();
+  return state.queue.slice(s, s + state.pageSize).map((item, k)=>({item, pos:s+k}));
+}
+const answeredCount = ()=> Object.keys(state.picks).filter(k=>state.picks[k] && state.picks[k].length).length;
+const gradedCount   = ()=> Object.keys(state.results).length;
+const rightCount    = ()=> Object.values(state.results).filter(r=>r.ok).length;
+const wrongPos      = ()=> Object.keys(state.results).filter(k=>!state.results[k].ok).map(Number);
+
+/* ---------- 选答：只记录选择，不判题 ---------- */
+function pick(pos, j){
+  if (state.results[pos]) return;                 /* 已判分的题锁定 */
+  const q = state.queue[pos].q;
+  if (q.t === "multi"){
+    const cur = state.picks[pos] || (state.picks[pos] = []);
+    const k = cur.indexOf(j);
+    if (k>=0) cur.splice(k,1); else cur.push(j);
+    if (!cur.length) delete state.picks[pos];
+  } else {
+    state.picks[pos] = [j];
+  }
+  refreshCard(pos); refreshNav(); refreshStats(); refreshPager();
+}
+
+/* ---------- 交卷：统一判分，结果原地标回每题 ---------- */
+function gradeAll(){
+  state.results = {};
+  state.queue.forEach((x,pos)=>{
+    const p = state.picks[pos];
+    if (!p || !p.length) return;
+    const ok = sameSet(p, x.q.a);
+    state.results[pos] = { picked: p.slice(), ok };
+    if (ok) delWrong(x.q.id); else addWrong(x.q.id);
+  });
+  state.graded = true;
+  /* 停表：记录本次交卷用时（秒） */
+  state.elapsed = state.t0 ? Math.max(0, Math.round((Date.now() - state.t0) / 1000)) : 0;
+  stopTimer();
+
+  /* 记录一次交卷（答题历史，用于进步曲线 + 跨端同步） */
+  (function recordHistory(){
+    const graded = Object.keys(state.results).length;
+    if (!graded) return;                       /* 一题没答不记，避免脏数据 */
+    const right = Object.keys(state.results).filter(k => state.results[k].ok).length;
+    pushHist({
+      t: Date.now(),
+      total: state.queue.length,
+      graded: graded,
+      right: right,
+      pct: Math.round(right / graded * 100),
+      mode: state.mode,
+    });
+    renderHist();
+  })();
+
+  renderSheet(); refreshNav(); refreshStats(); refreshPager();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- 继续修改：解除判分，并撤销本轮错题登记 ---------- */
+function ungrade(){
+  Object.keys(state.results).forEach(pos=> delWrong(state.queue[pos].q.id));
+  state.results = {}; state.graded = false;
+  /* 继续计时：保留已用时间 */
+  const keep = state.elapsed || 0;
+  startTimer();
+  state.t0 = Date.now() - keep * 1000;
+  renderSheet(); refreshNav(); refreshStats(); refreshPager();
+}
+
+/* ---------- 渲染 ---------- */
+function renderAll(){
+  renderSrcBar(); syncURL();
+  if (state.showResult){ renderResult(); return; }
+  if (!state.queue.length){ renderEmpty(); return; }
+  $("navwrap").classList.remove("hide");
+  $("pager").classList.remove("hide");
+  renderSheet(); refreshNav(); refreshStats(); refreshPager();
+}
+
+function renderEmpty(){
+  $("navwrap").classList.add("hide");
+  $("pager").classList.add("hide");
+  $("statbar").innerHTML = "";
+  $("progress").style.width = "0%";
+  const msg = state.mode==="wrong"
+      ? '错题池是空的——先去「全部练习」或「🔆 强化专项」做一轮。'
+      : state.mode==="saved"
+        ? '收藏夹是空的——在题卡右上角点「☆ 收藏」，把想回看的题收进来。'
+        : '这个筛选条件下没有题目，换个条件试试。';
+  sheet.innerHTML = '<div class="result"><div class="result-empty">' + msg + '</div></div>';
+}
+
+/* 回看知识卡链接（章节级映射，来自 kb-map.json；前缀适配独立页 / 书内路由） */
+function kbLinksHTML(q){
+  const c = q && q.c;
+  if (!c || c === "star") return "";
+  const list = ((kbMap().byCh || {})[c]) || [];
+  if (!list.length) return "";
+  if (list.length === 1){
+    const k = list[0];
+    return '<a class="kb-back" href="' + bookHref('book/kb/' + k.num + '/index.html') + '">回看知识卡 ' + k.num + ' · ' + md(k.title) + ' →</a>';
+  }
+  return '回看本章知识卡：' + list.map(k =>
+    '<a class="kb-back" href="' + bookHref('book/kb/' + k.num + '/index.html') + '" title="' + esc(k.title) + '">' + k.num + '</a>'
+  ).join('、') + ' →';
+}
+
+function renderSheet(){
+  sheet.innerHTML = pageItems().map(x=>cardHTML(x.pos)).join("");
+}
+
+function cardHTML(pos){
+  const {q} = state.queue[pos];
+  const r = state.results[pos];
+  const picked = state.picks[pos] || [];
+  const locked = !!r;
+
+  let opts = "";
+  q.o.forEach((text, j)=>{
+    let cls = "opt";
+    if (r){
+      if (q.a.indexOf(j)>=0) cls += " correct";
+      else if (r.picked.indexOf(j)>=0) cls += " wrong";
+    } else if (picked.indexOf(j)>=0){
+      cls += " sel";
+    }
+    opts += '<button class="'+cls+'" data-pos="'+pos+'" data-j="'+j+'"'+(locked?" disabled":"")+'>'+
+            '<span class="key">'+LETTERS[j]+'</span><span>'+md(text)+'</span></button>';
+  });
+
+  let foot = "";
+  if (!r){
+    const hint = q.t==="multi" ? "可多选，选完不用确认，交卷时统一判分" : "选中即可，交卷时统一判分";
+    foot = '<span class="tip">' +
+      (picked.length ? '已选 '+picked.map(j=>LETTERS[j]).join(" ") + '　·　' : '') + hint + '</span>';
+  }
+
+  /* 解析下方：回看本章知识卡（章节级映射，来自 kb-map.json） */
+  const kb = kbLinksHTML(q);
+  const kbExtra = kb ? '　·　' + kb : '';
+
+  let fb = "";
+  if (r){
+    const right = q.a.map(j=>LETTERS[j]).join("");
+    const mine = r.picked.length ? r.picked.map(j=>LETTERS[j]).join("") : "未作答";
+    fb = '<div class="fb '+(r.ok?"ok":"no")+'">'+
+           '<div class="verdict">'+(r.ok?"✅ 答对了":"❌ 答错了")+
+             '<span class="vsub">正确答案 '+right+
+             (r.ok?"":'　|　你选了 '+mine)+'</span></div>'+
+           '<div class="ex">'+mdBlock(q.e)+'</div>'+
+           '<div class="link">知识点：'+esc(q.tag)+'　·　难度 '+q.lv+(q.s?'　·　🔆 强化专项':'')+kbExtra+'</div>'+
+         '</div>';
+  }
+
+
+  let st;
+  if (r) st = r.ok ? '<span class="state s-right">✅ 已答对</span>'
+                   : '<span class="state s-wrong">❌ 已答错</span>';
+  else if (picked.length) st = '<span class="state s-done">已作答</span>';
+  else st = '<span class="state s-none">未答</span>';
+
+  const marked = !!state.marks[pos];
+  const saved = isSaved(q.id);
+  const markBtn = '<button type="button" class="hbtn markbtn'+(marked?' on':'')+'" data-act="mark" data-pos="'+pos+'"'+
+    ' title="'+(marked?'取消标记':'标记为不确定，交卷后用来对照错题')+'" aria-pressed="'+(marked?'true':'false')+'">'+
+    (marked?'⚑ 已标记':'⚐ 标记')+'</button>';
+  const saveBtn = '<button type="button" class="hbtn savebtn'+(saved?' on':'')+'" data-act="save" data-pos="'+pos+'"'+
+    ' title="'+(saved?'取消收藏':'收藏这道题（收藏夹存在本机，可在「☆ 收藏」集中回看）')+'" aria-pressed="'+(saved?'true':'false')+'">'+
+    (saved?'★ 已收藏':'☆ 收藏')+'</button>';
+
+  return '<article class="qcard" id="qc-'+pos+'">'+
+      '<div class="chead">'+
+        '<span class="qno">'+(pos+1)+' / '+state.queue.length+'</span>'+
+        '<span class="pill '+(q.t==="multi"?"p-multi":"p-type")+'">'+(q.t==="multi"?"多选":"单选")+'</span>'+
+        '<span class="pill p-lv">'+q.lv+'</span>'+
+        ((q.w>=4)?'<span class="pill p-w" title="重点权重 '+(q.w||1)+'/5">★ 重点</span>':'')+
+        '<span class="pill p-tag">'+esc(q.tag)+'</span>'+
+        (q.s?'<span class="pill p-star">🔆 强化专项</span>':'')+
+        '<span class="grow"></span>'+ st + markBtn + saveBtn +
+      '</div>'+
+      '<p class="qtext">'+md(q.q)+'</p>'+
+      '<div class="opts">'+opts+'</div>'+
+      '<div class="cfoot">'+foot+'</div>'+
+      fb +
+    '</article>';
+}
+
+function refreshCard(pos){
+  const el = $("qc-"+pos);
+  if (el) el.outerHTML = cardHTML(pos);
+}
+
+function refreshNav(){
+  const cur = pageItems().map(x=>x.pos);
+  const graded = state.graded;
+  $("navgrid").innerHTML = state.queue.map((x,pos)=>{
+    const r = state.results[pos];
+    const picked = state.picks[pos];
+    let cls = "navbtn";
+    if (graded && r) cls += r.ok ? " right" : " wrong";
+    else if (!graded && picked && picked.length) cls += " done";
+    if (cur.indexOf(pos)>=0) cls += " cur";
+    if (state.marks[pos]) cls += " marked";
+    if (isSaved(x.q.id)) cls += " saved";
+    return '<button class="'+cls+'" data-act="jump" data-pos="'+pos+'" title="第 '+(pos+1)+' 题'+
+      (state.marks[pos]?' · 已标记':'')+(isSaved(x.q.id)?' · 已收藏':'')+'">'+(pos+1)+'</button>';
+  }).join("");
+
+  const c = $("navCount");
+  if (c) c.textContent = graded
+    ? (rightCount()+' / '+state.queue.length+' 对')
+    : (answeredCount()+' / '+state.queue.length);
+
+  const lg = $("navLegend");
+  if (lg) lg.innerHTML = graded
+    ? '<span class="dot"><i style="background:#fff;border:1px solid #e3e7ec"></i>未答</span>'+
+      '<span class="dot"><i style="background:#e7f6ef;border:1px solid #b7e2ce"></i>对</span>'+
+      '<span class="dot"><i style="background:#fdecea;border:1px solid #f5c6c0"></i>错</span>'
+    : '<span class="dot"><i style="background:#fff;border:1px solid #e3e7ec"></i>未答</span>'+
+      '<span class="dot"><i style="background:#eaf1fe;border:1px solid #bcd4fb"></i>已作答</span>';
+}
+
+/* 组卷说明：让人知道自己正在做的是什么题卷 */
+function composeHint(){
+  const n = state.queue.length;
+  if (!n) return '';
+  const key = state.queue.filter(x=>(x.q.w||1)>=4).length;
+  const parts = [];
+  parts.push('本套 <b>'+n+'</b> 题');
+  if (key) parts.push('其中 <b>'+key+'</b> 道重点(w≥4)');
+  if (state.weight==="flat") parts.push('等概率抽取');
+  else if (state.weight==="top") parts.push('只取重点题');
+  else parts.push('按重点加权抽取');
+  if (state.dedup && state.size>0) parts.push('同知识点不重复');
+  return '<div class="composehint">'+parts.join('　·　')+'</div>';
+}
+
+function refreshStats(){
+  const total = state.queue.length, n = answeredCount();
+  if (state.graded){
+    const g = gradedCount(), ok = rightCount();
+    const acc = g ? Math.round(ok/g*100)+"%" : "—";
+    $("statbar").innerHTML =
+      '共 <b>'+total+'</b> 题　·　已判 <b>'+g+'</b>　·　未答 <b>'+(total-g)+'</b>'+
+      '　·　答对 <b>'+ok+'</b>　·　答错 <b>'+(g-ok)+'</b>　·　正确率 <b>'+acc+'</b>'+
+      '　·　用时 <b>'+fmtTime(state.elapsed || 0)+'</b>'+
+      '　·　错题池 <b>'+loadWrong().length+'</b>' + composeHint();
+    $("progress").style.width = (total ? Math.round(g/total*100) : 0)+"%";
+  } else {
+    $("statbar").innerHTML =
+      '共 <b>'+total+'</b> 题　·　已作答 <b>'+n+'</b>　·　未作答 <b>'+(total-n)+'</b>'+
+      '　·　用时 <b class="qz-tick" id="qzTick">'+fmtTime(elapsedNow())+'</b>'+
+      '　·　判分后才知道对错　·　错题池 <b>'+loadWrong().length+'</b>' + composeHint();
+    $("progress").style.width = (total ? Math.round(n/total*100) : 0)+"%";
+  }
+}
+
+function refreshPager(){
+  const tp = totalPages(), graded = state.graded;
+  let left = "";
+  if (tp > 1){
+    let chips = "";
+    for (let p=0;p<tp;p++){
+      const s = p*state.pageSize, e = Math.min(s+state.pageSize, state.queue.length);
+      let miss = 0;
+      for (let k=s;k<e;k++){
+        const doneNow = graded ? state.results[k] : (state.picks[k] && state.picks[k].length);
+        if (!doneNow) miss++;
+      }
+      chips += '<button class="pg'+(p===state.page?" on":"")+'" data-act="page" data-page="'+p+'">'+
+               (p+1) + (miss? '<span class="badge">'+miss+'</span>' : '') + '</button>';
+    }
+    left = '<button class="pillbtn" data-act="page" data-page="'+(state.page-1)+'"'+
+             (state.page===0?" disabled":"")+'>← 上一页</button>'+
+           '<div class="pages">'+chips+'</div>'+
+           '<button class="pillbtn" data-act="page" data-page="'+(state.page+1)+'"'+
+             (state.page>=tp-1?" disabled":"")+'>下一页 →</button>'+
+           '<span class="tip">第 '+(state.page+1)+' / '+tp+' 页</span>';
+  } else {
+    left = '<span class="tip">已全部显示（'+state.queue.length+' 题）</span>';
+  }
+
+  let right = "";
+  if (!graded){
+    const rest = state.queue.length - answeredCount();
+    right = '<span class="tip">'+(rest>0 ? '还有 '+rest+' 题未答' : '已全部作答')+'</span>'+
+            '<button class="btn" data-act="submit">交卷判分</button>';
+  } else {
+    const g = gradedCount(), ok = rightCount();
+    const acc = g ? Math.round(ok/g*100)+"%" : "—";
+    right = '<span class="tip">答对 '+ok+'　答错 '+(g-ok)+'　正确率 '+acc+'</span>'+
+            '<button class="ghost btn" data-act="result">错题清单</button>'+
+            '<button class="pillbtn" data-act="ungrade">继续修改</button>'+
+            '<button class="btn" data-act="again">全部重做</button>';
+  }
+  $("pager").innerHTML = left + '<span class="sep"></span>' + right;
+}
+
+/* ---------- 交卷结算页（成绩环 + 错题分布 + 错题清单） ---------- */
+function verdictFor(pct){
+  if (pct >= 90) return {main:"稳了，这章可以过了", sub:"正确率在 90% 以上。把标记和收藏的题再过一眼，就可以往下读了。"};
+  if (pct >= 75) return {main:"大部分记住了", sub:"错的几道多半是细节混淆，点开解析对照一下，再回知识卡核对。"};
+  if (pct >= 60) return {main:"有印象，但还没稳住", sub:"建议回看对应知识卡，把易混点补齐后再来一轮。"};
+  return {main:"这章还比较生", sub:"先回看对应知识卡，再重做一遍会顺很多。"};
+}
+
+/* 错题按章归组（保持首次出现的章节顺序） */
+function wrongChapters(wrongs){
+  const map = {}, order = [];
+  wrongs.forEach(pos=>{
+    const q = state.queue[pos].q;
+    const c = q.c || "other";
+    if (!map[c]){ map[c] = []; order.push(c); }
+    map[c].push(pos);
+  });
+  return order.map(c => ({ c, list: map[c] }));
+}
+
+function renderResult(){
+  $("navwrap").classList.add("hide");
+  $("pager").classList.add("hide");
+  const total = state.queue.length, g = gradedCount(), ok = rightCount();
+  const miss = total - g;
+  const pct = g ? Math.round(ok / g * 100) : 0;
+  const wrongs = wrongPos();
+  const markedN = markedCount();
+  const verdict = verdictFor(pct);
+  const ringCls = pct >= 85 ? "ring-good" : (pct >= 60 ? "ring-mid" : "ring-low");
+  const CIRC = 2 * Math.PI * 52;
+  const off = (CIRC * (1 - pct / 100)).toFixed(1);
+
+  const chips = [
+    '<span class="rchip">答对 <b>' + ok + '</b></span>',
+    '<span class="rchip">已判 <b>' + g + '</b></span>',
+    '<span class="rchip">答错 <b>' + (g - ok) + '</b></span>',
+  ];
+  if (miss > 0) chips.push('<span class="rchip warn">未答 <b>' + miss + '</b></span>');
+  chips.push('<span class="rchip">用时 <b>' + fmtTime(state.elapsed || elapsedNow()) + '</b></span>');
+  if (markedN > 0) chips.push('<span class="rchip">标记 <b>' + markedN + '</b></span>');
+
+  const chapters = wrongChapters(wrongs);
+  const chapterRows = chapters.map(grp => {
+    const c = grp.c;
+    const label = c === "star" ? "🔆 强化派生" : (CH_LABELS[c] || c);
+    const cards = c === "star" ? [] : (((kbMap().byCh || {})[c]) || []);
+    const kb = cards.length
+      ? '<span class="wch-kb">回看：' + cards.map(k =>
+          '<a href="' + bookHref('book/kb/' + k.num + '/index.html') + '" title="' + esc(k.title) + '">' + k.num + '</a>'
+        ).join(' ') + ' →</span>'
+      : '';
+    return '<div class="wch"><span class="wch-name">' + esc(label) + '</span>' +
+           '<span class="wch-n">错 ' + grp.list.length + ' 题</span>' + kb + '</div>';
+  }).join("");
+
+  let list = "";
+  if (wrongs.length){
+    list = wrongs.map(pos=>{
+      const q = state.queue[pos].q, r = state.results[pos];
+      const kb = kbLinksHTML(q);
+      return '<div class="rcard">'+
+        '<div class="q">' + (pos + 1) + '. ' + md(q.q) + '</div>'+
+        '<div class="m">正确答案 <span class="okline">' + q.a.map(j=>LETTERS[j]).join("") + '</span>'+
+        '　|　你选了 <span class="noline">' + (r.picked.length ? r.picked.map(j=>LETTERS[j]).join("") : "—") + '</span>'+
+        '　·　' + esc(q.tag) + '　·　' + q.lv + '</div>'+
+        '<div class="ex">' + mdBlock(q.e) + '</div>'+
+        (kb ? '<div class="link">知识点：' + esc(q.tag) + '　·　' + kb + '</div>' : '')+
+        '</div>';
+    }).join("");
+  } else {
+    list = '<div class="rgood">已判分的题全部答对，没有错题。</div>';
+  }
+
+  sheet.innerHTML =
+    '<div class="result">'+
+      '<div class="rhero">'+
+        '<div class="ringwrap">'+
+          '<svg class="ring" viewBox="0 0 120 120" aria-hidden="true">'+
+            '<circle class="ring-bg" cx="60" cy="60" r="52"></circle>'+
+            '<circle class="ring-val ' + ringCls + '" cx="60" cy="60" r="52" style="--circ:' + CIRC.toFixed(1) + ';--off:' + off + '"></circle>'+
+          '</svg>'+
+          '<div class="ring-txt"><b>' + pct + '<small>%</small></b><span>正确率</span></div>'+
+        '</div>'+
+        '<div class="rverdict">'+
+          '<div class="eyebrow">RESULT · 本次成绩</div>'+
+          '<h2>' + verdict.main + '</h2>'+
+          '<p>' + verdict.sub + (miss > 0 ? '　还有 ' + miss + ' 题未作答，未计入正确率。' : '') + '</p>'+
+          '<div class="rchips">' + chips.join("") + '</div>'+
+        '</div>'+
+      '</div>'+
+      (wrongs.length
+        ? '<div class="rsec"><h3>错题分布</h3><span class="cnt">' + chapters.length + ' 章 · ' + wrongs.length + ' 题</span></div>' +
+          '<div class="wchapters">' + chapterRows + '</div>'
+        : '')+
+      '<div class="rsec"><h3>错题清单</h3><span class="cnt">' + wrongs.length + ' 题</span></div>'+
+      list+
+      '<div class="ractions">'+
+        '<button class="btn" data-act="back">返回试卷看解析</button>'+
+        '<button class="ghost btn" data-act="wrongmode">只做错题（' + loadWrong().length + '）</button>'+
+        '<button class="ghost btn" data-act="again">全部重做</button>'+
+      '</div>'+
+    '</div>';
+}
+
+/* ---------- 交互 ---------- */
+document.addEventListener("click", (e)=>{
+  const el = e.target.closest("[data-pos],[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+
+  /* 标记「不确定」 / 收藏（本机持久化） */
+  if (act === "mark"){
+    const pos = Number(el.dataset.pos);
+    if (!state.queue[pos]) return;
+    toggleMark(pos);
+    refreshCard(pos); refreshNav();
+    return;
+  }
+  if (act === "save"){
+    const pos = Number(el.dataset.pos);
+    if (!state.queue[pos]) return;
+    const savedNow = toggleBookmark(state.queue[pos].q.id);
+    refreshCard(pos); refreshNav();
+    flash(savedNow ? "已收藏，可在「☆ 收藏」里回看" : "已取消收藏");
+    return;
+  }
+
+  /* 选项：只记录，不判题 */
+  if (el.classList.contains("opt")){
+    if (state.graded) return;
+    pick(Number(el.dataset.pos), Number(el.dataset.j));
+    return;
+  }
+
+  if (act === "submit"){
+    if (state.graded) return;
+    const miss = state.queue.length - answeredCount();
+    if (miss > 0 && !confirm("还有 "+miss+" 题未作答，确定交卷判分吗？")) return;
+    gradeAll();
+    return;
+  }
+
+  if (act === "ungrade"){
+    if (!confirm("解除判分、回到答题状态修改答案？\n（本次判分写入错题池的记录会一并撤销，重新交卷会重新登记）")) return;
+    ungrade();
+    return;
+  }
+
+  if (act === "result"){
+    state.showResult = true; renderAll();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  if (act === "back"){
+    state.showResult = false; renderAll();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  if (act === "again"){ start(); return; }
+  if (act === "wrongmode"){ state.mode = "wrong"; syncModes(); newSeed(); start(); return; }
+
+  if (act === "jump"){
+    const pos = Number(el.dataset.pos);
+    const tp = Math.floor(pos / state.pageSize);
+    if (tp !== state.page){ state.page = tp; renderSheet(); }
+    refreshNav(); refreshPager();
+    const target = $("qc-"+pos);
+    if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+
+  if (act === "page"){
+    const p = Number(el.dataset.page);
+    if (p < 0 || p >= totalPages()) return;
+    state.page = p;
+    renderSheet(); refreshNav(); refreshPager();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+});
+
+/* 模式 / 筛选 */
+function syncModes(){
+  document.querySelectorAll(".pillbtn[data-mode]").forEach(b=>{
+    b.classList.toggle("on", b.dataset.mode === state.mode);
+  });
+}
+document.querySelectorAll(".pillbtn[data-mode]").forEach(b=>{
+  b.onclick = ()=>{ state.mode = b.dataset.mode; syncModes(); newSeed(); start(); };
+});
+$("chapterFilter").onchange = (e)=>{ state.chapter = e.target.value; newSeed(); state.page = 0; start(); };
+$("pageSize").onchange = (e)=>{ state.pageSize = Number(e.target.value); state.page = 0; renderAll(); };
+$("resetBtn").onclick = ()=>{
+  if (state.mode === "wrong"){
+    if (!confirm("清空全部错题记录？")) return;
+    saveWrong([]);
+  } else {
+    if (!confirm("清空本次答题进度？")) return;
+  }
+  start();
+};
+
+/* ---------- 组卷控件 ---------- */
+function loadCompose(){
+  try{
+    const c = JSON.parse(localStorage.getItem(LS_COMPOSE) || "null");
+    if (c && typeof c === "object"){
+      if (typeof c.size === "number") state.size = c.size;
+      if (c.weight) state.weight = c.weight;
+      if (typeof c.dedup === "boolean") state.dedup = c.dedup;
+      if (typeof c.seed === "boolean") state.seed = c.seed;
+    }
+  }catch(e){}
+}
+function saveCompose(){
+  try{
+    localStorage.setItem(LS_COMPOSE, JSON.stringify({
+      size:state.size, weight:state.weight, dedup:state.dedup, seed:state.seed
+    }));
+  }catch(e){}
+}
+function syncCompose(){
+  const s = $("composeSize"), w = $("composeWeight");
+  const d = $("composeDedup"), sd = $("composeSeed");
+  if (s) s.value = String(state.size);
+  if (w) w.value = state.weight;
+  if (d) d.checked = state.dedup;
+  if (sd) sd.checked = state.seed;
+  const sum = $("composeSummary");
+  if (sum){
+    const parts = [];
+    parts.push(state.size > 0 ? "每套 " + state.size + " 题" : "不限题量");
+    parts.push(state.weight === "flat" ? "等概率" : (state.weight === "top" ? "只取重点题" : "按重点加权"));
+    if (state.dedup && state.size > 0) parts.push("同知识点不重复");
+    if (!state.seed) parts.push("随机不固定");
+    sum.textContent = parts.join(" · ");
+  }
+}
+
+/* =========================================================
+   云同步（GitHub Gist）
+   - api.github.com 官方支持任意 origin 的 CORS，浏览器可直连，无需后端
+   - 只同步「状态」：错题池 / 组卷参数 / 答题历史。题库正文由 git 管。
+   - token 只存本机 localStorage，绝不写进页面文件、绝不上云
+   ========================================================= */
+const LS_CS   = "aag_quiz_cs_v1";      /* 云同步凭证 + 对齐点（永不上云） */
+const LS_HIST = "aag_quiz_hist_v1";    /* 答题历史（最近 N 次交卷） */
+const GIST_FILE = "aag-quiz-data.json";
+const GIST_DESC = "AiAgentGuide 测验 · 数据同步（自动生成）";
+const HIST_MAX = 120;
+
+function loadCS(){
+  try{
+    const c = JSON.parse(localStorage.getItem(LS_CS) || "null");
+    if (c && typeof c === "object") return {
+      token: c.token || "", gistId: c.gistId || "",
+      autoPush: c.autoPush !== false,
+      showHist: !!c.showHist,
+      syncedAt: c.syncedAt || 0,
+      lastLocalWrite: c.lastLocalWrite || 0,
+    };
+  }catch(e){}
+  return { token:"", gistId:"", autoPush:true, showHist:false, syncedAt:0, lastLocalWrite:0 };
+}
+/* silent=true 时只写盘，不更新 lastLocalWrite、不触发自动上传
+   —— 防止「写状态 → 判定有变更 → 上传 → 写状态」无限循环烧光限流 */
+function saveCS(cs, silent){
+  try{
+    const cur = loadCS();
+    const next = Object.assign({}, cur, cs || {});
+    if (!silent) next.lastLocalWrite = Date.now();
+    localStorage.setItem(LS_CS, JSON.stringify(next));
+    return next;
+  }catch(e){ return loadCS(); }
+}
+
+function loadHist(){
+  try{
+    const a = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
+    return Array.isArray(a) ? a : [];
+  }catch(e){ return []; }
+}
+function pushHist(rec){
+  const a = loadHist();
+  a.push(rec);
+  while (a.length > HIST_MAX) a.shift();
+  try{ localStorage.setItem(LS_HIST, JSON.stringify(a)); }catch(e){}
+  saveCS({}, false);   /* 用户真实操作 → 计入本地修改时间 */
+  if (window.CloudSync && CloudSync.scheduleAutoPush) CloudSync.scheduleAutoPush();
+  return a;
+}
+
+/* 打包上云的数据：只含状态，绝不含 token / gistId */
+function collectPayload(){
+  return {
+    app: "aag-quiz",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    wrong: loadWrong(),
+    compose: (function(){ loadCompose(); return {
+      size: state.size, weight: state.weight, dedup: state.dedup, seed: state.seed }; })(),
+    hist: loadHist(),
+  };
+}
+
+/* 用云端数据覆盖本机（调用方负责先确认） */
+function applyRemote(data){
+  if (!data || typeof data !== "object" || !Array.isArray(data.wrong))
+    throw new Error("云端数据格式不正确（缺少 wrong 数组）");
+  csApplying = true;
+  try{
+    saveWrong(data.wrong.filter(x => typeof x === "string"));
+    if (data.compose && typeof data.compose === "object"){
+      if (typeof data.compose.size === "number") state.size = data.compose.size;
+      if (data.compose.weight) state.weight = data.compose.weight;
+      if (typeof data.compose.dedup === "boolean") state.dedup = data.compose.dedup;
+      if (typeof data.compose.seed === "boolean") state.seed = data.compose.seed;
+      saveCompose();
+    }
+    if (Array.isArray(data.hist)){
+      const h = data.hist.slice(-HIST_MAX);
+      try{ localStorage.setItem(LS_HIST, JSON.stringify(h)); }catch(e){}
+    }
+  } finally { csApplying = false; }
+  syncCompose();
+  renderHist();
+  if (window.CloudSync) CloudSync.refreshUI();
+}
+
+const CloudSync = (function(){
+  let busy = false, pushTimer = null, lastErr = "";
+
+  function cfg(){ return loadCS(); }
+  function ui(){
+    const c = cfg();
+    return { configured: !!c.token, busy, err: lastErr,
+             gistId: c.gistId, autoPush: c.autoPush, showHist: c.showHist, syncedAt: c.syncedAt };
+  }
+
+  function api(path, opts){
+    const c = cfg();
+    if (!c.token) return Promise.reject(new Error("尚未连接（未填 token）"));
+    return fetch("https://api.github.com" + path, Object.assign({}, opts, {
+      headers: Object.assign({
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + c.token,
+        "Content-Type": "application/json",
+      }, (opts && opts.headers) || {}),
+    })).then(function(res){
+      if (!res.ok){
+        if (res.status === 401) throw new Error("token 无效（401）");
+        if (res.status === 403) throw new Error("无权限或超出 GitHub 限流（403）");
+        if (res.status === 404) throw new Error("Gist 不存在（404）");
+        throw new Error("GitHub API " + res.status);
+      }
+      return res.json();
+    });
+  }
+
+  /* 新设备只有 token、没有 gistId 时，靠描述匹配找回同一份云端数据，
+     避免误建第二个 Gist 导致「A 设备传的 B 设备看不到」 */
+  function findExistingGist(){
+    const found = [];
+    function page(n){
+      if (n > 3) return Promise.resolve();
+      return api("/gists?per_page=100&page=" + n).then(function(list){
+        if (!Array.isArray(list) || !list.length) return;
+        list.forEach(function(g){ if (g && g.description === GIST_DESC) found.push(g); });
+        if (list.length < 100) return;
+        return page(n + 1);
+      });
+    }
+    return page(1).then(function(){
+      if (!found.length) return { id: null, total: 0 };
+      found.sort(function(a,b){ return Date.parse(b.updated_at||0) - Date.parse(a.updated_at||0); });
+      return { id: found[0].id, total: found.length };
+    });
+  }
+
+  function fetchRemote(){
+    const c = cfg();
+    if (!c.gistId) return Promise.resolve(null);
+    return api("/gists/" + c.gistId).then(function(g){
+      const f = g.files && g.files[GIST_FILE];
+      if (!f) return null;
+      if (f.truncated && f.raw_url){
+        return fetch(f.raw_url).then(function(r){ return r.json(); });
+      }
+      return JSON.parse(f.content);
+    });
+  }
+
+  function resolveRemote(){
+    const c = cfg();
+    if (c.gistId) return fetchRemote();
+    return findExistingGist().then(function(ex){
+      if (ex.id){ saveCS({ gistId: ex.id }, true); return fetchRemote(); }
+      return null;
+    });
+  }
+
+  function ensureGist(){
+    const c = cfg();
+    if (c.gistId) return Promise.resolve(c.gistId);
+    return findExistingGist().then(function(ex){
+      if (ex.id){ saveCS({ gistId: ex.id }, true); return ex.id; }
+      return api("/gists", { method:"POST", body: JSON.stringify({
+        description: GIST_DESC,
+        public: false,
+        files: (function(){ const o = {}; o[GIST_FILE] = { content: JSON.stringify(collectPayload()) }; return o; })(),
+      })}).then(function(g){ saveCS({ gistId: g.id }, true); return g.id; });
+    });
+  }
+
+  function push(){
+    return ensureGist().then(function(id){
+      const body = { files: (function(){ const o = {}; o[GIST_FILE] = { content: JSON.stringify(collectPayload()) }; return o; })() };
+      return api("/gists/" + id, { method:"PATCH", body: JSON.stringify(body) })
+        .then(function(){ saveCS({ syncedAt: Date.now() }, true); });
+    });
+  }
+
+  function verifyToken(token){
+    return fetch("https://api.github.com/gists?per_page=1", {
+      headers: { "Accept":"application/vnd.github+json", "Authorization":"Bearer " + token },
+    }).then(function(res){
+      if (res.status === 401) throw new Error("token 无效，请检查是否复制完整");
+      if (res.status === 403) throw new Error("token 权限不足或被限流（403）");
+      if (!res.ok) throw new Error("GitHub API " + res.status);
+      return true;
+    });
+  }
+
+  function upload(){
+    if (busy) return Promise.resolve();
+    busy = true; refreshUI();
+    return resolveRemote().then(function(remote){
+      if (remote){
+        const rt = Date.parse(remote.exportedAt) || 0;
+        const sa = cfg().syncedAt || 0;
+        if (rt > sa && !confirm(
+          "云端数据更新于 " + new Date(rt).toLocaleString() + "（可能来自其他设备）。\n" +
+          "现在上传会覆盖云端的这些改动，继续吗？"
+        )) { return; }
+      }
+      return push().then(function(){ lastErr=""; toast("已上传到云端"); });
+    }).catch(function(e){ lastErr = e.message; toast("上传失败：" + e.message); })
+      .then(function(){ busy = false; refreshUI(); });
+  }
+
+  function download(){
+    if (busy) return Promise.resolve();
+    busy = true; refreshUI();
+    return resolveRemote().then(function(data){
+      if (!data){ toast("云端还没有数据，请先在另一台设备上「上传到云端」"); return; }
+      const rt = Date.parse(data.exportedAt) || 0;
+      const lt = cfg().lastLocalWrite || 0;
+      if (!confirm(
+        "云端时间：" + new Date(rt).toLocaleString() +
+        "\n本机最后修改：" + (lt ? new Date(lt).toLocaleString() : "无记录") +
+        "\n\n确定用云端数据覆盖本机吗？"
+      )) return;
+      applyRemote(data);
+      saveCS({ syncedAt: Date.now() }, true);
+      lastErr = "";
+      toast("已从云端恢复");
+    }).catch(function(e){ lastErr = e.message; toast("下载失败：" + e.message); })
+      .then(function(){ busy = false; refreshUI(); });
+  }
+
+  function scheduleAutoPush(){
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(autoPushNow, 8000);
+  }
+  function autoPushNow(){
+    const c = cfg();
+    if (!c.token || !c.autoPush || busy) return;
+    if ((c.lastLocalWrite || 0) <= (c.syncedAt || 0)) return;
+    resolveRemote().then(function(remote){
+      if (remote){
+        const rt = Date.parse(remote.exportedAt) || 0;
+        if (rt > (c.syncedAt || 0)){ toast("云端有较新数据，已暂停自动上传，请手动「从云端下载」"); return; }
+      }
+      return push();
+    }).catch(function(){ /* 自动上传失败静默，避免打扰 */ });
+  }
+
+  function setToken(token){
+    return verifyToken(token).then(function(){
+      saveCS({ token: token }, true);
+      lastErr = "";
+    });
+  }
+  function setAuto(v){ saveCS({ autoPush: !!v }, true); }
+  function setShowHist(v){ saveCS({ showHist: !!v }, true); renderHist(); }
+  function disconnect(){
+    if (!confirm("断开后本机不再同步（云端 Gist 会保留，作为备份）。继续？")) return;
+    saveCS({ token:"", gistId:"", syncedAt:0 }, true);
+    lastErr = "";
+    refreshUI();
+    toast("已断开云同步");
+  }
+
+  /* ---------- 面板 UI ---------- */
+  function fmt(ts){
+    if (!ts) return "从未";
+    const d = new Date(ts);
+    const p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return (d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function refreshUI(){
+    const c = cfg(), u = ui();
+    const btn = $("syncBtn"), panel = $("syncPanel");
+    const st = $("csStatus"), tok = $("csToken");
+    const au = $("csAuto"), hl = $("csHist");
+    if (btn) btn.classList.toggle("on", u.configured);
+    if (tok && document.activeElement !== tok) tok.value = c.token;
+    if (au) au.checked = c.autoPush;
+    if (hl) hl.checked = c.showHist;
+    if (st){
+      st.className = "status" + (lastErr ? " err" : (u.configured ? " ok" : ""));
+      if (lastErr) st.innerHTML = "⚠️ " + lastErr;
+      else if (!u.configured) st.textContent = "未连接 —— 填入 token 后点「连接」";
+      else st.innerHTML = "已连接 · 上次同步 <b>" + fmt(c.syncedAt) +
+        "</b> · 本机修改 <b>" + fmt(c.lastLocalWrite) + "</b>" +
+        (c.gistId ? " · Gist <b>" + c.gistId.slice(0, 8) + "…</b>" : "");
+    }
+    if (panel && u.showHist === undefined) { /* noop */ }
+    renderHist();
+  }
+
+  return {
+    ui: ui, refreshUI: refreshUI, scheduleAutoPush: scheduleAutoPush,
+    upload: upload, download: download, setToken: setToken,
+    setAuto: setAuto, setShowHist: setShowHist, disconnect: disconnect,
+  };
+})();
+
+/* ---------- 答题历史趋势 ---------- */
+function renderHist(){
+  const wrap = $("histWrap"), bar = $("histBar"), lg = $("histLegend"), n = $("histN");
+  if (!wrap) return;
+  const c = loadCS();
+  wrap.classList.toggle("hide", !c.showHist);
+  if (!c.showHist) return;
+  const h = loadHist();
+  if (n) n.textContent = String(h.length);
+  if (!h.length){
+    if (bar) bar.innerHTML = '<div class="histempty">还没有交卷记录，做完一套并交卷后就会出现。</div>';
+    if (lg) lg.innerHTML = "";
+    return;
+  }
+  const max = Math.max.apply(null, h.map(function(x){ return x.pct || 0; }).concat([100]));
+  if (bar) bar.innerHTML = h.map(function(x){
+    const pct = Math.round(x.pct || 0);
+    const hp = Math.max(4, Math.round((pct / (max || 100)) * 100));
+    const color = pct >= 85 ? "var(--green)" : (pct >= 60 ? "var(--brand)" : "var(--red)");
+    return '<i style="height:' + hp + '%;background:' + color + '" title="' +
+      new Date(x.t).toLocaleString() + ' · ' + pct + '%（' + x.right + '/' + (x.graded||x.total) + '）"></i>';
+  }).join("");
+  if (lg){
+    const first = h[0], last = h[h.length - 1];
+    lg.innerHTML = "<span>最早 " + new Date(first.t).toLocaleDateString() + " · " + Math.round(first.pct||0) + "%</span>" +
+                   "<span>最近 " + new Date(last.t).toLocaleDateString() + " · " + Math.round(last.pct||0) + "%</span>";
+  }
+}
+
+function toast(msg){
+  const st = $("csStatus");
+  if (st){
+    st.className = "status ok";
+    st.textContent = msg;
+  }
+  console.info("[测验]", msg);
+}
+
+/* ---------- 同步面板事件绑定 ---------- */
+(function bindSyncUI(){
+  const btn = $("syncBtn"), panel = $("syncPanel");
+  if (btn && panel) btn.onclick = function(){ panel.classList.toggle("hide"); CloudSync.refreshUI(); };
+  const c1 = $("csConnect"), c2 = $("csDisconnect");
+  if (c1) c1.onclick = function(){
+    const tok = $("csToken");
+    const v = tok ? String(tok.value || "").trim() : "";
+    if (!v){ toast("请先填入 token"); return; }
+    if (!/^(gh[pousr]_|github_pat_)/.test(v) && v.length < 20){
+      if (!confirm("这看起来不像 GitHub token（通常以 ghp_ / github_pat_ 开头）。仍要继续吗？")) return;
+    }
+    toast("正在验证 token…");
+    CloudSync.setToken(v)
+      .then(function(){ toast("已连接"); return CloudSync.upload(); })
+      .catch(function(e){ toast("连接失败：" + e.message); });
+  };
+  if (c2) c2.onclick = function(){ CloudSync.disconnect(); };
+  const u = $("csUpload"), d = $("csDownload");
+  if (u) u.onclick = function(){ CloudSync.upload(); };
+  if (d) d.onclick = function(){ CloudSync.download(); };
+  const au = $("csAuto");
+  if (au) au.onchange = function(){ CloudSync.setAuto(au.checked); };
+  const hl = $("csHist");
+  if (hl) hl.onchange = function(){ CloudSync.setShowHist(hl.checked); };
+  renderHist();
+})();
+/* 用户真实操作（改组卷参数等）→ 记本地修改时间并排自动上传 */
+function markLocalChange(){
+  if (csApplying) return;
+  try{ saveCS({}, false); }catch(e){}
+  if (window.CloudSync && CloudSync.scheduleAutoPush) CloudSync.scheduleAutoPush();
+}
+
+/* 换一套：只在「种子随机」下换种子；关闭种子时本身就是每次不同 */
+function newSeed(){ state.seedVal = Math.floor(Math.random() * 1e9); }
+
+loadCompose();
+syncCompose();
+
+if ($("composeSize")) $("composeSize").onchange = (e)=>{
+  state.size = Number(e.target.value); saveCompose(); markLocalChange(); newSeed(); state.page = 0; start();
+};
+if ($("composeWeight")) $("composeWeight").onchange = (e)=>{
+  state.weight = e.target.value; saveCompose(); markLocalChange(); newSeed(); state.page = 0; start();
+};
+if ($("composeDedup")) $("composeDedup").onchange = (e)=>{
+  state.dedup = e.target.checked; saveCompose(); markLocalChange(); newSeed(); state.page = 0; start();
+};
+if ($("composeSeed")) $("composeSeed").onchange = (e)=>{
+  state.seed = e.target.checked; saveCompose(); markLocalChange(); newSeed(); state.page = 0; start();
+};
+if ($("reshuffle")) $("reshuffle").onclick = ()=>{
+  newSeed(); state.page = 0; start();
+  window.scrollTo({top:0, behavior:"smooth"});
+};
+
+/* =========================================================
+   书 ↔ 测验互通：深链、章节下拉增强、来源条
+   参数：?ch=ch14 / ch=star / mode=star|wrong / n=5 / ps=20 / from=kb27
+   ========================================================= */
+const CH_PART_TITLES = {
+  1: "第一卷 · 模型与 Agent 基础",
+  2: "第二卷 · Agent 的骨架与工程基石",
+  3: "第三卷 · 工程化实践",
+  4: "第四卷 · 生产、评测与前沿",
+};
+const CH_LABELS = {};
+
+function chapterCount(ch){
+  let n = 0;
+  for (let i=0;i<BANK.length;i++){ const q = BANK[i]; if (q.c === ch && q.s !== 1) n++; }
+  return n;
+}
+
+/* 把静态章节下拉重建成四卷分组，标出题数，0 题项禁用 */
+function enhanceChapterSelect(){
+  const sel = $("chapterFilter");
+  if (!sel || !sel.querySelectorAll) return;
+  const orig = Array.prototype.slice.call(sel.querySelectorAll("option") || []);
+  if (!orig.length) return;
+  const order = [];
+  orig.forEach(o => {
+    const v = o.value;
+    if (v === "all" || v === "star") return;
+    CH_LABELS[v] = String(o.textContent || "").replace(/^仅\s*/, "").trim();
+    order.push(v);
+  });
+  while (sel.firstChild) sel.removeChild(sel.firstChild);
+  const mkOpt = (value, text, disabled) => {
+    const o = document.createElement("option");
+    o.value = value; o.textContent = text; if (disabled) o.disabled = true;
+    return o;
+  };
+  const total = BANK.filter(q => q.s !== 1).length;
+  sel.appendChild(mkOpt("all", "全部章节（" + total + " 题）", false));
+  const groups = {};
+  const gOrder = [];
+  order.forEach(ch => {
+    const list = ((kbMap().byCh || {})[ch]) || [];
+    const part = (list.length && list[0].part) ? list[0].part : 0;
+    if (!groups[part]){ groups[part] = []; gOrder.push(part); }
+    groups[part].push(ch);
+  });
+  gOrder.forEach(part => {
+    const g = document.createElement("optgroup");
+    g.label = CH_PART_TITLES[part] || "章节";
+    groups[part].forEach(ch => {
+      const n = chapterCount(ch);
+      const base = CH_LABELS[ch] || ch;
+      g.appendChild(mkOpt(ch, base + "（" + (n ? n + " 题" : "暂无题") + "）", n === 0));
+    });
+    sel.appendChild(g);
+  });
+  const starN = BANK.filter(q => q.s === 1).length;
+  sel.appendChild(mkOpt("star", "🔆 强化派生（" + starN + " 题）", false));
+  try { sel.value = state.chapter || "all"; } catch(e){}
+}
+
+function readQuery(){
+  const out = {};
+  try{
+    const qs = (window.location && window.location.search) || "";
+    qs.replace(/^\?/, "").split("&").forEach(kv => {
+      if (!kv) return;
+      const i = kv.indexOf("=");
+      out[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] =
+        i < 0 ? "" : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+    });
+  }catch(e){}
+  return out;
+}
+
+function ensureSizeOption(n){
+  const sel = $("composeSize");
+  if (!sel || !sel.querySelectorAll) return;
+  const opts = Array.prototype.slice.call(sel.querySelectorAll("option") || []);
+  if (opts.some(o => String(o.value) === String(n))) return;
+  const o = document.createElement("option");
+  o.value = String(n); o.textContent = "每套 " + n + " 题";
+  sel.appendChild(o);
+}
+
+function applyDeepLink(){
+  const p = readQuery();
+  const bt = $("bankTotal");
+  if (bt) bt.textContent = String(BANK.length);
+
+  if (p.mode === "star" || p.mode === "wrong" || p.mode === "saved" || p.mode === "all") state.mode = p.mode;
+  if (p.ch === "star") state.chapter = "star";
+  else if (p.ch === "all") state.chapter = "all";
+  else if (p.ch && /^ch\d{2}$/.test(p.ch)) state.chapter = p.ch;   /* 允许空章（显示空状态） */
+  if (p.n !== undefined && p.n !== "" && !isNaN(Number(p.n))){
+    const n = Math.max(0, Math.min(200, Math.floor(Number(p.n))));
+    if (n > 0){ state.size = n; ensureSizeOption(n); }
+  }
+  if (p.ps !== undefined && /^(5|10|20|9999)$/.test(String(p.ps))) state.pageSize = Number(p.ps);
+  if (p.from && /^kb\d{2}$/.test(p.from)) state.fromKb = p.from.slice(2);
+
+  try{
+    const sel = $("chapterFilter"); if (sel) sel.value = state.chapter;
+    const ps = $("pageSize"); if (ps) ps.value = String(state.pageSize);
+    syncModes(); syncCompose();
+  }catch(e){}
+}
+
+/* 当前筛选写回 URL（刷新 / 复制链接可复现） */
+function syncURL(){
+  try{
+    if (!window.history || typeof window.history.replaceState !== "function" || !window.location) return;
+    const q = [];
+    if (state.mode && state.mode !== "all") q.push("mode=" + encodeURIComponent(state.mode));
+    if (state.chapter && state.chapter !== "all") q.push("ch=" + encodeURIComponent(state.chapter));
+    if (state.size > 0) q.push("n=" + encodeURIComponent(state.size));
+    if (state.pageSize !== 10) q.push("ps=" + encodeURIComponent(state.pageSize));
+    if (state.fromKb) q.push("from=kb" + encodeURIComponent(state.fromKb));
+    const url = window.location.pathname + (q.length ? "?" + q.join("&") : "") + (window.location.hash || "");
+    window.history.replaceState(null, "", url);
+  }catch(e){}
+}
+
+/* 页顶来源条：当前范围 + 书里对应的知识卡 + 返回来源卡 */
+function renderSrcBar(){
+  const el = $("srcBar");
+  if (!el) return;
+  const parts = [];
+  let show = false;
+  if (state.fromKb){
+    show = true;
+    const k = (kbMap().byKb || {})[state.fromKb];
+    parts.push('<a class="sb-strong" href="' + bookHref('book/kb/' + state.fromKb + '/index.html') + '">← 返回知识卡 ' +
+      state.fromKb + (k && k.title ? ' · ' + md(k.title) : '') + '</a>');
+  }
+  let range = "";
+  if (state.chapter === "star") range = "🔆 强化派生";
+  else if (state.chapter && state.chapter !== "all") range = CH_LABELS[state.chapter] || state.chapter;
+  else if (state.mode === "wrong") range = "❌ 错题重做";
+  else if (state.mode === "saved") range = "☆ 收藏夹";
+  else if (state.mode === "star") range = "🔆 强化专项";
+  if (range){
+    show = true;
+    parts.push('<span>当前范围：<span class="sb-strong">' + range + '</span>（' + state.queue.length + ' 题）</span>');
+  }
+  if (state.chapter && state.chapter !== "all" && state.chapter !== "star"){
+    const list = ((kbMap().byCh || {})[state.chapter]) || [];
+    const sameAsFrom = state.fromKb && list.length === 1 && String(list[0].num) === String(state.fromKb);
+    if (sameAsFrom){
+      /* 返回链接已经是这张卡，不再重复 */
+    } else if (list.length === 1){
+      parts.push('<span>书里对应：<a href="' + bookHref('book/kb/' + list[0].num + '/index.html') + '">知识卡 ' + list[0].num + ' · ' + esc(list[0].title) + ' →</a></span>');
+    } else if (list.length > 1){
+      parts.push('<span>书里对应：' +
+        list.map(k => '<a href="' + bookHref('book/kb/' + k.num + '/index.html') + '">' + k.num + '</a>').join('、') +
+        '（本章 ' + list.length + ' 条知识卡）</span>');
+    }
+  }
+  if (!show){ el.classList.add("hide"); el.innerHTML = ""; return; }
+  el.classList.remove("hide");
+  el.innerHTML = parts.join('') + '<button type="button" id="srcClear">清除筛选</button>';
+  const clear = $("srcClear");
+  if (clear) clear.onclick = ()=>{
+    state.chapter = "all"; state.mode = "all"; state.fromKb = null;
+    try { const sel = $("chapterFilter"); if (sel) sel.value = "all"; }catch(e){}
+    syncModes(); newSeed(); state.page = 0; start();
+  };
+}
+
+/* 书内路由（/astro/quiz/）：修正返回链接并露出「独立页打开」入口；独立单文件下这些链接本来就是对的 */
+function applyInlineNav(){
+  if (!QUIZ_SRC) return;
+  const base = QUIZ_SRC.astroBase ? String(QUIZ_SRC.astroBase).replace(/\/$/, "") : "";
+  if (!base) return;
+  const home = $("tnHome"), qa = $("tnQa");
+  if (home){
+    home.setAttribute("href", base + "/");
+    home.textContent = "← 网页书首页";
+  }
+  if (qa) qa.setAttribute("href", base + "/book/qa/");
+  const sa = $("tnStandalone");
+  if (sa){
+    const root = QUIZ_SRC.root || base.replace(/\/astro$/, "");
+    sa.setAttribute("href", root + "/3-%E6%B5%8B%E9%AA%8C/index.html");
+    sa.classList.remove("hide");
+  }
+}
+
+/* 独立页的亮/暗切换（与网页书共用 aag-book-theme key）；书内路由隐藏了按钮，由书头接管 */
+function bindTheme(){
+  const btn = $("qzTheme");
+  if (!btn) return;
+  const doc = (typeof document !== "undefined" && document.documentElement) ? document.documentElement : null;
+  if (!doc) return;
+  const sync = ()=>{ btn.textContent = doc.dataset.theme === "dark" ? "☀" : "◐"; };
+  btn.onclick = ()=>{
+    const next = doc.dataset.theme === "dark" ? "light" : "dark";
+    doc.dataset.theme = next;
+    try{ localStorage.setItem("aag-book-theme", next); }catch(e){}
+    sync();
+  };
+  sync();
+}
+
+/* ---------- 启动 ---------- */
+(async function boot(){
+  try{
+    BANK = await loadBank();
+  }catch(e){
+    sheet.innerHTML = '<div class="result"><div style="color:#c0392b;font-size:14px">' +
+      '<b>题库加载失败</b><br>原因：' + (e && e.message ? e.message : e) +
+      '<br><br>如果你是在本地直接双击打开的，说明这份 index.html 没有被构建过（内联题库为空）。' +
+      '<br>请在项目里执行 <code>node tools/build.js</code> 重新生成。</div></div>';
+    return;
+  }
+
+  /* 旧错题池迁移：下标 → id（用构建时写入的旧顺序快照换算） */
+  const migrated = migrateWrongPool(BANK_OLD_ORDER_IDS);
+  if (migrated) console.info('[测验] 错题池已迁移 ' + migrated + ' 条（下标 → id）');
+
+  /* 云同步面板初始化（不自动上传，等用户操作或已有配置时由防抖触发） */
+  try{ CloudSync.refreshUI(); }catch(e){}
+
+  /* 嵌入书内路由时的链接修正 / 独立页的主题切换 */
+  applyInlineNav();
+  bindTheme();
+
+  /* 章节下拉：标题数、按四卷分组、0 题禁用 */
+  enhanceChapterSelect();
+  /* 深链参数：?ch= / mode= / n= / ps= / from=kbNN */
+  applyDeepLink();
+
+  /* 持久化的组卷参数若与题库不兼容（如 top 模式下无题），回退到安全值 */
+  newSeed();
+  start();
+})();
+
+document.addEventListener("keydown", (e)=>{
+  if (state.showResult) return;
+  if (e.key === "ArrowLeft" && state.page > 0){
+    state.page--; renderSheet(); refreshNav(); refreshPager();
+    window.scrollTo({top:0, behavior:"smooth"});
+  } else if (e.key === "ArrowRight" && state.page < totalPages()-1){
+    state.page++; renderSheet(); refreshNav(); refreshPager();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+});
+
+/* 答题卡：贴着正文右侧的悬浮面板，可折叠（首屏窄视口默认收起） */
+const LS_NAV = "aag_quiz_nav_collapsed_v1";
+let navCollapsed = (function(){
+  let v = null;
+  try { v = localStorage.getItem(LS_NAV); } catch(e){}
+  if (v === null || v === undefined) return (window.innerWidth || 9999) < 860;
+  return v === "1";
+})();
+function applyNavCollapsed(){
+  const w = $("navwrap");
+  if (w) w.classList.toggle("collapsed", navCollapsed);
+}
+const navHead = $("navHead");
+if (navHead){
+  navHead.onclick = ()=>{
+    navCollapsed = !navCollapsed;
+    applyNavCollapsed();
+    try { localStorage.setItem(LS_NAV, navCollapsed ? "1" : "0"); } catch(e){}
+  };
+}
+applyNavCollapsed();
+
+/* =========================================================
+   测试钩子（供 tools/test-*.js 在 Node 沙箱内驱动真实交互）
+   —— 只在没有 window.__AAG_NO_HOOK__ 时挂载，对正常使用零影响
+   ========================================================= */
+try {
+  if (!window.__AAG_NO_HOOK__) {
+    globalThis.__t = {
+      // 题库 / 状态
+      bank: () => BANK,
+      state: () => state,
+      queue: () => state.queue,
+      bankInlineCount: () => (Array.isArray(BANK_INLINE) ? BANK_INLINE.length : 0),
+      oldOrder: () => BANK_OLD_ORDER_IDS,
+      // 组卷
+      start: (keepPage) => start(keepPage),
+      setMode: (m) => { state.mode = m; state.page = 0; start(false); },
+      setParam: (k, v) => { state[k] = v; },
+      rightCount: () => rightCount(),
+      gradedCount: () => gradedCount(),
+      answeredCount: () => answeredCount(),
+      newSeed: () => newSeed(),
+      loadCompose: () => loadCompose(),
+      // 答题与判分（直接驱动内部状态，绕过 DOM 事件）
+      // 注意：真源码把答案存在 state.picks[pos]，不是 state.queue[pos].pick。
+      // 这里必须写同一个位置，否则 gradeAll 读不到。
+      pick: (pos, letter) => pick(pos, letter),
+      gradeAll: () => gradeAll(),
+      ungrade: () => ungrade(),
+      // 错题池
+      loadWrong: () => loadWrong(),
+      saveWrong: (ids) => saveWrong(ids),
+      migrateWrongPool: (old) => migrateWrongPool(old),
+      // 渲染探针
+      html: () => ({ sheet: sheet ? sheet.innerHTML : "", statbar: $("statbar") ? $("statbar").innerHTML : "" }),
+      composeHint: () => composeHint(),
+      // 云同步（测试用）
+      cs: () => CloudSync,
+      collectPayload: () => collectPayload(),
+      applyRemote: (d) => applyRemote(d),
+      loadCS: () => loadCS(),
+      saveCS: (o, silent) => saveCS(o, silent),
+      loadHist: () => loadHist(),
+      pushHist: (r) => pushHist(r),
+      csKeys: () => ({ LS_CS, LS_HIST, GIST_FILE, GIST_DESC }),
+    };
+  }
+} catch (e) { /* 钩子失败不应影响页面 */ }
+
+</script></main><div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="搜索全书"><div class="search-box"><div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input id="search-input" type="search" placeholder="搜索知识点、题号或关键词…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-hint">输入关键词，搜索 41 个知识点与 90 道开放题</div></div></div></div><script type="application/json" id="book-search-data">{"base":"/AiAgentGuide/astro/book","kb":[{"num":"01","title":"Agent 全景与能力框架","summary":"Agent 与 ChatBot 的差异不在模型，在架构——外挂了工具层 + 记忆层 + 循环控制层。","tags":["Agent基础","面试必问"]},{"num":"02","title":"Token 与上下文经济学","summary":"Token 是计费与容量的最小单位，成本与窗口的几乎所有工程决策都从它推导出来。","tags":["LLM基础","成本优化","面试高频"]},{"num":"03","title":"Transformer 架构与位置编码","summary":"Transformer 抛弃 RNN/CNN 只用 Attention，一次解决\"长距离依赖丢失\"与\"无法并行\"两个致命缺陷。","tags":["底层原理","八股硬骨头"]},{"num":"04","title":"模型训练三阶段","summary":"预训练学知识（占 99%+ 算力）→ SFT 学格式 → RLHF/DPO 学偏好，三段不可互相替代。","tags":["训练流程","SFT","RLHF","DPO"]},{"num":"05","title":"Prompt 工程","summary":"Prompt 三层：System 定\"怎么做\"、User 定\"做什么\"、Context 给背景；System 是安全与一致性的锚。","tags":["Prompt","工程实践"]},{"num":"06","title":"Embedding 与向量检索","summary":"Embedding 把文本映射成高维稠密向量（768~3072 维），是 Agent 外部记忆与知识检索的地基。","tags":["Embedding","RAG","相似度"]},{"num":"07","title":"Function Calling","summary":"LLM 只负责\"决定\"，不负责\"执行\"——它输出结构化调用，真正的执行由你的代码完成，结果再注入回模型。","tags":["工具调用","Agent基石"]},{"num":"08","title":"LLM 选型与 API 范式","summary":"开源 vs 闭源不是能力差距，是成本 / 隐私 / 可控性的权衡；没有最好的模型，只有最适合场景的模型。","tags":["模型选型","API设计"]},{"num":"09","title":"思维框架：从 CoT 到 Reflection","summary":"CoT → ReAct → Plan&Execute → Reflection 是递进叠加，不是互斥选项；框架越匹配越好，不是越复杂越好。","tags":["思维框架","CoT","ReAct","顶层设计"]},{"num":"10","title":"Agent 定义、四模块与三形态光谱","summary":"ChatBot 回答问题，Agent 解决问题——差别在闭环完不完整、自主性在谁手里。","tags":["Agent定义","四模块","闭环","Copilot"]},{"num":"11","title":"运行时链路与意图调度","summary":"一条请求走完 8 步链路，且 Step 5 → Step 2 有回边——所以 Agent 不是直线，是可循环迭代的。","tags":["8步链路","意图识别","任务分类","调度器"]},{"num":"12","title":"操作可逆性与授权范围","summary":"授权的判据不是\"危险等级\"，而是可不可逆——可逆性比安全性更实用。","tags":["权限","安全","工程实践","面试加分"]},{"num":"13","title":"Agent Loop 与多轮对话","summary":"Agent 的核心就是一个 while True 循环：感知 → 决策 → 行动 → 观察 → 循环（ReAct 的简化版）。","tags":["AgentLoop","ReAct","工程实现"]},{"num":"14","title":"工具 Schema 设计与异常处理","summary":"Schema 里最重要的是 description——AI 靠它判断\"要不要调这个工具\"，name 只是标识。","tags":["Schema设计","异常处理","重试","工程健壮性"]},{"num":"15","title":"多工具协作与调用链成本","summary":"调用顺序由 LLM 自行推理、不需要硬编码，代价是出错率 / 延迟 / 成本三升，外加 token 递增。","tags":["多工具","成本","可观测性","token递增"]},{"num":"16","title":"Agent 的边界与混合架构","summary":"理解 Agent 的边界，比理解它的能力更重要——确定性任务不需要决策，而决策才是 Agent 的核心价值。","tags":["架构选型","成本陷阱","面试必问"]},{"num":"17","title":"Prompt 模板化与 PromptOps","summary":"Prompt 从\"一段文字\"变成\"工程产物\"：结构可拆、模板可渲染、版本可管、缓存可算。","tags":["Prompt","工程化","缓存","面试必问"]},{"num":"18","title":"上下文工程与消息裁剪","summary":"提示词工程管单轮\"怎么说\"，上下文工程管每次\"带什么\"；跑到 30 轮以后，后者比前者更重要。","tags":["上下文工程","成本","面试必问"]},{"num":"19","title":"ReAct 循环与推理范式家族","summary":"ReAct 的全部内核就 5 步、50 行代码能跑通；但它有四个结构性局限，后续范式正是逐条打这四个局限。","tags":["ReAct","推理范式","生产化","面试必问"]},{"num":"20","title":"Agent 记忆系统","summary":"记忆的物理载体是向量数据库，但工程难点不在\"存\"，在\"召回什么\"。","tags":["记忆系统","向量数据库","召回治理","面试必问"]},{"num":"21","title":"任务分类与多 Agent 选型","summary":"决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。","tags":["决策中枢","多Agent","任务分类","面试必问"]},{"num":"22","title":"Agent 运行时与安全沙箱","summary":"三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定\"在哪里做 / 怎么做 / 做什么\"。","tags":["运行时","沙箱","安全","面试必问"]},{"num":"23","title":"Harness 工程：模型之外的整套基础设施","summary":"三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。","tags":["Harness","工程化","Hooks","面试必问"]},{"num":"24","title":"RAG：检索增强生成","summary":"RAG 把\"知识\"从参数里搬到上下文里——知识更新不用重训、答案可溯源、幻觉可抑制。","tags":["RAG","检索","GraphRAG","HNSW"]},{"num":"25","title":"LLM-Wiki：知识编译与持久化","summary":"LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。","tags":["LLM-Wiki","知识管理","AGENTS.md","知识图谱"]},{"num":"26","title":"Function Calling 与工具设计","summary":"Function Calling 把「LLM 决定调什么」和「框架负责执行」分开；工程重点是让意图路由到对的工具，并用 JSON Schema + 校验 + 重试把输出约束住。","tags":["FunctionCalling","工具设计","意图分类","StructuredOutput"]},{"num":"27","title":"MCP：工具的标准化接口","summary":"MCP 是 Agent 与工具/数据之间的标准协议（JSON-RPC 2.0，独立 Server 进程），把「工具与框架」从耦合变成解耦——写一次，到处用。","tags":["MCP","JSON-RPC","StreamableHTTP","Gateway"]},{"num":"28","title":"Skills：工具的组合与复用","summary":"Skill 是把工具调用、流程步骤和领域知识打包成一个可复用能力包——Agent 按需加载，用完即卸。","tags":["Skills","原子操作","工作流编排","能力复用"]},{"num":"29","title":"CLI 能力：Agent 操作本地工具","summary":"CLI 能力 = Agent 用自然语言生成 Shell 命令并安全执行（意图理解层 → 命令生成层 → 安全执行层），核心是三件事：NL2Shell 生成、错误自愈、安全沙箱。","tags":["CLI","NL2Shell","错误自愈","SSH"]},{"num":"30","title":"多 Agent 系统架构","summary":"多 Agent 架构的选型本质是在任务确定性与所需灵活性之间权衡——中心化越高越可预测但越死板，去中心化越灵活但越难调试。","tags":["多Agent","Orchestrator","A2A","Handoffs"]},{"num":"31","title":"LangGraph 与状态机","summary":"LangGraph = State（全局状态）+ Node（执行函数）+ Edge（边）+ Conditional Edge（动态路由）+ Checkpoint（自动快照）——用图结构表达 ReAct 循环，换来可控、可观测、可恢复。","tags":["LangGraph","状态机","Checkpoint","HITL"]},{"num":"32","title":"主流 Agent 框架对比","summary":"选框架看的不是\"谁最强\"，而是语言栈 + 部署环境 + 需要什么抽象（图 / 对话 / 角色 / 编排 / 安全护栏）。","tags":["框架选型","AutoGen","CrewAI","GoogleADK"]},{"num":"33","title":"Dify、Coze 与可视化编排","summary":"Dify / Coze 把「Prompt + RAG + 工具 + 工作流 + 发布」做成可视化产品——适合快速原型、非技术团队、内置 LLMOps，不适合深度定制与复杂控制。","tags":["Dify","Coze","n8n","LLMOps"]},{"num":"34","title":"CLI Agent：命令行智能助手","summary":"CLI Agent = 自然语言与 Shell 之间的智能桥梁——用户说人话，Agent 生成并执行命令、格式化返回结果。","tags":["CLIAgent","NL2Shell","命令注入","终端"]},{"num":"35","title":"GUI Agent：浏览器自动化","summary":"GUI Agent 的循环是 截屏 → 视觉理解 → 决策 → 执行 → 结果验证，用 Vision 模型 + 自动化工具去操作没有 API 的界面。","tags":["GUIAgent","ComputerUse","浏览器自动化","CodingAgent"]},{"num":"36","title":"Agent 评估与可观测性","summary":"Agent 评估 = 先定指标与数据集，再开发（EDD）；没有量化评估的\"优化\"都是凭感觉。","tags":["Agent评估","EDD","Ragas","DeepEval"]},{"num":"37","title":"Agent 安全与防护","summary":"Agent 安全的核心命题是「数据永远不能成为指令」+「权限最小化、不可逆操作要人确认」——不是靠模型自律，而是靠结构强制。","tags":["Prompt注入","红队测试","权限控制","数据安全"]},{"num":"38","title":"Agent 部署与运维","summary":"生产级 Agent = API Gateway + 多实例 Agent Service（无状态）+ LLM Proxy + 数据层 + 监控层——再补齐并发/韧性/发布/成本/合规。","tags":["生产部署","可观测性","灰度发布","成本优化"]},{"num":"39","title":"推理框架与模型服务化","summary":"推理框架管五层——模型加载 / Token 处理 / 计算调度（KV Cache、PagedAttention、连续批处理、分布式） / API 服务 / 辅助能力。","tags":["vLLM","PagedAttention","量化","MoE"]},{"num":"40","title":"Jev 决策模型：Agent 的反射神经","summary":"Jev 是 TypeSafe 定义的 System One 决策模型——输入 state + 预定义问题，一次前向（单 Token logits 直判）直接输出带概率的结构化判定（choice / score / noul），不生成文本。","tags":["Jev","SystemOne","RLCD","校准"]},{"num":"41","title":"Agent 技术展望","summary":"Agent 正在从\"独立 App\"变成操作系统的一部分、从单 Agent 走向多 Agent + MCP + Skills 的标准化协作，同时安全治理与评估体系成为硬门槛。","tags":["技术趋势","LoopEngineering","LoRA","QLoRA"]}],"qa":[{"num":"01","id":"O-01","title":"从架构角度说明 Agent 比 ChatBot 多了什么","level":"L3","topic":"Agent 全景与能力框架"},{"num":"01","id":"O-13","title":"一个需求该不该上 Agent？怎么判断？（L4）","level":"L4","topic":"Agent 全景与能力框架"},{"num":"02","id":"O-02","title":"为什么同样一段中文比英文贵？工程上怎么应对？","level":"L3","topic":"Token 与上下文经济学"},{"num":"02","id":"O-03","title":"上下文窗口怎么分配？怎么最大化缓存命中？（★高频 L4）","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-04","title":"上下文窗口满了怎么处理？五种策略怎么选？","level":"L4","topic":"Token 与上下文经济学"},{"num":"02","id":"O-22","title":"128K 窗口该怎么分配？哪些内容能命中缓存？","level":"L4","topic":"Token 与上下文经济学"},{"num":"03","id":"O-05","title":"为什么要用 Attention 而不是 RNN？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-06","title":"RoPE 怎么工作？为什么长上下文都靠它？","level":"L2","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-18","title":"Attention 用 O(n²) 换来了什么？什么时候它反而不如 RNN？","level":"L4","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-19","title":"为什么长上下文模型都选 RoPE？外推到底怎么做？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"03","id":"O-21","title":"位置编码到底解决了什么问题？去掉会怎样？","level":"L3","topic":"Transformer 架构与位置编码"},{"num":"04","id":"O-07","title":"预训练 / SFT / RLHF 的区别？能互相替代吗？","level":"L3","topic":"模型训练三阶段"},{"num":"04","id":"O-08","title":"DPO 和 PPO 的区别？为什么趋势是 DPO？","level":"L3","topic":"模型训练三阶段"},{"num":"05","id":"O-09","title":"System 和 User Prompt 的区别？怎么防绕过？","level":"L3","topic":"Prompt 工程"},{"num":"05","id":"O-10","title":"CoT 为什么有效？什么时候反而有害？","level":"L3","topic":"Prompt 工程"},{"num":"06","id":"O-11","title":"Embedding 是什么？RAG 为什么不直接塞全文？","level":"L3","topic":"Embedding 与向量检索"},{"num":"06","id":"O-12","title":"余弦 / 欧氏 / 点积怎么选？为什么要先归一化？","level":"L2","topic":"Embedding 与向量检索"},{"num":"07","id":"O-14","title":"\"只决定不执行\"意味着什么？工程后果是什么？","level":"L3","topic":"Function Calling"},{"num":"08","id":"O-15","title":"开源还是闭源？你的选型决策框架是什么？（L4）","level":"L4","topic":"LLM 选型与 API 范式"},{"num":"09","id":"O-16","title":"四种思维框架怎么递进？实际怎么选？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-17","title":"反思模块什么时候触发？不触发会怎样？","level":"L3","topic":"思维框架：从 CoT 到 Reflection"},{"num":"09","id":"O-20","title":"给你一个业务场景，你怎么在 CoT / ReAct / ToT / Plan&Execute 之间选？","level":"L4","topic":"思维框架：从 CoT 到 Reflection"},{"num":"11","id":"O-24","title":"意图识别要不要单独拆一个 LLM 子任务？","level":"L4","topic":"运行时链路与意图调度"},{"num":"12","id":"O-25","title":"Agent 怎么安全地执行操作？","level":"L4","topic":"操作可逆性与授权范围"},{"num":"13","id":"O-27","title":"Agent 循环什么时候停？怎么防止死循环？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"13","id":"O-30","title":"为什么用户追问时 Agent 可以不调工具？","level":"L3","topic":"Agent Loop 与多轮对话"},{"num":"14","id":"O-29","title":"工具调用失败了怎么处理？两个工具一个成功一个超时怎么重试？","level":"L4","topic":"工具 Schema 设计与异常处理"},{"num":"15","id":"O-23","title":"多工具协作说\"不用硬编码\"，到底不用到什么程度？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"15","id":"O-28","title":"什么是 token 递增？Agent 成本该怎么估？","level":"L4","topic":"多工具协作与调用链成本"},{"num":"16","id":"O-26","title":"一个需求该用 Agent 还是传统程序？怎么判断？","level":"L4","topic":"Agent 的边界与混合架构"},{"num":"17","id":"O-31","title":"Prompt 工程分哪三层？各自解决什么问题？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-32","title":"为什么 Agent 系统要用模板引擎写 Prompt，而不是字符串拼接？","level":"L3","topic":"Prompt 模板化与 PromptOps"},{"num":"17","id":"O-33","title":"工业级 Agent 的 System Prompt 怎么做分区缓存？静态区和动态区怎么划分？","level":"L4","topic":"Prompt 模板化与 PromptOps"},{"num":"18","id":"O-34","title":"上下文工程和提示词工程有什么区别？为什么说前者更重要？","level":"L3","topic":"上下文工程与消息裁剪"},{"num":"18","id":"O-35","title":"Claude Code 的三级压缩链是怎么设计的？为什么要渐进式？","level":"L4","topic":"上下文工程与消息裁剪"},{"num":"19","id":"O-36","title":"ReAct 有哪些局限？后续的范式各自补了什么？","level":"L3","topic":"ReAct 循环与推理范式家族"},{"num":"19","id":"O-37","title":"生产级 Agent 主循环要加哪些稳定性保障？","level":"L4","topic":"ReAct 循环与推理范式家族"},{"num":"20","id":"O-38","title":"Agent 的记忆怎么分类？召回太多会有什么问题？","level":"L4","topic":"Agent 记忆系统"},{"num":"21","id":"O-39","title":"Tool RAG 是什么？它到底解决什么问题？","level":"L3","topic":"任务分类与多 Agent 选型"},{"num":"21","id":"O-40","title":"什么时候该用多 Agent 而不是单 Agent？","level":"L4","topic":"任务分类与多 Agent 选型"},{"num":"22","id":"O-41","title":"Loop / Runtime / Sandbox 三者的关系和职责边界是什么？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"22","id":"O-42","title":"Docker 和 Firecracker 做沙箱有什么区别？你怎么选？","level":"L3","topic":"Agent 运行时与安全沙箱"},{"num":"23","id":"O-43","title":"什么是 Harness Engineering？和 Prompt / Context Engineering 什么关系？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-44","title":"Harness 的六大组件分别解决什么问题？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-45","title":"Hooks 有哪几类？为什么说它是 Harness 的安全网？","level":"L3","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"23","id":"O-46","title":"让你从零设计一个 Agent 系统，安全与稳定性上你怎么落？","level":"L4","topic":"Harness 工程：模型之外的整套基础设施"},{"num":"24","id":"O-47","title":"向量检索为什么必须配 BM25？混合检索怎么做？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-48","title":"HyDE 是什么？什么时候有效、什么时候会翻车？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-49","title":"线上 RAG 检索不到相关文档，你怎么排查？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-50","title":"RAG 系统怎么评估？指标怎么选？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-51","title":"检索出的内容互相冲突，Agent 该怎么取舍？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-52","title":"新闻、股价这类实时更新的知识，RAG 怎么适配？","level":"L4","topic":"RAG：检索增强生成"},{"num":"24","id":"O-53","title":"GraphRAG 和向量 RAG 有什么区别？什么时候该上 GraphRAG？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-54","title":"HNSW 的原理是什么？为什么不直接线性扫描？","level":"L3","topic":"RAG：检索增强生成"},{"num":"24","id":"O-55","title":"Agentic RAG 和 Deep Research 有什么区别？","level":"L3","topic":"RAG：检索增强生成"},{"num":"25","id":"O-56","title":"LLM-Wiki 是什么？和 RAG 怎么配合？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-57","title":"LLM-Wiki 有哪两种实现形态？AGENTS.md 和 SOUL.md 分别管什么？","level":"L3","topic":"LLM-Wiki：知识编译与持久化"},{"num":"25","id":"O-58","title":"两步 CoT Ingest 为什么要拆成两步？知识库怎么保证不腐烂？","level":"L4","topic":"LLM-Wiki：知识编译与持久化"},{"num":"26","id":"O-59","title":"工具调用不稳定、参数老是报错，你怎么系统性保证可靠性？","level":"L4","topic":"Function Calling 与工具设计"},{"num":"26","id":"O-60","title":"工具有上百个，模型怎么选？结构化输出有哪五种约束技巧？","level":"L3","topic":"Function Calling 与工具设计"},{"num":"27","id":"O-61","title":"MCP 和 Function Calling 是什么关系？Streamable HTTP 为什么取代了 SSE？","level":"L4","topic":"MCP：工具的标准化接口"},{"num":"27","id":"O-62","title":"MCP 的协议栈怎么分层？Gateway 解决什么？安全三原则是什么？","level":"L3","topic":"MCP：工具的标准化接口"},{"num":"28","id":"O-63","title":"三层 Skill 体系中，L1 组合层的职责是什么？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"28","id":"O-64","title":"Tools、MCP、Skills 三者怎么分工？为什么说 Agent 是决策者、Skills 是执行者、MCP 是连接者？","level":"L3","topic":"Skills：工具的组合与复用"},{"num":"29","id":"O-65","title":"Agent 怎么把自然语言变成一条安全可执行的 Shell 命令？NL2Shell 的准确率怎么提？错误怎么自愈？","level":"L4","topic":"CLI 能力：Agent 操作本地工具"},{"num":"29","id":"O-66","title":"CLI 和 MCP 是什么关系？SSH Agent 远程运维要注意哪五点安全？","level":"L3","topic":"CLI 能力：Agent 操作本地工具"},{"num":"30","id":"O-67","title":"多 Agent 有哪些协作模式和通信机制？工程上要解决哪些挑战？","level":"L4","topic":"多 Agent 系统架构"},{"num":"30","id":"O-68","title":"A2A 和 MCP 什么关系？Handoffs 和编排者模式怎么选？Fork 和 Fresh 子代理呢？","level":"L4","topic":"多 Agent 系统架构"},{"num":"31","id":"O-69","title":"LangGraph 的五个核心概念是什么？它怎么实现 ReAct 循环？Checkpoint 支持什么、不支持什么？","level":"L3","topic":"LangGraph 与状态机"},{"num":"31","id":"O-70","title":"LangGraph 和 LangChain Agent 怎么选？子图有什么用？HITL 三种模式怎么落地？","level":"L4","topic":"LangGraph 与状态机"},{"num":"32","id":"O-71","title":"主流 Agent 框架怎么对比选型？没有\"最强\"的话，选型决策树是什么？","level":"L4","topic":"主流 Agent 框架对比"},{"num":"32","id":"O-72","title":"AutoGen 和 CrewAI 的核心抽象差在哪？ADK 上下文三层是什么？从 AutoGen/CrewAI 迁移到 LangGraph 要做什么？","level":"L3","topic":"主流 Agent 框架对比"},{"num":"33","id":"O-73","title":"什么场景适合用 Dify 而不是代码框架？Dify 的 RAG 管道是怎么搭的？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"33","id":"O-74","title":"Dify、Coze、n8n 三者怎么选？各是什么定位？","level":"L3","topic":"Dify、Coze 与可视化编排"},{"num":"34","id":"O-75","title":"CLI Agent 的四层架构是什么？NL2Shell 的准确率怎么提升？它适合哪些场景？","level":"L3","topic":"CLI Agent：命令行智能助手"},{"num":"34","id":"O-76","title":"命令注入攻击的原理是什么？怎么防？CLI Agent 未来有哪些趋势？","level":"L4","topic":"CLI Agent：命令行智能助手"},{"num":"35","id":"O-77","title":"GUI Agent 的工作流程是什么？有哪些挑战？生产上怎么做错误恢复与成本控制？","level":"L3","topic":"GUI Agent：浏览器自动化"},{"num":"35","id":"O-78","title":"Coding Agent 怎么做代码检索和权限设计？从\"脚本驱动\"到\"模型原生\"的范式跃迁是什么？","level":"L4","topic":"GUI Agent：浏览器自动化"},{"num":"36","id":"O-79","title":"Agent 评估的六个维度、四种方法和核心指标是什么？什么是 EDD？","level":"L4","topic":"Agent 评估与可观测性"},{"num":"36","id":"O-80","title":"Ragas 和 DeepEval 怎么选？评测 Coding Agent 该用什么？生产监控看哪些指标？","level":"L3","topic":"Agent 评估与可观测性"},{"num":"37","id":"O-81","title":"什么是 Prompt 注入？有哪几类？怎么防？","level":"L4","topic":"Agent 安全与防护"},{"num":"37","id":"O-82","title":"企业 RAG 的权限隔离怎么做？红队测试怎么做？资源怎么限制？","level":"L4","topic":"Agent 安全与防护"},{"num":"38","id":"O-83","title":"Demo 能跑 ≠ 生产能用：从 Demo 到生产要补哪六块短板？发布流程怎么设计？","level":"L4","topic":"Agent 部署与运维"},{"num":"38","id":"O-84","title":"生产环境 Agent 要监控哪些层面？灰度有哪些策略？成本怎么压？K8s 配置和普通 Web 有什么不同？","level":"L3","topic":"Agent 部署与运维"},{"num":"39","id":"O-85","title":"PagedAttention 解决了什么问题？vLLM 有哪些核心技术？量化怎么选？多卡怎么分？","level":"L4","topic":"推理框架与模型服务化"},{"num":"39","id":"O-86","title":"MoE 为什么参数大但成本低？投机解码的加速比取决于什么？推理服务监控哪 6 个指标？","level":"L4","topic":"推理框架与模型服务化"},{"num":"40","id":"O-87","title":"Jev 是什么？三种输出类型各用在哪？它为什么快？","level":"L3","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"40","id":"O-88","title":"RLCD 和 RLHF 什么区别？Jev 在 Agent 体系里怎么分工？它的边界在哪？","level":"L4","topic":"Jev 决策模型：Agent 的反射神经"},{"num":"41","id":"O-89","title":"Agent 的五大趋势是什么？Harness 测试有哪三个维度？Loop Engineering 五大要素和 ReAct 什么关系？","level":"L3","topic":"Agent 技术展望"},{"num":"41","id":"O-90","title":"LoRA / QLoRA 怎么选？Agent + Skills + MCP 三大架构是什么？个人怎么建立竞争力？","level":"L4","topic":"Agent 技术展望"}]}</script><script type="module" src="/AiAgentGuide/astro/_astro/BookLayout.astro_astro_type_script_index_0_lang.DiI9A6zg.js"></script></body></html>

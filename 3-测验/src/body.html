@@ -1,0 +1,162 @@
+<div class="shell">
+<div class="app">
+
+  <nav class="topnav" aria-label="页面导航">
+    <a id="tnHome" href="../astro/index.html">← 返回网页书</a>
+    <span class="tn-sep">·</span>
+    <a id="tnQa" href="../astro/book/qa/index.html">面试开放题</a>
+    <span class="tn-note">AiAgentGuide · 知识测验</span>
+    <a id="tnStandalone" class="tn-standalone hide" href="#">独立页打开 ↗</a>
+    <button type="button" class="qz-theme" id="qzTheme" aria-label="切换亮/暗主题" title="切换亮/暗主题">◐</button>
+  </nav>
+
+  <header class="top">
+    <span class="kicker">QUIZ · 读完就测</span>
+    <h1>挑一章，交卷看解析</h1>
+    <p class="sub">题库共 <span id="bankTotal"></span> 题 = 教程原题 + 标了 <code>==</code> 的强化点派生题（🔆）。可以只做一章，也可以随机抽一套；<b>交卷后正确答案与解析会原地标回每一题</b>，解析下能点回书里对应的知识卡。</p>
+  </header>
+
+  <div class="srcbar hide" id="srcBar" aria-live="polite"></div>
+
+  <div class="toolbar modes" role="group" aria-label="练习模式与筛选">
+    <button class="pillbtn on" data-mode="all">全部练习</button>
+    <button class="pillbtn star" data-mode="star">🔆 强化专项</button>
+    <button class="pillbtn wrong" data-mode="wrong">❌ 错题重做</button>
+    <button class="pillbtn saved" data-mode="saved">☆ 收藏</button>
+    <span class="sep"></span>
+    <select class="pillbtn" id="chapterFilter" aria-label="章节筛选">
+      <option value="all">全部章节</option>
+      <option value="ch00">仅 ch00 序章</option>
+      <option value="ch01">仅 ch01 大模型基础</option>
+      <option value="ch02">仅 ch02 什么是 Agent</option>
+      <option value="ch03">仅 ch03 第一个 Agent</option>
+      <option value="ch04">仅 ch04 提示词工程（无原题，见 🔆）</option>
+      <option value="ch05">仅 ch05 上下文工程</option>
+      <option value="ch06">仅 ch06 ReAct</option>
+      <option value="ch07">仅 ch07 记忆系统</option>
+      <option value="ch08">仅 ch08 决策中枢</option>
+      <option value="ch09">仅 ch09 运行时与沙箱</option>
+      <option value="ch10">仅 ch10 Harness 工程</option>
+      <option value="ch11">仅 ch11 RAG 检索增强</option>
+      <option value="ch12">仅 ch12 LLM-Wiki</option>
+      <option value="ch13">仅 ch13 Function Calling</option>
+      <option value="ch14">仅 ch14 MCP</option>
+      <option value="ch15">仅 ch15 Skills</option>
+      <option value="ch16">仅 ch16 CLI 能力</option>
+      <option value="ch17">仅 ch17 多 Agent 架构</option>
+      <option value="ch18">仅 ch18 LangGraph</option>
+      <option value="ch19">仅 ch19 框架对比</option>
+      <option value="ch20">仅 ch20 Dify 与 Coze</option>
+      <option value="ch21">仅 ch21 CLI Agent</option>
+      <option value="ch22">仅 ch22 GUI Agent</option>
+      <option value="ch23">仅 ch23 评估与可观测性</option>
+      <option value="ch24">仅 ch24 安全与防护</option>
+      <option value="ch25">仅 ch25 部署与运维</option>
+      <option value="ch26">仅 ch26 推理框架</option>
+      <option value="ch27">仅 ch27 Jev 决策模型</option>
+      <option value="ch28">仅 ch28 技术展望</option>
+      <option value="star">仅强化派生题</option>
+    </select>
+    <select class="pillbtn" id="pageSize" aria-label="每页题数">
+      <option value="5">每页 5 题</option>
+      <option value="10" selected>每页 10 题</option>
+      <option value="20">每页 20 题</option>
+      <option value="9999">一页全部</option>
+    </select>
+    <button class="pillbtn" id="resetBtn" title="清空本次答题进度（错题模式下为清空错题池）">重置</button>
+  </div>
+
+  <details class="compose-fold" id="composeFold">
+    <summary>
+      <span class="cf-title">组卷设置</span>
+      <span class="cf-sum" id="composeSummary"></span>
+    </summary>
+    <div class="toolbar compose">
+      <span class="compose-label">组卷</span>
+      <select class="pillbtn" id="composeSize" aria-label="每套题量">
+        <option value="0">不限题量</option>
+        <option value="10">每套 10 题</option>
+        <option value="20">每套 20 题</option>
+        <option value="30">每套 30 题</option>
+      </select>
+      <select class="pillbtn" id="composeWeight" aria-label="抽题权重">
+        <option value="flat">等概率抽题</option>
+        <option value="weighted" selected>按重点权重抽题</option>
+        <option value="top">只取重点题（w≥4）</option>
+      </select>
+      <label class="pillbtn chk" id="dedupLabel" title="开启后，同一知识点的题在同一套里最多出现一次">
+        <input type="checkbox" id="composeDedup" checked><span>同知识点不重复</span>
+      </label>
+      <label class="pillbtn chk" id="seedLabel" title="种子随机：同一套题可复现，错题记录不会错位">
+        <input type="checkbox" id="composeSeed" checked><span>可复现随机</span>
+      </label>
+      <button class="pillbtn" id="reshuffle" title="换一套题（重新随机）">🎲 换一套</button>
+      <button class="pillbtn syncbtn" id="syncBtn" title="多端同步：把错题池、组卷参数与答题历史存到 GitHub Gist">
+        <span class="dotmark"></span>☁️ 同步
+      </button>
+    </div>
+  </details>
+
+  <!-- 云同步面板（默认收起） -->
+  <div class="syncpanel hide" id="syncPanel">
+    <div class="row">
+      <input type="password" id="csToken" placeholder="GitHub token（只需 gist 权限）" autocomplete="off" spellcheck="false">
+      <button class="pillbtn" id="csConnect">连接</button>
+      <button class="pillbtn" id="csDisconnect">断开</button>
+    </div>
+    <div class="row">
+      <span class="status" id="csStatus">未连接</span>
+    </div>
+    <div class="row">
+      <button class="pillbtn" id="csUpload">⬆ 上传到云端</button>
+      <button class="pillbtn" id="csDownload">⬇ 从云端下载</button>
+      <label class="pillbtn chk" id="csAutoLabel" title="答题后 8 秒自动上传（云端有更新时会自动暂停并提示）">
+        <input type="checkbox" id="csAuto" checked><span>自动上传</span>
+      </label>
+      <label class="pillbtn chk" id="csHistLabel" title="显示每次交卷的正确率趋势">
+        <input type="checkbox" id="csHist"><span>答题历史</span>
+      </label>
+    </div>
+    <div class="hint">
+      在 GitHub → Settings → Developer settings → Personal access tokens 生成 token，<b>只勾 <code>gist</code></b> 一项。
+      数据存在你自己的 <b>私密 Gist</b> 里；token 只保存在本机浏览器，不会写进页面文件。
+      手机 / 电脑各填一次同一个 token 即可互通。
+    </div>
+  </div>
+
+  <!-- 答题历史趋势（默认收起） -->
+  <div class="histwrap hide" id="histWrap">
+    <h3>答题历史（最近 <span id="histN">0</span> 次交卷）</h3>
+    <div class="histbar" id="histBar"></div>
+    <div class="histlegend" id="histLegend"></div>
+  </div>
+
+  <div class="statbar" id="statbar"></div>
+  <div class="bar"><i id="progress"></i></div>
+
+  <section id="sheet" aria-label="题目列表"></section>
+  <div class="pager" id="pager"></div>
+
+  <footer>
+    快捷键：<kbd>←</kbd> <kbd>→</kbd> 翻页　·　单选 / 多选都只是「选中」，点<b>「交卷判分」</b>后统一出答案与解析　·　右侧答题卡点题号可跳题
+    <br>「⚐ 标记」记下拿不准的题，「☆ 收藏」把题收进收藏夹（保存在本机浏览器）
+  </footer>
+</div>
+
+<aside class="navwrap" id="navwrap" aria-label="答题卡">
+  <div class="nhead" id="navHead" title="点击展开 / 收起答题卡">
+    <span class="ntitle">答题卡</span>
+    <span class="ncount" id="navCount">0 / 0</span>
+    <span class="ncaret">▾</span>
+  </div>
+  <div class="nbody" id="navBody">
+    <div class="nlabel" id="navLegend">
+      <span class="dot"><i style="background:#fff;border:1px solid #e3e7ec"></i>未答</span>
+      <span class="dot"><i style="background:#e7f6ef;border:1px solid #b7e2ce"></i>对</span>
+      <span class="dot"><i style="background:#fdecea;border:1px solid #f5c6c0"></i>错</span>
+    </div>
+    <div class="navgrid" id="navgrid"></div>
+  </div>
+</aside>
+</div>
+<div class="qz-toast" id="qzToast" aria-live="polite"></div>

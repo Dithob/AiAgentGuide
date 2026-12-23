@@ -97,16 +97,32 @@
 ```
 3-测验/bank.json           ← ★ 题库唯一编辑入口（含 id / concept / w / s）
 3-测验/kb-map.json         ← 生成物：章节 ↔ 知识卡（sync-content.mjs 写，勿手改）
-        │  node tools/build.js
+3-测验/src/                ← 界面源：index.template.html（骨架）+ body.html + quiz.css + quiz.js
+        │  node tools/build.js（拼装 src/* 并注入 BANK_INLINE / OLD_ORDER / KB_MAP_INLINE）
         ▼
-3-测验/index.html          ← 生成产物（BANK_INLINE + KB_MAP_INLINE 已内联）★ 不要手改题目
+3-测验/index.html          ← 生成产物（单文件，可双击）★ 不要手改题目、样式或脚本
 ```
 
 ```bash
-node tools/build.js         # bank.json → 内联进 index.html
+node tools/build.js         # src/* + bank.json → 拼装、内联成 index.html
 node tools/run-tests.js     # 回归测试
 npm run sync                # 上面两步一键（build → test）
 ```
+
+### 测验页源码与书内路由（2026-12-23 起）
+
+| 位置 | 作用 |
+| :--- | :--- |
+| `3-测验/src/index.template.html` | 页面骨架：三处占位 `/*__QUIZ_CSS__*/`、`<!--__QUIZ_BODY__-->`、`/*__QUIZ_JS__*/` |
+| `3-测验/src/body.html` | body 片段（独立页与书内路由共用） |
+| `3-测验/src/quiz.css` | 书风皮肤，样式全部挂在 `.qz` 作用域下，亮/暗走 `--qz-*` 变量 |
+| `3-测验/src/quiz.js` | 引擎 + UI（含三个数据注入槽，字段正则见 `tools/build.js`） |
+| `web-book/src/pages/quiz/index.astro` | 书内路由 `/astro/quiz/`：构建期读上面三份源内联，经 `window.__QUIZ_SRC` 传 `bank` / `kbMap` / `astroBase`，不复制逻辑 |
+
+- **独立页仍是主入口**（`/3-测验/index.html`，可双击）；书内导航「测验」进 `/astro/quiz/`，知识卡自测与首页 CTA 仍深链独立页。
+- 主题：独立页读写 `aag-book-theme`（与网页书同一个 key）；书内路由隐藏 `#qzTheme`，用书头的切换。
+- 玩法状态：`state.marks`（本次会话的「⚐ 标记」，按 pos）、`state.bookmarks`（「☆ 收藏」的题目 id 数组，localStorage `aag_quiz_bookmarks_v1`，**不上云**）、`state.t0/timerId/elapsed`（计时，交卷冻结）。模式新增 `saved`（收藏夹，`?mode=saved`）。
+- 书内路由下链接前缀走 `bookHref(rel)`（`astroBase + rel`），独立页为 `../astro/ + rel`；不要再写死 `../astro/`。
 
 > ⚠️ `tools/export-bank.js` 是**重算权重的覆盖写工具**，日常改题**不需要**它。
 > 它会按推导规则重算每题 `w`，手工调过的权重会被抹掉，所以默认**拒绝执行**，必须显式 `--force`
@@ -149,7 +165,7 @@ npm run sync                # 上面两步一键（build → test）
 
 ### 书 ↔ 测验深链（2026-12-23 起）
 
-- 支持参数：`?ch=chXX|star|all`、`?mode=all|star|wrong`、`?n=<每套题量>`、`?ps=<每页题数>`、`?from=kbNN`；当前筛选经 `history.replaceState` 写回 URL。
+- 支持参数：`?ch=chXX|star|all`、`?mode=all|star|wrong|saved`、`?n=<每套题量>`、`?ps=<每页题数>`、`?from=kbNN`；当前筛选经 `history.replaceState` 写回 URL。
 - 知识卡页尾「学完就测」卡：来自 `toc.json` 的 `kb[].quiz = { ch, count, chapters }`，链接 `?ch=<主章>[&n=5]&from=kbNN`（count>5 随机 5 题，count=0 显示空态）。
 - 章节 ↔ 知识卡映射由 `web-book/scripts/sync-content.mjs` 生成到 `3-测验/kb-map.json`（主章 = 来源里第一个 chNN）；`tools/build.js` 注入 `KB_MAP_INLINE`。
 - 题卡解析回链只做到**章节级**（该章 1 条知识卡给标题链接，多条给编号链接）：题目 concept 与知识卡标题/标签只匹配 47%，不要假设题→卡可精确映射。
@@ -175,7 +191,7 @@ npm run sync                # 上面两步一键（build → test）
 
 | 不要 | 原因 |
 | :--- | :--- |
-| 手改 `3-测验/index.html` 里的题目 | 它是生成产物，下次 build 会被覆盖 |
+| 手改 `3-测验/index.html`（题目 / 样式 / 脚本） | 它是生成产物，改 `3-测验/src/*` 后 `node tools/build.js`，否则下次 build 被覆盖 |
 | 把流水账直接留在 `0-记录区/`（不经 `_inbox` + 归位） | 没有小节结构，两个月后自己都找不到；且容易丢 `==` / `~~` 记号 |
 | 整理时润色记录区原文 | 保真是记录区唯一的价值；要改写去知识库那层做 |
 | 改写记录区的原文摘录 | 用户明确要求保真收录，改写就失去了"我的原文"的价值 |
