@@ -19,12 +19,14 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const book = `${base}/book`;
+const root = base.replace(/\/astro$/, '');
 const { Content, headings } = await render(entry);
 const d = entry.data;
 const parts = toc.parts as any[];
 const part = parts.find((p) => p.id === d.part) || parts[0];
 const tocHeads = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 const hasQa = (toc.qa as any[]).some((q) => q.num === d.num);
+const quiz = ((toc.kb as any[]).find((k) => k.num === d.num) || {}).quiz || null;
 
 const desc = d.summary || `${d.title} —— AiAgentGuide 知识点`;
 ---
@@ -81,6 +83,30 @@ const desc = d.summary || `${d.title} —— AiAgentGuide 知识点`;
   <article class="prose">
     <Content />
   </article>
+
+  {quiz && (
+    <section class="quiz-next" aria-label="学完就测">
+      {quiz.count > 0 ? (
+        <a class="quiz-box" href={`${root}/3-测验/index.html?ch=${quiz.ch}${quiz.count > 5 ? '&n=5' : ''}&from=kb${d.num}`}>
+          <div class="quiz-copy">
+            <div class="eyebrow">学完就测 · 选择题</div>
+            <h3>{quiz.count > 5 ? '这一章随机抽 5 题，当场判分' : `这一章 ${quiz.count} 道题，当场判分`}</h3>
+            <p>做错的会留在错题池里，下次组卷先遇到；每道题的解析下面能点回这一章的知识卡。</p>
+          </div>
+          <span class="quiz-go">{quiz.count > 5 ? '随机测 5 题' : `测这 ${quiz.count} 题`} <span class="arrow">→</span></span>
+        </a>
+      ) : (
+        <div class="quiz-box is-empty">
+          <div class="quiz-copy">
+            <div class="eyebrow">学完就测 · 选择题</div>
+            <h3>这一章没有选择题</h3>
+            <p>教程原题里没有收录这一章；🔆 强化派生的练习题放在测验页的「强化专项」里。</p>
+          </div>
+          <a class="quiz-go" href={`${root}/3-测验/index.html?mode=star`}>看强化专项 <span class="arrow">→</span></a>
+        </div>
+      )}
+    </section>
+  )}
 
   <nav class="pager" aria-label="条目导航">
     {prev ? (

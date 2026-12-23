@@ -231,7 +231,30 @@ for (const q of qa) {
 }
 
 const bankPath = path.join(ROOT, '3-测验', 'bank.json');
-const quizCount = fs.existsSync(bankPath) ? JSON.parse(fs.readFileSync(bankPath, 'utf8')).length : 0;
+const bank = fs.existsSync(bankPath) ? JSON.parse(fs.readFileSync(bankPath, 'utf8')) : [];
+const quizCount = bank.length;
+
+/* ---------- 书 ↔ 测验的章节映射 ----------
+   知识卡头部「来源」里出现的 chNN 就是它所属的章节；第一个 chNN 视为主章。
+   （ch01/ch02/ch03/ch13/ch28 一章有多条知识卡；kb28 跨 ch15/ch13/ch28，主章取 ch15。
+    题 → 知识卡不可靠（concept 与卡片标题/标签只匹配 47%），所以只做章节级映射。） */
+const quizByCh = {};
+for (const q of bank) {
+  if (q.s === 1) continue;                 // 🔆 派生题 c='star'，不计入章节
+  quizByCh[q.c] = (quizByCh[q.c] || 0) + 1;
+}
+const kbMapByCh = {};
+const kbMapByKb = {};
+const kbQuiz = {};
+for (const k of kb) {
+  const chs = [...new Set((k.source || '').match(/ch\d{2}/g) || [])];
+  const primary = chs[0] || '';
+  kbQuiz[k.num] = { ch: primary, count: quizByCh[primary] || 0, chapters: chs };
+  kbMapByKb[k.num] = { ch: primary, chapters: chs, title: k.title, part: k.part };
+  if (primary) (kbMapByCh[primary] = kbMapByCh[primary] || []).push({ num: k.num, title: k.title, part: k.part });
+}
+fs.writeFileSync(path.join(ROOT, '3-测验', 'kb-map.json'),
+  JSON.stringify({ generatedAt: new Date().toISOString().slice(0, 10), byCh: kbMapByCh, byKb: kbMapByKb }, null, 2) + '\n', 'utf8');
 const recordsCount = fs.readdirSync(path.join(ROOT, '0-记录区'), { encoding: 'utf8' })
   .filter((f) => /^ch\d{2}-.+\.md$/.test(f)).length;
 
@@ -248,14 +271,14 @@ const toc = {
     levels: levelTotals,
   },
   parts: PARTS.map(({ from, to, ...p }) => p),
-  kb: kb.map(({ chars, kind, ...k }) => k),
+  kb: kb.map(({ chars, kind, ...k }) => ({ ...k, quiz: kbQuiz[k.num] })),
   qa: qa.map(({ kind, questionLevels, ...q }) => q),
 };
 fs.writeFileSync(path.join(OUT_DATA, 'toc.json'), JSON.stringify(toc, null, 2) + '\n', 'utf8');
 
 const totalChars = toc.stats.chars;
 console.log(`sync-content: kb ${kb.length} 篇 / ${(totalChars / 10000).toFixed(1)} 万字 · qa ${qa.length} 篇 / ${qaTotal} 题 · 记录 ${recordsCount} 章 · 测验 ${quizCount} 题`);
-console.log(`  改写站内链接 ${stats.links} 处 · 级别分布 ${JSON.stringify(levelTotals)}`);
+console.log(`  改写站内链接 ${stats.links} 处 · 级别分布 ${JSON.stringify(levelTotals)} · 测验章节映射 ${Object.keys(kbMapByCh).length} 章`);
 if (warnings.length) {
   console.error('\n⚠️ 存在未改写的相对 .md 链接：');
   for (const w of warnings) console.error('  ' + w);

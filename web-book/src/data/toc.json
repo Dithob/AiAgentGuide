@@ -56,7 +56,14 @@
       ],
       "part": 1,
       "summary": "Agent 与 ChatBot 的差异不在模型，在架构——外挂了工具层 + 记忆层 + 循环控制层。",
-      "readMin": 7
+      "readMin": 7,
+      "quiz": {
+        "ch": "ch00",
+        "count": 15,
+        "chapters": [
+          "ch00"
+        ]
+      }
     },
     {
       "num": "02",
@@ -70,7 +77,14 @@
       ],
       "part": 1,
       "summary": "Token 是计费与容量的最小单位，成本与窗口的几乎所有工程决策都从它推导出来。",
-      "readMin": 18
+      "readMin": 18,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "03",
@@ -83,7 +97,14 @@
       ],
       "part": 1,
       "summary": "Transformer 抛弃 RNN/CNN 只用 Attention，一次解决\"长距离依赖丢失\"与\"无法并行\"两个致命缺陷。",
-      "readMin": 23
+      "readMin": 23,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "04",
@@ -98,7 +119,14 @@
       ],
       "part": 1,
       "summary": "预训练学知识（占 99%+ 算力）→ SFT 学格式 → RLHF/DPO 学偏好，三段不可互相替代。",
-      "readMin": 12
+      "readMin": 12,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "05",
@@ -111,7 +139,14 @@
       ],
       "part": 1,
       "summary": "Prompt 三层：System 定\"怎么做\"、User 定\"做什么\"、Context 给背景；System 是安全与一致性的锚。",
-      "readMin": 10
+      "readMin": 10,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "06",
@@ -125,7 +160,14 @@
       ],
       "part": 1,
       "summary": "Embedding 把文本映射成高维稠密向量（768~3072 维），是 Agent 外部记忆与知识检索的地基。",
-      "readMin": 10
+      "readMin": 10,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "07",
@@ -138,7 +180,14 @@
       ],
       "part": 1,
       "summary": "LLM 只负责\"决定\"，不负责\"执行\"——它输出结构化调用，真正的执行由你的代码完成，结果再注入回模型。",
-      "readMin": 8
+      "readMin": 8,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "08",
@@ -151,7 +200,14 @@
       ],
       "part": 1,
       "summary": "开源 vs 闭源不是能力差距，是成本 / 隐私 / 可控性的权衡；没有最好的模型，只有最适合场景的模型。",
-      "readMin": 12
+      "readMin": 12,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "09",
@@ -166,7 +222,14 @@
       ],
       "part": 1,
       "summary": "CoT → ReAct → Plan&Execute → Reflection 是递进叠加，不是互斥选项；框架越匹配越好，不是越复杂越好。",
-      "readMin": 12
+      "readMin": 12,
+      "quiz": {
+        "ch": "ch01",
+        "count": 27,
+        "chapters": [
+          "ch01"
+        ]
+      }
     },
     {
       "num": "10",
@@ -181,7 +244,14 @@
       ],
       "part": 2,
       "summary": "ChatBot 回答问题，Agent 解决问题——差别在闭环完不完整、自主性在谁手里。",
-      "readMin": 8
+      "readMin": 8,
+      "quiz": {
+        "ch": "ch02",
+        "count": 15,
+        "chapters": [
+          "ch02"
+        ]
+      }
     },
     {
       "num": "11",
@@ -196,7 +266,14 @@
       ],
       "part": 2,
       "summary": "一条请求走完 8 步链路，且 Step 5 → Step 2 有回边——所以 Agent 不是直线，是可循环迭代的。",
-      "readMin": 14
+      "readMin": 14,
+      "quiz": {
+        "ch": "ch02",
+        "count": 15,
+        "chapters": [
+          "ch02"
+        ]
+      }
     },
     {
       "num": "12",
@@ -211,7 +288,14 @@
       ],
       "part": 2,
       "summary": "授权的判据不是\"危险等级\"，而是可不可逆——可逆性比安全性更实用。",
-      "readMin": 7
+      "readMin": 7,
+      "quiz": {
+        "ch": "ch02",
+        "count": 15,
+        "chapters": [
+          "ch02"
+        ]
+      }
     },
     {
       "num": "13",
@@ -225,7 +309,14 @@
       ],
       "part": 2,
       "summary": "Agent 的核心就是一个 while True 循环：感知 → 决策 → 行动 → 观察 → 循环（ReAct 的简化版）。",
-      "readMin": 10
+      "readMin": 10,
+      "quiz": {
+        "ch": "ch03",
+        "count": 15,
+        "chapters": [
+          "ch03"
+        ]
+      }
     },
     {
       "num": "14",
@@ -240,7 +331,14 @@
       ],
       "part": 2,
       "summary": "Schema 里最重要的是 description——AI 靠它判断\"要不要调这个工具\"，name 只是标识。",
-      "readMin": 11
+      "readMin": 11,
+      "quiz": {
+        "ch": "ch03",
+        "count": 15,
+        "chapters": [
+          "ch03"
+        ]
+      }
     },
     {
       "num": "15",
@@ -255,7 +353,14 @@
       ],
       "part": 2,
       "summary": "调用顺序由 LLM 自行推理、不需要硬编码，代价是出错率 / 延迟 / 成本三升，外加 token 递增。",
-      "readMin": 13
+      "readMin": 13,
+      "quiz": {
+        "ch": "ch03",
+        "count": 15,
+        "chapters": [
+          "ch03"
+        ]
+      }
     },
     {
       "num": "16",
@@ -269,7 +374,14 @@
       ],
       "part": 2,
       "summary": "理解 Agent 的边界，比理解它的能力更重要——确定性任务不需要决策，而决策才是 Agent 的核心价值。",
-      "readMin": 9
+      "readMin": 9,
+      "quiz": {
+        "ch": "ch03",
+        "count": 15,
+        "chapters": [
+          "ch03"
+        ]
+      }
     },
     {
       "num": "17",
@@ -284,7 +396,14 @@
       ],
       "part": 3,
       "summary": "Prompt 从\"一段文字\"变成\"工程产物\"：结构可拆、模板可渲染、版本可管、缓存可算。",
-      "readMin": 30
+      "readMin": 30,
+      "quiz": {
+        "ch": "ch04",
+        "count": 0,
+        "chapters": [
+          "ch04"
+        ]
+      }
     },
     {
       "num": "18",
@@ -298,7 +417,14 @@
       ],
       "part": 3,
       "summary": "提示词工程管单轮\"怎么说\"，上下文工程管每次\"带什么\"；跑到 30 轮以后，后者比前者更重要。",
-      "readMin": 23
+      "readMin": 23,
+      "quiz": {
+        "ch": "ch05",
+        "count": 2,
+        "chapters": [
+          "ch05"
+        ]
+      }
     },
     {
       "num": "19",
@@ -313,7 +439,14 @@
       ],
       "part": 3,
       "summary": "ReAct 的全部内核就 5 步、50 行代码能跑通；但它有四个结构性局限，后续范式正是逐条打这四个局限。",
-      "readMin": 29
+      "readMin": 29,
+      "quiz": {
+        "ch": "ch06",
+        "count": 2,
+        "chapters": [
+          "ch06"
+        ]
+      }
     },
     {
       "num": "20",
@@ -328,7 +461,14 @@
       ],
       "part": 3,
       "summary": "记忆的物理载体是向量数据库，但工程难点不在\"存\"，在\"召回什么\"。",
-      "readMin": 29
+      "readMin": 29,
+      "quiz": {
+        "ch": "ch07",
+        "count": 1,
+        "chapters": [
+          "ch07"
+        ]
+      }
     },
     {
       "num": "21",
@@ -343,7 +483,14 @@
       ],
       "part": 3,
       "summary": "决策中枢只做两件事：对任务分类（复杂度 → 执行路径）和选执行方式（单 Agent vs 多 Agent）。",
-      "readMin": 24
+      "readMin": 24,
+      "quiz": {
+        "ch": "ch08",
+        "count": 2,
+        "chapters": [
+          "ch08"
+        ]
+      }
     },
     {
       "num": "22",
@@ -358,7 +505,14 @@
       ],
       "part": 3,
       "summary": "三层嵌套：Sandbox（最外）⊃ Runtime（中间）⊃ Agent Loop（最内），分别决定\"在哪里做 / 怎么做 / 做什么\"。",
-      "readMin": 43
+      "readMin": 43,
+      "quiz": {
+        "ch": "ch09",
+        "count": 2,
+        "chapters": [
+          "ch09"
+        ]
+      }
     },
     {
       "num": "23",
@@ -373,7 +527,14 @@
       ],
       "part": 3,
       "summary": "三个范式是嵌套不是替代（Prompt ⊂ Context ⊂ Harness）——变量是 Harness，不是 Model。",
-      "readMin": 24
+      "readMin": 24,
+      "quiz": {
+        "ch": "ch10",
+        "count": 3,
+        "chapters": [
+          "ch10"
+        ]
+      }
     },
     {
       "num": "24",
@@ -388,7 +549,14 @@
       ],
       "part": 3,
       "summary": "RAG 把\"知识\"从参数里搬到上下文里——知识更新不用重训、答案可溯源、幻觉可抑制。",
-      "readMin": 31
+      "readMin": 31,
+      "quiz": {
+        "ch": "ch11",
+        "count": 4,
+        "chapters": [
+          "ch11"
+        ]
+      }
     },
     {
       "num": "25",
@@ -403,7 +571,14 @@
       ],
       "part": 3,
       "summary": "LLM-Wiki 用文件系统代替向量检索、用自然语言代替微调——知识编译一次并持续维护，而不是每次查询重新推导。",
-      "readMin": 33
+      "readMin": 33,
+      "quiz": {
+        "ch": "ch12",
+        "count": 2,
+        "chapters": [
+          "ch12"
+        ]
+      }
     },
     {
       "num": "26",
@@ -418,7 +593,14 @@
       ],
       "part": 4,
       "summary": "Function Calling 把「LLM 决定调什么」和「框架负责执行」分开；工程重点是让意图路由到对的工具，并用 JSON Schema + 校验 + 重试把输出约束住。",
-      "readMin": 13
+      "readMin": 13,
+      "quiz": {
+        "ch": "ch13",
+        "count": 3,
+        "chapters": [
+          "ch13"
+        ]
+      }
     },
     {
       "num": "27",
@@ -433,7 +615,14 @@
       ],
       "part": 4,
       "summary": "MCP 是 Agent 与工具/数据之间的标准协议（JSON-RPC 2.0，独立 Server 进程），把「工具与框架」从耦合变成解耦——写一次，到处用。",
-      "readMin": 18
+      "readMin": 18,
+      "quiz": {
+        "ch": "ch14",
+        "count": 3,
+        "chapters": [
+          "ch14"
+        ]
+      }
     },
     {
       "num": "28",
@@ -448,7 +637,16 @@
       ],
       "part": 4,
       "summary": "Skill 是把工具调用、流程步骤和领域知识打包成一个可复用能力包——Agent 按需加载，用完即卸。",
-      "readMin": 9
+      "readMin": 9,
+      "quiz": {
+        "ch": "ch15",
+        "count": 3,
+        "chapters": [
+          "ch15",
+          "ch13",
+          "ch28"
+        ]
+      }
     },
     {
       "num": "29",
@@ -463,7 +661,14 @@
       ],
       "part": 4,
       "summary": "CLI 能力 = Agent 用自然语言生成 Shell 命令并安全执行（意图理解层 → 命令生成层 → 安全执行层），核心是三件事：NL2Shell 生成、错误自愈、安全沙箱。",
-      "readMin": 13
+      "readMin": 13,
+      "quiz": {
+        "ch": "ch16",
+        "count": 3,
+        "chapters": [
+          "ch16"
+        ]
+      }
     },
     {
       "num": "30",
@@ -478,7 +683,14 @@
       ],
       "part": 4,
       "summary": "多 Agent 架构的选型本质是在任务确定性与所需灵活性之间权衡——中心化越高越可预测但越死板，去中心化越灵活但越难调试。",
-      "readMin": 19
+      "readMin": 19,
+      "quiz": {
+        "ch": "ch17",
+        "count": 3,
+        "chapters": [
+          "ch17"
+        ]
+      }
     },
     {
       "num": "31",
@@ -493,7 +705,14 @@
       ],
       "part": 4,
       "summary": "LangGraph = State（全局状态）+ Node（执行函数）+ Edge（边）+ Conditional Edge（动态路由）+ Checkpoint（自动快照）——用图结构表达 ReAct 循环，换来可控、可观测、可恢复。",
-      "readMin": 16
+      "readMin": 16,
+      "quiz": {
+        "ch": "ch18",
+        "count": 3,
+        "chapters": [
+          "ch18"
+        ]
+      }
     },
     {
       "num": "32",
@@ -508,7 +727,14 @@
       ],
       "part": 4,
       "summary": "选框架看的不是\"谁最强\"，而是语言栈 + 部署环境 + 需要什么抽象（图 / 对话 / 角色 / 编排 / 安全护栏）。",
-      "readMin": 19
+      "readMin": 19,
+      "quiz": {
+        "ch": "ch19",
+        "count": 3,
+        "chapters": [
+          "ch19"
+        ]
+      }
     },
     {
       "num": "33",
@@ -523,7 +749,14 @@
       ],
       "part": 4,
       "summary": "Dify / Coze 把「Prompt + RAG + 工具 + 工作流 + 发布」做成可视化产品——适合快速原型、非技术团队、内置 LLMOps，不适合深度定制与复杂控制。",
-      "readMin": 13
+      "readMin": 13,
+      "quiz": {
+        "ch": "ch20",
+        "count": 3,
+        "chapters": [
+          "ch20"
+        ]
+      }
     },
     {
       "num": "34",
@@ -538,7 +771,14 @@
       ],
       "part": 4,
       "summary": "CLI Agent = 自然语言与 Shell 之间的智能桥梁——用户说人话，Agent 生成并执行命令、格式化返回结果。",
-      "readMin": 14
+      "readMin": 14,
+      "quiz": {
+        "ch": "ch21",
+        "count": 3,
+        "chapters": [
+          "ch21"
+        ]
+      }
     },
     {
       "num": "35",
@@ -553,7 +793,14 @@
       ],
       "part": 4,
       "summary": "GUI Agent 的循环是 截屏 → 视觉理解 → 决策 → 执行 → 结果验证，用 Vision 模型 + 自动化工具去操作没有 API 的界面。",
-      "readMin": 15
+      "readMin": 15,
+      "quiz": {
+        "ch": "ch22",
+        "count": 3,
+        "chapters": [
+          "ch22"
+        ]
+      }
     },
     {
       "num": "36",
@@ -568,7 +815,14 @@
       ],
       "part": 4,
       "summary": "Agent 评估 = 先定指标与数据集，再开发（EDD）；没有量化评估的\"优化\"都是凭感觉。",
-      "readMin": 17
+      "readMin": 17,
+      "quiz": {
+        "ch": "ch23",
+        "count": 3,
+        "chapters": [
+          "ch23"
+        ]
+      }
     },
     {
       "num": "37",
@@ -583,7 +837,14 @@
       ],
       "part": 4,
       "summary": "Agent 安全的核心命题是「数据永远不能成为指令」+「权限最小化、不可逆操作要人确认」——不是靠模型自律，而是靠结构强制。",
-      "readMin": 15
+      "readMin": 15,
+      "quiz": {
+        "ch": "ch24",
+        "count": 3,
+        "chapters": [
+          "ch24"
+        ]
+      }
     },
     {
       "num": "38",
@@ -598,7 +859,14 @@
       ],
       "part": 4,
       "summary": "生产级 Agent = API Gateway + 多实例 Agent Service（无状态）+ LLM Proxy + 数据层 + 监控层——再补齐并发/韧性/发布/成本/合规。",
-      "readMin": 15
+      "readMin": 15,
+      "quiz": {
+        "ch": "ch25",
+        "count": 3,
+        "chapters": [
+          "ch25"
+        ]
+      }
     },
     {
       "num": "39",
@@ -613,7 +881,14 @@
       ],
       "part": 4,
       "summary": "推理框架管五层——模型加载 / Token 处理 / 计算调度（KV Cache、PagedAttention、连续批处理、分布式） / API 服务 / 辅助能力。",
-      "readMin": 19
+      "readMin": 19,
+      "quiz": {
+        "ch": "ch26",
+        "count": 3,
+        "chapters": [
+          "ch26"
+        ]
+      }
     },
     {
       "num": "40",
@@ -628,7 +903,14 @@
       ],
       "part": 4,
       "summary": "Jev 是 TypeSafe 定义的 System One 决策模型——输入 state + 预定义问题，一次前向（单 Token logits 直判）直接输出带概率的结构化判定（choice / score / noul），不生成文本。",
-      "readMin": 16
+      "readMin": 16,
+      "quiz": {
+        "ch": "ch27",
+        "count": 3,
+        "chapters": [
+          "ch27"
+        ]
+      }
     },
     {
       "num": "41",
@@ -643,7 +925,14 @@
       ],
       "part": 4,
       "summary": "Agent 正在从\"独立 App\"变成操作系统的一部分、从单 Agent 走向多 Agent + MCP + Skills 的标准化协作，同时安全治理与评估体系成为硬门槛。",
-      "readMin": 20
+      "readMin": 20,
+      "quiz": {
+        "ch": "ch28",
+        "count": 3,
+        "chapters": [
+          "ch28"
+        ]
+      }
     }
   ],
   "qa": [

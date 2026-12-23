@@ -4,6 +4,8 @@ import toc from '../data/toc.json';
 
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const book = `${base}/book`;
+const root = base.replace(/\/astro$/, '');
+const quizTotal = (toc.stats as any).quiz;
 const parts = toc.parts as any[];
 const kb = toc.kb as any[];
 const first = kb[0];
@@ -72,6 +74,20 @@ const first = kb[0];
           </div>
         </div>
       ))}
+    </section>
+
+    <section class="quiz-cta">
+      <div class="box">
+        <div>
+          <div class="eyebrow">QUIZ · 读完就测</div>
+          <h3>读完几条，想知道记住了没有？</h3>
+          <p>{quizTotal} 道选择题按章节归好了：可以只测刚读完的那一章，也可以随机抽一套。做错的会留在错题池里，下次组卷先遇到；解析下面还能直接点回书里的知识卡。</p>
+        </div>
+        <a class="btn-primary" href={`${root}/3-测验/index.html`}>
+          去测验
+          <span class="arrow">→</span>
+        </a>
+      </div>
     </section>
 
     <section class="qa-cta">

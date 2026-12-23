@@ -4,7 +4,7 @@
 
 ```
 1-知识库/*.md + 2-面试题库/开放题/*.md        ← 笔记源（唯一真源）
-        │ node scripts/sync-content.mjs        （改写链接 / 生成 toc.json，Astro 与主稿共用）
+        │ node scripts/sync-content.mjs        （改写链接 / 生成 toc.json、../3-测验/kb-map.json）
         ├──▶ src/content/{kb,qa}/*.md ──▶ astro build ──▶ ../astro/       （Astro 网页书）
         │
         └──▶ node scripts/build-master.mjs ──▶ ../book-src/AiAgentGuide.md （Markdown 主稿）
@@ -18,7 +18,7 @@
 
 | 命令 | 作用 |
 | :--- | :--- |
-| `node scripts/sync-content.mjs` | 笔记源 → Astro 内容集合 + `src/data/toc.json` |
+| `node scripts/sync-content.mjs` | 笔记源 → Astro 内容集合 + `src/data/toc.json`（kb 带 `quiz` 字段）+ `../3-测验/kb-map.json`（章节 ↔ 知识卡映射） |
 | `node scripts/build-master.mjs` | 内容集合 → `../book-src/AiAgentGuide.md`（唯一 Markdown 主稿） |
 | `node scripts/export.mjs [html\|epub\|pdf]` | 主稿 → `../book-export/`（不带参数=三种全出） |
 | `node node_modules/astro/bin/astro.mjs build` | Astro 内容 → `../astro/`（线上 `/AiAgentGuide/astro/`） |
@@ -37,6 +37,23 @@
 | `/AiAgentGuide/astro/book/kb/01/` | 知识点阅读页（01~41） |
 | `/AiAgentGuide/astro/book/qa/` | 面试题库总览 |
 | `/AiAgentGuide/astro/book/qa/26/` | 开放题分组阅读页（40 组 / 90 题） |
+| `/AiAgentGuide/3-测验/index.html` | 知识测验（独立静态页，支持深链，见下） |
+
+## 书 ↔ 测验深链
+
+知识卡页尾的「学完就测」卡、首页的测验入口，都带参数跳到 `3-测验/index.html`：
+
+| 参数 | 值 | 含义 |
+| :--- | :--- | :--- |
+| `ch` | `ch00`~`ch28` / `star` / `all` | 章节筛选（`star` = 强化派生） |
+| `mode` | `all` / `star` / `wrong` | 全部 / 强化专项 / 错题重做 |
+| `n` | 正整数 | 每套题量（其它值会动态加进组卷下拉） |
+| `ps` | `5 / 10 / 20 / 9999` | 每页题数 |
+| `from` | `kbNN` | 页顶显示「← 返回知识卡 NN」 |
+
+- 测验页每次渲染把当前筛选写回 URL（`history.replaceState`），刷新 / 复制链接可复现。
+- 映射口径：知识卡 `来源` 里第一个 `chNN` 为主章（ch01/ch02/ch03/ch13/ch28 一章多卡；kb28 主章 ch15）；自测按**主章**筛题，不按知识卡精确筛题（题目 concept 与卡片标题不一致，无法可靠对齐）。
+- 修改笔记的 `来源` 或增删题后：`sync-content.mjs` → `node ../tools/build.js`（把 `kb-map.json` 内联进 `index.html` 的 `KB_MAP_INLINE`）→ `astro build`。
 
 ## 主稿约定（`book-src/AiAgentGuide.md`）
 

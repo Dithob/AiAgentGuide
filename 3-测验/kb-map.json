@@ -1,0 +1,600 @@
+{
+  "generatedAt": "2026-12-23",
+  "byCh": {
+    "ch00": [
+      {
+        "num": "01",
+        "title": "Agent 全景与能力框架",
+        "part": 1
+      }
+    ],
+    "ch01": [
+      {
+        "num": "02",
+        "title": "Token 与上下文经济学",
+        "part": 1
+      },
+      {
+        "num": "03",
+        "title": "Transformer 架构与位置编码",
+        "part": 1
+      },
+      {
+        "num": "04",
+        "title": "模型训练三阶段",
+        "part": 1
+      },
+      {
+        "num": "05",
+        "title": "Prompt 工程",
+        "part": 1
+      },
+      {
+        "num": "06",
+        "title": "Embedding 与向量检索",
+        "part": 1
+      },
+      {
+        "num": "07",
+        "title": "Function Calling",
+        "part": 1
+      },
+      {
+        "num": "08",
+        "title": "LLM 选型与 API 范式",
+        "part": 1
+      },
+      {
+        "num": "09",
+        "title": "思维框架：从 CoT 到 Reflection",
+        "part": 1
+      }
+    ],
+    "ch02": [
+      {
+        "num": "10",
+        "title": "Agent 定义、四模块与三形态光谱",
+        "part": 2
+      },
+      {
+        "num": "11",
+        "title": "运行时链路与意图调度",
+        "part": 2
+      },
+      {
+        "num": "12",
+        "title": "操作可逆性与授权范围",
+        "part": 2
+      }
+    ],
+    "ch03": [
+      {
+        "num": "13",
+        "title": "Agent Loop 与多轮对话",
+        "part": 2
+      },
+      {
+        "num": "14",
+        "title": "工具 Schema 设计与异常处理",
+        "part": 2
+      },
+      {
+        "num": "15",
+        "title": "多工具协作与调用链成本",
+        "part": 2
+      },
+      {
+        "num": "16",
+        "title": "Agent 的边界与混合架构",
+        "part": 2
+      }
+    ],
+    "ch04": [
+      {
+        "num": "17",
+        "title": "Prompt 模板化与 PromptOps",
+        "part": 3
+      }
+    ],
+    "ch05": [
+      {
+        "num": "18",
+        "title": "上下文工程与消息裁剪",
+        "part": 3
+      }
+    ],
+    "ch06": [
+      {
+        "num": "19",
+        "title": "ReAct 循环与推理范式家族",
+        "part": 3
+      }
+    ],
+    "ch07": [
+      {
+        "num": "20",
+        "title": "Agent 记忆系统",
+        "part": 3
+      }
+    ],
+    "ch08": [
+      {
+        "num": "21",
+        "title": "任务分类与多 Agent 选型",
+        "part": 3
+      }
+    ],
+    "ch09": [
+      {
+        "num": "22",
+        "title": "Agent 运行时与安全沙箱",
+        "part": 3
+      }
+    ],
+    "ch10": [
+      {
+        "num": "23",
+        "title": "Harness 工程：模型之外的整套基础设施",
+        "part": 3
+      }
+    ],
+    "ch11": [
+      {
+        "num": "24",
+        "title": "RAG：检索增强生成",
+        "part": 3
+      }
+    ],
+    "ch12": [
+      {
+        "num": "25",
+        "title": "LLM-Wiki：知识编译与持久化",
+        "part": 3
+      }
+    ],
+    "ch13": [
+      {
+        "num": "26",
+        "title": "Function Calling 与工具设计",
+        "part": 4
+      }
+    ],
+    "ch14": [
+      {
+        "num": "27",
+        "title": "MCP：工具的标准化接口",
+        "part": 4
+      }
+    ],
+    "ch15": [
+      {
+        "num": "28",
+        "title": "Skills：工具的组合与复用",
+        "part": 4
+      }
+    ],
+    "ch16": [
+      {
+        "num": "29",
+        "title": "CLI 能力：Agent 操作本地工具",
+        "part": 4
+      }
+    ],
+    "ch17": [
+      {
+        "num": "30",
+        "title": "多 Agent 系统架构",
+        "part": 4
+      }
+    ],
+    "ch18": [
+      {
+        "num": "31",
+        "title": "LangGraph 与状态机",
+        "part": 4
+      }
+    ],
+    "ch19": [
+      {
+        "num": "32",
+        "title": "主流 Agent 框架对比",
+        "part": 4
+      }
+    ],
+    "ch20": [
+      {
+        "num": "33",
+        "title": "Dify、Coze 与可视化编排",
+        "part": 4
+      }
+    ],
+    "ch21": [
+      {
+        "num": "34",
+        "title": "CLI Agent：命令行智能助手",
+        "part": 4
+      }
+    ],
+    "ch22": [
+      {
+        "num": "35",
+        "title": "GUI Agent：浏览器自动化",
+        "part": 4
+      }
+    ],
+    "ch23": [
+      {
+        "num": "36",
+        "title": "Agent 评估与可观测性",
+        "part": 4
+      }
+    ],
+    "ch24": [
+      {
+        "num": "37",
+        "title": "Agent 安全与防护",
+        "part": 4
+      }
+    ],
+    "ch25": [
+      {
+        "num": "38",
+        "title": "Agent 部署与运维",
+        "part": 4
+      }
+    ],
+    "ch26": [
+      {
+        "num": "39",
+        "title": "推理框架与模型服务化",
+        "part": 4
+      }
+    ],
+    "ch27": [
+      {
+        "num": "40",
+        "title": "Jev 决策模型：Agent 的反射神经",
+        "part": 4
+      }
+    ],
+    "ch28": [
+      {
+        "num": "41",
+        "title": "Agent 技术展望",
+        "part": 4
+      }
+    ]
+  },
+  "byKb": {
+    "10": {
+      "ch": "ch02",
+      "chapters": [
+        "ch02"
+      ],
+      "title": "Agent 定义、四模块与三形态光谱",
+      "part": 2
+    },
+    "11": {
+      "ch": "ch02",
+      "chapters": [
+        "ch02"
+      ],
+      "title": "运行时链路与意图调度",
+      "part": 2
+    },
+    "12": {
+      "ch": "ch02",
+      "chapters": [
+        "ch02"
+      ],
+      "title": "操作可逆性与授权范围",
+      "part": 2
+    },
+    "13": {
+      "ch": "ch03",
+      "chapters": [
+        "ch03"
+      ],
+      "title": "Agent Loop 与多轮对话",
+      "part": 2
+    },
+    "14": {
+      "ch": "ch03",
+      "chapters": [
+        "ch03"
+      ],
+      "title": "工具 Schema 设计与异常处理",
+      "part": 2
+    },
+    "15": {
+      "ch": "ch03",
+      "chapters": [
+        "ch03"
+      ],
+      "title": "多工具协作与调用链成本",
+      "part": 2
+    },
+    "16": {
+      "ch": "ch03",
+      "chapters": [
+        "ch03"
+      ],
+      "title": "Agent 的边界与混合架构",
+      "part": 2
+    },
+    "17": {
+      "ch": "ch04",
+      "chapters": [
+        "ch04"
+      ],
+      "title": "Prompt 模板化与 PromptOps",
+      "part": 3
+    },
+    "18": {
+      "ch": "ch05",
+      "chapters": [
+        "ch05"
+      ],
+      "title": "上下文工程与消息裁剪",
+      "part": 3
+    },
+    "19": {
+      "ch": "ch06",
+      "chapters": [
+        "ch06"
+      ],
+      "title": "ReAct 循环与推理范式家族",
+      "part": 3
+    },
+    "20": {
+      "ch": "ch07",
+      "chapters": [
+        "ch07"
+      ],
+      "title": "Agent 记忆系统",
+      "part": 3
+    },
+    "21": {
+      "ch": "ch08",
+      "chapters": [
+        "ch08"
+      ],
+      "title": "任务分类与多 Agent 选型",
+      "part": 3
+    },
+    "22": {
+      "ch": "ch09",
+      "chapters": [
+        "ch09"
+      ],
+      "title": "Agent 运行时与安全沙箱",
+      "part": 3
+    },
+    "23": {
+      "ch": "ch10",
+      "chapters": [
+        "ch10"
+      ],
+      "title": "Harness 工程：模型之外的整套基础设施",
+      "part": 3
+    },
+    "24": {
+      "ch": "ch11",
+      "chapters": [
+        "ch11"
+      ],
+      "title": "RAG：检索增强生成",
+      "part": 3
+    },
+    "25": {
+      "ch": "ch12",
+      "chapters": [
+        "ch12"
+      ],
+      "title": "LLM-Wiki：知识编译与持久化",
+      "part": 3
+    },
+    "26": {
+      "ch": "ch13",
+      "chapters": [
+        "ch13"
+      ],
+      "title": "Function Calling 与工具设计",
+      "part": 4
+    },
+    "27": {
+      "ch": "ch14",
+      "chapters": [
+        "ch14"
+      ],
+      "title": "MCP：工具的标准化接口",
+      "part": 4
+    },
+    "28": {
+      "ch": "ch15",
+      "chapters": [
+        "ch15",
+        "ch13",
+        "ch28"
+      ],
+      "title": "Skills：工具的组合与复用",
+      "part": 4
+    },
+    "29": {
+      "ch": "ch16",
+      "chapters": [
+        "ch16"
+      ],
+      "title": "CLI 能力：Agent 操作本地工具",
+      "part": 4
+    },
+    "30": {
+      "ch": "ch17",
+      "chapters": [
+        "ch17"
+      ],
+      "title": "多 Agent 系统架构",
+      "part": 4
+    },
+    "31": {
+      "ch": "ch18",
+      "chapters": [
+        "ch18"
+      ],
+      "title": "LangGraph 与状态机",
+      "part": 4
+    },
+    "32": {
+      "ch": "ch19",
+      "chapters": [
+        "ch19"
+      ],
+      "title": "主流 Agent 框架对比",
+      "part": 4
+    },
+    "33": {
+      "ch": "ch20",
+      "chapters": [
+        "ch20"
+      ],
+      "title": "Dify、Coze 与可视化编排",
+      "part": 4
+    },
+    "34": {
+      "ch": "ch21",
+      "chapters": [
+        "ch21"
+      ],
+      "title": "CLI Agent：命令行智能助手",
+      "part": 4
+    },
+    "35": {
+      "ch": "ch22",
+      "chapters": [
+        "ch22"
+      ],
+      "title": "GUI Agent：浏览器自动化",
+      "part": 4
+    },
+    "36": {
+      "ch": "ch23",
+      "chapters": [
+        "ch23"
+      ],
+      "title": "Agent 评估与可观测性",
+      "part": 4
+    },
+    "37": {
+      "ch": "ch24",
+      "chapters": [
+        "ch24"
+      ],
+      "title": "Agent 安全与防护",
+      "part": 4
+    },
+    "38": {
+      "ch": "ch25",
+      "chapters": [
+        "ch25"
+      ],
+      "title": "Agent 部署与运维",
+      "part": 4
+    },
+    "39": {
+      "ch": "ch26",
+      "chapters": [
+        "ch26"
+      ],
+      "title": "推理框架与模型服务化",
+      "part": 4
+    },
+    "40": {
+      "ch": "ch27",
+      "chapters": [
+        "ch27"
+      ],
+      "title": "Jev 决策模型：Agent 的反射神经",
+      "part": 4
+    },
+    "41": {
+      "ch": "ch28",
+      "chapters": [
+        "ch28"
+      ],
+      "title": "Agent 技术展望",
+      "part": 4
+    },
+    "01": {
+      "ch": "ch00",
+      "chapters": [
+        "ch00"
+      ],
+      "title": "Agent 全景与能力框架",
+      "part": 1
+    },
+    "02": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "Token 与上下文经济学",
+      "part": 1
+    },
+    "03": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "Transformer 架构与位置编码",
+      "part": 1
+    },
+    "04": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "模型训练三阶段",
+      "part": 1
+    },
+    "05": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "Prompt 工程",
+      "part": 1
+    },
+    "06": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "Embedding 与向量检索",
+      "part": 1
+    },
+    "07": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "Function Calling",
+      "part": 1
+    },
+    "08": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "LLM 选型与 API 范式",
+      "part": 1
+    },
+    "09": {
+      "ch": "ch01",
+      "chapters": [
+        "ch01"
+      ],
+      "title": "思维框架：从 CoT 到 Reflection",
+      "part": 1
+    }
+  }
+}

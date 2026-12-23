@@ -62,6 +62,26 @@ if (!oldSlot.test(html)) throw new Error('未找到 BANK_OLD_ORDER_IDS 占位标
 html = html.replace(oldSlot,
   'const BANK_OLD_ORDER_IDS = /*__OLD_ORDER__*/' + oldJson + '/*__END_OLD_ORDER__*/;');
 
+// KB_MAP_INLINE：书 ↔ 测验的章节映射（由 web-book/scripts/sync-content.mjs 生成 kb-map.json）
+const KBMAP = path.join(ROOT, '3-测验', 'kb-map.json');
+let kbMap = { byCh: {}, byKb: {} };
+if (fs.existsSync(KBMAP)) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(KBMAP, 'utf8'));
+    if (parsed && parsed.byCh && parsed.byKb) kbMap = parsed;
+  } catch (e) {
+    console.warn('⚠️ kb-map.json 解析失败，忽略：' + e.message);
+  }
+} else {
+  console.warn('⚠️ 未找到 3-测验/kb-map.json，先跑 node web-book/scripts/sync-content.mjs；本次注入空映射');
+}
+const kbMapJson = JSON.stringify(kbMap);
+const kbMapSlot = /const KB_MAP_INLINE = \/\*__KB_MAP__\*\/[\s\S]*?\/\*__END_KB_MAP__\*\/;/;
+if (kbMapSlot.test(html)) {
+  html = html.replace(kbMapSlot,
+    'const KB_MAP_INLINE = /*__KB_MAP__*/' + kbMapJson + '/*__END_KB_MAP__*/;');
+}
+
 fs.writeFileSync(HTML, html, 'utf8');
 
 /* ---------- 4. 校验 ---------- */
@@ -72,9 +92,18 @@ const injected = JSON.parse(inlineMatch[1]);
 if (injected.length !== bank.length) {
   throw new Error('注入题量不一致: ' + injected.length + ' vs ' + bank.length);
 }
+const kbCheck = check.match(/const KB_MAP_INLINE = \/\*__KB_MAP__\*\/([\s\S]*?)\/\*__END_KB_MAP__\*\//);
+if (kbMapSlot.test(html) && !kbCheck) throw new Error('注入后校验失败：KB_MAP_INLINE 不合法');
+if (kbCheck) {
+  const injectedKb = JSON.parse(kbCheck[1]);
+  if (!injectedKb.byCh || Object.keys(injectedKb.byCh).length !== Object.keys(kbMap.byCh || {}).length) {
+    throw new Error('注入后校验失败：KB_MAP_INLINE.byCh 数量不一致');
+  }
+}
 
 console.log('build.js 完成');
 console.log('  题库题数:', bank.length);
 console.log('  内联 JSON:', (bankJson.length / 1024).toFixed(1), 'KB');
 console.log('  旧顺序快照:', oldOrder.length, '条');
+console.log('  章节→知识卡映射:', Object.keys(kbMap.byCh || {}).length, '章');
 console.log('  index.html:', (fs.statSync(HTML).size / 1024).toFixed(1), 'KB');

@@ -95,10 +95,11 @@
 **核心约定：`3-测验/bank.json` 是题库的唯一编辑入口，`3-测验/index.html` 是生成产物。**
 
 ```
-3-测验/bank.json           ← ★ 唯一编辑入口（含 id / concept / w / s）
+3-测验/bank.json           ← ★ 题库唯一编辑入口（含 id / concept / w / s）
+3-测验/kb-map.json         ← 生成物：章节 ↔ 知识卡（sync-content.mjs 写，勿手改）
         │  node tools/build.js
         ▼
-3-测验/index.html          ← 生成产物（题库已内联）★ 不要手改题目
+3-测验/index.html          ← 生成产物（BANK_INLINE + KB_MAP_INLINE 已内联）★ 不要手改题目
 ```
 
 ```bash
@@ -116,7 +117,7 @@ npm run sync                # 上面两步一键（build → test）
 | 字段 | 含义 | 说明 |
 | :--- | :--- | :--- |
 | `id` | 稳定标识 `chXX-NN` | 错题池按 id 持久化，**增删题不会串号**；已分配的 id 永不复用 |
-| `c` | 章节 `ch00`~`ch12` | 组题时按章节统计 |
+| `c` | 章节 `ch00`~`ch28`；派生题为 `star` | 组题时按章节统计 |
 | `concept` | 知识点标签（已归一化） | 同一组卷内**同 concept 只取一题**（去重开关） |
 | `w` | 权重 1~5 | 决定被抽中概率 |
 | `t` | 题型 `single` / `multi` | |
@@ -145,6 +146,14 @@ npm run sync                # 上面两步一键（build → test）
 | 双文件 | 起 http 服务 | `fetch('./bank.json')` |
 
 页面优先用内联数据，内联为空时回退 `fetch`。改题后必须 rebuild，否则单文件形态还是旧题。
+
+### 书 ↔ 测验深链（2026-12-23 起）
+
+- 支持参数：`?ch=chXX|star|all`、`?mode=all|star|wrong`、`?n=<每套题量>`、`?ps=<每页题数>`、`?from=kbNN`；当前筛选经 `history.replaceState` 写回 URL。
+- 知识卡页尾「学完就测」卡：来自 `toc.json` 的 `kb[].quiz = { ch, count, chapters }`，链接 `?ch=<主章>[&n=5]&from=kbNN`（count>5 随机 5 题，count=0 显示空态）。
+- 章节 ↔ 知识卡映射由 `web-book/scripts/sync-content.mjs` 生成到 `3-测验/kb-map.json`（主章 = 来源里第一个 chNN）；`tools/build.js` 注入 `KB_MAP_INLINE`。
+- 题卡解析回链只做到**章节级**（该章 1 条知识卡给标题链接，多条给编号链接）：题目 concept 与知识卡标题/标签只匹配 47%，不要假设题→卡可精确映射。
+- 改了 `1-知识库/*.md` 的来源行或增删题后：`sync-content.mjs` → `node tools/build.js`（再 `astro build` 更新书页）。
 
 ---
 
