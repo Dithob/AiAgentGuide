@@ -296,21 +296,4 @@
     }
   });
 
-  /* ---------- 首页：循环示意 pill ---------- */
-  document.querySelectorAll('.loop-pills').forEach((group) => {
-    const pills = Array.from(group.querySelectorAll('button[data-pill]'));
-    pills.forEach((p) => {
-      p.addEventListener('click', () => {
-        pills.forEach((x) => x.classList.remove('is-active'));
-        p.classList.add('is-active');
-      });
-    });
-    const pause = group.querySelector('.pause');
-    if (pause) {
-      pause.addEventListener('click', () => {
-        const paused = pause.classList.toggle('is-paused');
-        pause.textContent = paused ? '▶ 继续' : '❚❚ 暂停';
-      });
-    }
-  });
 })();
